@@ -1,0 +1,142 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Parameters": {
+    "Bucket": {
+      "Type": "String"
+    },
+    "ObjectKey": {
+      "Type": "String"
+    },
+    "AccessCode": {
+      "Type": "String",
+      "NoEcho": true,
+      "MinLength": 20
+    }
+  },
+  "Resources": {
+    "Role": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": "lambda.amazonaws.com"
+              },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "ManagedPolicyArns": [
+          {
+            "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+          }
+        ],
+        "Policies": [
+          {
+            "PolicyName": "SutranDemoOnly",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": "s3:PutObject",
+                  "Resource": {
+                    "Fn::Sub": "arn:${AWS::Partition}:s3:::${Bucket}/demo/entradas/accidentes/web-*.csv"
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": "glue:GetJobRuns",
+                  "Resource": {
+                    "Fn::Sub": "arn:${AWS::Partition}:glue:${AWS::Region}:${AWS::AccountId}:job/sutran-pipeline-completo"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "Portal": {
+      "Type": "AWS::Lambda::Function",
+      "Properties": {
+        "FunctionName": "sutran-portal-demo",
+        "Handler": "portal.handler",
+        "Runtime": "python3.12",
+        "Role": {
+          "Fn::GetAtt": [
+            "Role",
+            "Arn"
+          ]
+        },
+        "Code": {
+          "S3Bucket": {
+            "Ref": "Bucket"
+          },
+          "S3Key": {
+            "Ref": "ObjectKey"
+          }
+        },
+        "Timeout": 12,
+        "MemorySize": 128,
+        "Environment": {
+          "Variables": {
+            "BUCKET": {
+              "Ref": "Bucket"
+            },
+            "ACCESS_CODE": {
+              "Ref": "AccessCode"
+            }
+          }
+        }
+      }
+    },
+    "URL": {
+      "Type": "AWS::Lambda::Url",
+      "Properties": {
+        "AuthType": "NONE",
+        "TargetFunctionArn": {
+          "Fn::GetAtt": [
+            "Portal",
+            "Arn"
+          ]
+        }
+      }
+    },
+    "WebURLPermission": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "Action": "lambda:InvokeFunctionUrl",
+        "FunctionName": {
+          "Ref": "Portal"
+        },
+        "FunctionUrlAuthType": "NONE",
+        "Principal": "*"
+      }
+    },
+    "WebInvokePermission": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "Action": "lambda:InvokeFunction",
+        "FunctionName": {
+          "Ref": "Portal"
+        },
+        "InvokedViaFunctionUrl": true,
+        "Principal": "*"
+      }
+    }
+  },
+  "Outputs": {
+    "PortalURL": {
+      "Value": {
+        "Fn::GetAtt": [
+          "URL",
+          "FunctionUrl"
+        ]
+      }
+    }
+  }
+}

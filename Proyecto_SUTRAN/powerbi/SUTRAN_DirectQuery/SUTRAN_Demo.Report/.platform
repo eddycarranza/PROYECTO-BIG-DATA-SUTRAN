@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "SUTRAN_DirectQuery"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "93d2282e-9e29-4656-8ee5-cff8b329b898"
+  }
+}
