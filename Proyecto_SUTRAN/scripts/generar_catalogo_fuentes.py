@@ -18,9 +18,20 @@ PROJECT = Path(__file__).resolve().parents[1]
 REPO = PROJECT.parent
 
 REQUIRED = (
-    "id", "slug", "original_name", "stored_name", "sha256", "bytes",
-    "records_before_cleaning", "period", "publisher", "source_url",
-    "acquisition_date", "format", "encoding", "planned_use",
+    "id",
+    "slug",
+    "original_name",
+    "stored_name",
+    "sha256",
+    "bytes",
+    "records_before_cleaning",
+    "period",
+    "publisher",
+    "source_url",
+    "acquisition_date",
+    "format",
+    "encoding",
+    "planned_use",
 )
 
 # Clasificación histórica documentada en docs/PIPELINE.md y el contrato del equipo.
@@ -48,9 +59,20 @@ def build_catalog(inventory: dict) -> list[dict]:
         missing = [k for k in REQUIRED if k not in src or src[k] is None or src[k] == ""]
         if missing:
             raise ValueError(f"Fuente {i}: faltan campos: {', '.join(missing)}")
-        for key in ("id", "slug", "original_name", "stored_name", "sha256", "period",
-                    "publisher", "source_url", "acquisition_date", "format", "encoding",
-                    "planned_use"):
+        for key in (
+            "id",
+            "slug",
+            "original_name",
+            "stored_name",
+            "sha256",
+            "period",
+            "publisher",
+            "source_url",
+            "acquisition_date",
+            "format",
+            "encoding",
+            "planned_use",
+        ):
             if not isinstance(src[key], str) or not src[key].strip():
                 raise ValueError(f"Fuente {i}: {key} debe ser texto no vacío.")
         sid, slug = src["id"], src["slug"]
@@ -99,22 +121,31 @@ def apply_license_review(rows: list[dict], review: dict) -> None:
         entry = index.get(row["id"])
         if not entry:
             continue
-        if entry["slug"] != row["slug"] or entry["sha256_inventario"].lower() != row["sha256"].lower():
+        if (
+            entry["slug"] != row["slug"]
+            or entry["sha256_inventario"].lower() != row["sha256"].lower()
+        ):
             row["estado_revision_licencia"] = "pendiente_por_cambio_de_version"
             continue
         state = entry["estado_revision"]
         license_name = entry["licencia_identificada"]
-        if state not in {"identificada", "pendiente"} or (state == "identificada") != bool(license_name):
+        if state not in {"identificada", "pendiente"} or (state == "identificada") != bool(
+            license_name
+        ):
             raise ValueError(f"Estado de licencia inconsistente: {row['id']}")
-        row.update({
-            "licencia_identificada_en_ficha": license_name,
-            "estado_revision_licencia": "identificada_en_ficha" if state == "identificada" else "pendiente_de_confirmacion",
-            "fecha_revision_licencia": entry["fecha_revision"],
-            "url_evidencia_licencia": entry["url_evidencia"],
-            "url_licencia": entry["url_licencia"],
-            "observacion_licencia": entry["observacion"],
-            "accion_licencia": entry["accion"],
-        })
+        row.update(
+            {
+                "licencia_identificada_en_ficha": license_name,
+                "estado_revision_licencia": "identificada_en_ficha"
+                if state == "identificada"
+                else "pendiente_de_confirmacion",
+                "fecha_revision_licencia": entry["fecha_revision"],
+                "url_evidencia_licencia": entry["url_evidencia"],
+                "url_licencia": entry["url_licencia"],
+                "observacion_licencia": entry["observacion"],
+                "accion_licencia": entry["accion"],
+            }
+        )
         if row["licencia_declarada"] and license_name and row["licencia_declarada"] != license_name:
             row["estado_revision_licencia"] = "pendiente_por_discrepancia"
 
@@ -123,7 +154,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inventario", type=Path, default=PROJECT / "config/sources_hdfs.json")
     parser.add_argument("--salida", type=Path, default=REPO / "docs/evidencias/gobierno")
-    parser.add_argument("--licencias", type=Path, default=PROJECT / "governance/revision_licencias.json")
+    parser.add_argument(
+        "--licencias", type=Path, default=PROJECT / "governance/revision_licencias.json"
+    )
     args = parser.parse_args()
     raw = args.inventario.read_bytes()
     rows = build_catalog(json.loads(raw.decode("utf-8-sig")))
@@ -135,15 +168,21 @@ def main() -> None:
         "registros_originales_declarados": sum(r["records_before_cleaning"] for r in rows),
         "bytes_originales_declarados": sum(r["bytes"] for r in rows),
         "fuentes_sin_licencia_declarada": sum(r["licencia_declarada"] is None for r in rows),
-        "fuentes_con_licencia_identificada_en_ficha": sum(r["estado_revision_licencia"] == "identificada_en_ficha" for r in rows),
-        "fuentes_con_revision_pendiente": sum(r["estado_revision_licencia"] != "identificada_en_ficha" for r in rows),
+        "fuentes_con_licencia_identificada_en_ficha": sum(
+            r["estado_revision_licencia"] == "identificada_en_ficha" for r in rows
+        ),
+        "fuentes_con_revision_pendiente": sum(
+            r["estado_revision_licencia"] != "identificada_en_ficha" for r in rows
+        ),
     }
     report = {
         "alcance": "Inventario declarado y uso analítico histórico; no valida AWS ni archivos físicos.",
         "inventario_archivo": args.inventario.name,
         "inventario_sha256": hashlib.sha256(raw).hexdigest(),
         "revision_licencias_archivo": args.licencias.name if review_raw is not None else None,
-        "revision_licencias_sha256": hashlib.sha256(review_raw).hexdigest() if review_raw is not None else None,
+        "revision_licencias_sha256": hashlib.sha256(review_raw).hexdigest()
+        if review_raw is not None
+        else None,
         "resumen": summary,
         "fuentes": rows,
     }

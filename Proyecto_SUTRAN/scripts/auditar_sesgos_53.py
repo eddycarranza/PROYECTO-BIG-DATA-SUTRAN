@@ -1,4 +1,5 @@
 """Auditoría retrospectiva del modelo base 4.2 (no reentrena ni consulta AWS)."""
+
 import argparse
 import csv
 import json
@@ -35,8 +36,10 @@ def metrics(rows, pred):
 
 
 def compare(rows):
-    return {"modelo": metrics(rows, "prediccion_modelo"),
-            "referencia": metrics(rows, "prediccion_referencia")}
+    return {
+        "modelo": metrics(rows, "prediccion_modelo"),
+        "referencia": metrics(rows, "prediccion_referencia"),
+    }
 
 
 def group_metrics(rows, field):
@@ -80,29 +83,43 @@ def audit(root):
             require(math.isfinite(r[col]) and r[col] >= 0, f"Valor inválido: {col}")
         prev_key = (r["departamento"], r["mes_fecha"][:7])
         target_key = (r["departamento"], r["mes_objetivo"][:7])
-        require(split["test_target_start"] <= r["mes_objetivo"] <= split["test_target_end"],
-                "Mes fuera de test")
+        require(
+            split["test_target_start"] <= r["mes_objetivo"] <= split["test_target_end"],
+            "Mes fuera de test",
+        )
         require(prev_key in lookup and target_key in lookup, "Predicción sin correspondencia Gold")
         previous = lookup[prev_key]
         target = lookup[target_key]
         require(float(target["registros_accidentes"]) == r["label"], "Label difiere de Gold")
-        require(float(previous["registros_accidentes"]) == r["prediccion_referencia"],
-                "Persistencia difiere de Gold previo")
+        require(
+            float(previous["registros_accidentes"]) == r["prediccion_referencia"],
+            "Persistencia difiere de Gold previo",
+        )
         # Cobertura histórica observable en Gold del mes de origen, no del mes futuro.
-        r["velocidad_previa"] = "con_datos" if flag(previous["cobertura_velocidad"]) else "sin_datos"
+        r["velocidad_previa"] = (
+            "con_datos" if flag(previous["cobertura_velocidad"]) else "sin_datos"
+        )
         r["peajes_previos"] = "con_datos" if flag(previous["cobertura_peajes"]) else "sin_datos"
         r["categoria_entrenada"] = "conocida" if r["departamento"] in known else "no_observada"
     overall = compare(rows)
     for method in ("modelo", "referencia"):
         for key in ("mae", "rmse"):
-            require(math.isclose(overall[method][key], model["metrics"][method][key], abs_tol=1e-7),
-                    f"Métrica no concilia: {method}/{key}")
-    missing = {k: {"faltantes": v, "total": dataset["rows"],
-                   "porcentaje_faltante": 100 * v / dataset["rows"]}
-               for k, v in dataset["missing"].items()}
+            require(
+                math.isclose(overall[method][key], model["metrics"][method][key], abs_tol=1e-7),
+                f"Métrica no concilia: {method}/{key}",
+            )
+    missing = {
+        k: {
+            "faltantes": v,
+            "total": dataset["rows"],
+            "porcentaje_faltante": 100 * v / dataset["rows"],
+        }
+        for k, v in dataset["missing"].items()
+    }
     return {
         "estado": "AUDITORIA_RETROSPECTIVA_OK",
-        "modelo_run_id": model["run_id"], "dataset_id": dataset["dataset_id"],
+        "modelo_run_id": model["run_id"],
+        "dataset_id": dataset["dataset_id"],
         "periodo_test": [split["test_target_start"], split["test_target_end"]],
         "convencion_error": "predicho - observado; negativo = subestimación",
         "metricas_globales": overall,
@@ -137,15 +154,30 @@ def main():
     path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     table = out / "sesgos_por_departamento.csv"
     with table.open("w", encoding="utf-8-sig", newline="") as f:
-        columns = ["departamento", "n", "mae_modelo", "mae_referencia", "error_medio_con_signo",
-                   "subestimaciones", "sobreestimaciones", "observados", "predichos"]
+        columns = [
+            "departamento",
+            "n",
+            "mae_modelo",
+            "mae_referencia",
+            "error_medio_con_signo",
+            "subestimaciones",
+            "sobreestimaciones",
+            "observados",
+            "predichos",
+        ]
         writer = csv.DictWriter(f, fieldnames=columns)
         writer.writeheader()
         for department, methods in result["por_departamento"].items():
             m = methods["modelo"]
-            writer.writerow({"departamento": department, "n": m["n"], "mae_modelo": m["mae"],
-                             "mae_referencia": methods["referencia"]["mae"],
-                             **{k: m[k] for k in columns[4:]}})
+            writer.writerow(
+                {
+                    "departamento": department,
+                    "n": m["n"],
+                    "mae_modelo": m["mae"],
+                    "mae_referencia": methods["referencia"]["mae"],
+                    **{k: m[k] for k in columns[4:]},
+                }
+            )
     print(result["estado"])
     m = result["metricas_globales"]["modelo"]
     print(f"observaciones_test: {m['n']}")
@@ -154,7 +186,9 @@ def main():
     print(f"error_medio_con_signo: {m['error_medio_con_signo']:.4f}")
     print(f"subestimaciones: {m['subestimaciones']}")
     print(f"sobreestimaciones: {m['sobreestimaciones']}")
-    print("categorias_no_observadas_train:", ", ".join(result["categorias_test_no_observadas_train"]))
+    print(
+        "categorias_no_observadas_train:", ", ".join(result["categorias_test_no_observadas_train"])
+    )
     print("JSON:", path)
     print("CSV:", table)
 
