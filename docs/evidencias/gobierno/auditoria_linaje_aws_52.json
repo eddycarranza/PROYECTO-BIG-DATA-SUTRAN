@@ -1,0 +1,652 @@
+{
+  "alcance": "Auditoria documental de ZIP recibido; sin ejecucion AWS, sin certificacion incremental ni seguridad.",
+  "estado": "CONSISTENCIA_DOCUMENTAL_AWS_OK",
+  "sha256_evidencias": {
+    "Job details - Glue.json": "87c96c51e3faf4027bea0156c23ed5557caa2aabd7f5ac11f4b41db0173736a4",
+    "control_calidad_ultimo_resultado.json": "980af04141b01c6b7254bf0c15b4eae42848011b813e0adc3f9d6b795b53c229",
+    "Arequipa_resultado_ensayo.json": "7355aaea312c052e684e10c9ee699772eebbb8a5fbad863a5ccc3bb84216a4ab",
+    "pipeline_principal_ultimo_resultado.json": "44e05dea10d409eff474baa39466847af133e5f638228983c74d3915cdd1b1a6",
+    "demo_01_resultado_pipeline.json": "e05d03e05ead83e7119b12af63fb3d852b7eddbc09a6016dc9ba672b8c129cd2",
+    "demo_02_resultado_pipeline.json": "85d7ce8bf2fe3298f804ea4349730e0ad5e77e44c921529bf1d67bb68e7fbfb5",
+    "demo_03_resultado_pipeline.json": "9c5380b8f8652686681632fbfe1b8d28d7c77e2c434a96d85b0defa939252731",
+    "sutran_pipeline_glue.py": "81017e02df171981be91ff7278f94ef3922f7fd49d9d1be56017c87cf9a59ad0",
+    "sutran_pipeline_lotes_portal.py": "1034c2ce2392dda765ba6be10c435e8977868ac0f9f11e5b981bc68978ec92c9",
+    "lambda_function.py": "0fad1c53223192ec0b00683d404d7e05241c92552723a78e880755fa2055e284",
+    "LEEME.txt": "444029168a81fb3670b2f266d79b4ec884d7f2a8b9f33a19d504d4b4ca6d3dbe",
+    "Arbol de prefijos S3.txt": "561a8a97d4048f1215ebe4e178ab585dbdf814b19764cba854764c7f642d758a",
+    "calidad_historica_local.json": "aeb8f08e46870e7c3cad6d69c6b9a141d85b83654b2b503f980d136bb9773d73"
+  },
+  "configuracion": {
+    "Nombre": "sutran-pipeline-completo",
+    "Version": "6.0",
+    "Workers": 2,
+    "TipoWorker": "G.1X",
+    "TimeoutMin": 20,
+    "Reintentos": 0,
+    "ParametroBookmarks": null,
+    "MaxConcurrentRuns": 1
+  },
+  "corridas": {
+    "principal": {
+      "run_id": "20261127T084225Z_10be4771",
+      "originales_reportados": 287415,
+      "aceptados": 287330,
+      "cuarentena": 85,
+      "filas_gold": 218,
+      "con_prediccion": 214,
+      "sin_prediccion_departamento_no_entrenado": 4,
+      "segundos_reportados": 104.612287,
+      "lotes": [
+        {
+          "sha256": "62528d432d4259548709d5c4d0c8c033996796da6fefadc9ed59064fbb8b07f3",
+          "status": "duplicate_file"
+        },
+        {
+          "sha256": "adf294beb8205208e9f619d714a0b2719ede598acf59a02dba690d6242e4d301",
+          "raw_rows": 0,
+          "status": "included",
+          "accepted": 0,
+          "quarantined": 0
+        }
+      ]
+    },
+    "demo_duplicados": {
+      "run_id": "20261129T092046Z_826b5c81",
+      "originales_reportados": 287415,
+      "aceptados": 287330,
+      "cuarentena": 85,
+      "filas_gold": 218,
+      "con_prediccion": 214,
+      "sin_prediccion_departamento_no_entrenado": 4,
+      "segundos_reportados": 107.913999,
+      "lotes": [
+        {
+          "sha256": "45e717696eb0b3902f3d5eb52b3336cb229196accd75f4e9f84e42918d7d20d6",
+          "raw_rows": 2,
+          "duplicates": 2,
+          "unique_rows": 0,
+          "status": "included",
+          "accepted": 0,
+          "quarantined": 0
+        }
+      ]
+    },
+    "demo_lote": {
+      "run_id": "20261129T091143Z_44520bc1",
+      "originales_reportados": 287415,
+      "aceptados": 287330,
+      "cuarentena": 85,
+      "filas_gold": 218,
+      "con_prediccion": 214,
+      "sin_prediccion_departamento_no_entrenado": 4,
+      "segundos_reportados": 111.390532,
+      "lotes": [
+        {
+          "sha256": "cf99e7d64f86cd410d9b435d23d41a9055f8f876b36a923f449efb4b9926ecd0",
+          "raw_rows": 5,
+          "status": "included",
+          "accepted": 5,
+          "quarantined": 0
+        }
+      ]
+    },
+    "demo_base": {
+      "run_id": "20261129T090624Z_3a012ffc",
+      "originales_reportados": 287410,
+      "aceptados": 287325,
+      "cuarentena": 85,
+      "filas_gold": 218,
+      "con_prediccion": 214,
+      "sin_prediccion_departamento_no_entrenado": 4,
+      "segundos_reportados": 99.971648,
+      "lotes": []
+    }
+  },
+  "calidad_aws": {
+    "run_id_pipeline": "20261125T072434Z_50b0edf3",
+    "reglas": 76,
+    "aceptados": 287330,
+    "cuarentena": 85,
+    "advertencias": 4,
+    "bloqueos": 0
+  },
+  "comparacion_reglas": {
+    "reglas_historicas": 75,
+    "reglas_aws": 76,
+    "solo_aws": [
+      [
+        "INTEGRACION",
+        "Conteo integrado coincide con informe",
+        "bloqueante"
+      ],
+      [
+        "INTEGRACION",
+        "Conteo por departamento y mes coincide con accidentes estandarizados",
+        "bloqueante"
+      ]
+    ],
+    "solo_historico": [
+      [
+        "INTEGRACION",
+        "Mes dentro de enero-septiembre 2021",
+        "bloqueante"
+      ]
+    ]
+  },
+  "ensayo_arequipa": {
+    "departamento": "AREQUIPA",
+    "mes_observado": "2021-09",
+    "antes": {
+      "accidentes": 44,
+      "heridos": 55,
+      "prediccion_octubre": 39.96550081165068
+    },
+    "despues": {
+      "accidentes": 49,
+      "heridos": 61,
+      "prediccion_octubre": 42.48679561601924
+    },
+    "filas_aceptadas": 5,
+    "filas_en_cuarentena": 0,
+    "segundos_desde_la_carga_hasta_fin_de_glue": 160
+  },
+  "controles": [
+    {
+      "control": "principal: estado success",
+      "cumple": true
+    },
+    {
+      "control": "principal: siete fuentes",
+      "cumple": true
+    },
+    {
+      "control": "principal/F01: conciliacion",
+      "cumple": true
+    },
+    {
+      "control": "principal/F01: salida standardized",
+      "cumple": true
+    },
+    {
+      "control": "principal/F01: salida quarantine",
+      "cumple": true
+    },
+    {
+      "control": "principal/F02: conciliacion",
+      "cumple": true
+    },
+    {
+      "control": "principal/F02: salida standardized",
+      "cumple": true
+    },
+    {
+      "control": "principal/F02: salida quarantine",
+      "cumple": true
+    },
+    {
+      "control": "principal/F03: conciliacion",
+      "cumple": true
+    },
+    {
+      "control": "principal/F03: salida standardized",
+      "cumple": true
+    },
+    {
+      "control": "principal/F03: salida quarantine",
+      "cumple": true
+    },
+    {
+      "control": "principal/F04: conciliacion",
+      "cumple": true
+    },
+    {
+      "control": "principal/F04: salida standardized",
+      "cumple": true
+    },
+    {
+      "control": "principal/F04: salida quarantine",
+      "cumple": true
+    },
+    {
+      "control": "principal/F07: conciliacion",
+      "cumple": true
+    },
+    {
+      "control": "principal/F07: salida standardized",
+      "cumple": true
+    },
+    {
+      "control": "principal/F07: salida quarantine",
+      "cumple": true
+    },
+    {
+      "control": "principal/F05: conciliacion",
+      "cumple": true
+    },
+    {
+      "control": "principal/F05: salida standardized",
+      "cumple": true
+    },
+    {
+      "control": "principal/F05: salida quarantine",
+      "cumple": true
+    },
+    {
+      "control": "principal/F06: conciliacion",
+      "cumple": true
+    },
+    {
+      "control": "principal/F06: salida standardized",
+      "cumple": true
+    },
+    {
+      "control": "principal/F06: salida quarantine",
+      "cumple": true
+    },
+    {
+      "control": "principal: cardinalidad Gold",
+      "cumple": true
+    },
+    {
+      "control": "principal: ruta Gold",
+      "cumple": true
+    },
+    {
+      "control": "principal: conciliacion de inferencia",
+      "cumple": true
+    },
+    {
+      "control": "demo_duplicados: estado success",
+      "cumple": true
+    },
+    {
+      "control": "demo_duplicados: siete fuentes",
+      "cumple": true
+    },
+    {
+      "control": "demo_duplicados/F01: conciliacion",
+      "cumple": true
+    },
+    {
+      "control": "demo_duplicados/F01: salida standardized",
+      "cumple": true
+    },
+    {
+      "control": "demo_duplicados/F01: salida quarantine",
+      "cumple": true
+    },
+    {
+      "control": "demo_duplicados/F02: conciliacion",
+      "cumple": true
+    },
+    {
+      "control": "demo_duplicados/F02: salida standardized",
+      "cumple": true
+    },
+    {
+      "control": "demo_duplicados/F02: salida quarantine",
+      "cumple": true
+    },
+    {
+      "control": "demo_duplicados/F03: conciliacion",
+      "cumple": true
+    },
+    {
+      "control": "demo_duplicados/F03: salida standardized",
+      "cumple": true
+    },
+    {
+      "control": "demo_duplicados/F03: salida quarantine",
+      "cumple": true
+    },
+    {
+      "control": "demo_duplicados/F04: conciliacion",
+      "cumple": true
+    },
+    {
+      "control": "demo_duplicados/F04: salida standardized",
+      "cumple": true
+    },
+    {
+      "control": "demo_duplicados/F04: salida quarantine",
+      "cumple": true
+    },
+    {
+      "control": "demo_duplicados/F07: conciliacion",
+      "cumple": true
+    },
+    {
+      "control": "demo_duplicados/F07: salida standardized",
+      "cumple": true
+    },
+    {
+      "control": "demo_duplicados/F07: salida quarantine",
+      "cumple": true
+    },
+    {
+      "control": "demo_duplicados/F05: conciliacion",
+      "cumple": true
+    },
+    {
+      "control": "demo_duplicados/F05: salida standardized",
+      "cumple": true
+    },
+    {
+      "control": "demo_duplicados/F05: salida quarantine",
+      "cumple": true
+    },
+    {
+      "control": "demo_duplicados/F06: conciliacion",
+      "cumple": true
+    },
+    {
+      "control": "demo_duplicados/F06: salida standardized",
+      "cumple": true
+    },
+    {
+      "control": "demo_duplicados/F06: salida quarantine",
+      "cumple": true
+    },
+    {
+      "control": "demo_duplicados: cardinalidad Gold",
+      "cumple": true
+    },
+    {
+      "control": "demo_duplicados: ruta Gold",
+      "cumple": true
+    },
+    {
+      "control": "demo_duplicados: conciliacion de inferencia",
+      "cumple": true
+    },
+    {
+      "control": "demo_lote: estado success",
+      "cumple": true
+    },
+    {
+      "control": "demo_lote: siete fuentes",
+      "cumple": true
+    },
+    {
+      "control": "demo_lote/F01: conciliacion",
+      "cumple": true
+    },
+    {
+      "control": "demo_lote/F01: salida standardized",
+      "cumple": true
+    },
+    {
+      "control": "demo_lote/F01: salida quarantine",
+      "cumple": true
+    },
+    {
+      "control": "demo_lote/F02: conciliacion",
+      "cumple": true
+    },
+    {
+      "control": "demo_lote/F02: salida standardized",
+      "cumple": true
+    },
+    {
+      "control": "demo_lote/F02: salida quarantine",
+      "cumple": true
+    },
+    {
+      "control": "demo_lote/F03: conciliacion",
+      "cumple": true
+    },
+    {
+      "control": "demo_lote/F03: salida standardized",
+      "cumple": true
+    },
+    {
+      "control": "demo_lote/F03: salida quarantine",
+      "cumple": true
+    },
+    {
+      "control": "demo_lote/F04: conciliacion",
+      "cumple": true
+    },
+    {
+      "control": "demo_lote/F04: salida standardized",
+      "cumple": true
+    },
+    {
+      "control": "demo_lote/F04: salida quarantine",
+      "cumple": true
+    },
+    {
+      "control": "demo_lote/F07: conciliacion",
+      "cumple": true
+    },
+    {
+      "control": "demo_lote/F07: salida standardized",
+      "cumple": true
+    },
+    {
+      "control": "demo_lote/F07: salida quarantine",
+      "cumple": true
+    },
+    {
+      "control": "demo_lote/F05: conciliacion",
+      "cumple": true
+    },
+    {
+      "control": "demo_lote/F05: salida standardized",
+      "cumple": true
+    },
+    {
+      "control": "demo_lote/F05: salida quarantine",
+      "cumple": true
+    },
+    {
+      "control": "demo_lote/F06: conciliacion",
+      "cumple": true
+    },
+    {
+      "control": "demo_lote/F06: salida standardized",
+      "cumple": true
+    },
+    {
+      "control": "demo_lote/F06: salida quarantine",
+      "cumple": true
+    },
+    {
+      "control": "demo_lote: cardinalidad Gold",
+      "cumple": true
+    },
+    {
+      "control": "demo_lote: ruta Gold",
+      "cumple": true
+    },
+    {
+      "control": "demo_lote: conciliacion de inferencia",
+      "cumple": true
+    },
+    {
+      "control": "demo_base: estado success",
+      "cumple": true
+    },
+    {
+      "control": "demo_base: siete fuentes",
+      "cumple": true
+    },
+    {
+      "control": "demo_base/F01: conciliacion",
+      "cumple": true
+    },
+    {
+      "control": "demo_base/F01: salida standardized",
+      "cumple": true
+    },
+    {
+      "control": "demo_base/F01: salida quarantine",
+      "cumple": true
+    },
+    {
+      "control": "demo_base/F02: conciliacion",
+      "cumple": true
+    },
+    {
+      "control": "demo_base/F02: salida standardized",
+      "cumple": true
+    },
+    {
+      "control": "demo_base/F02: salida quarantine",
+      "cumple": true
+    },
+    {
+      "control": "demo_base/F03: conciliacion",
+      "cumple": true
+    },
+    {
+      "control": "demo_base/F03: salida standardized",
+      "cumple": true
+    },
+    {
+      "control": "demo_base/F03: salida quarantine",
+      "cumple": true
+    },
+    {
+      "control": "demo_base/F04: conciliacion",
+      "cumple": true
+    },
+    {
+      "control": "demo_base/F04: salida standardized",
+      "cumple": true
+    },
+    {
+      "control": "demo_base/F04: salida quarantine",
+      "cumple": true
+    },
+    {
+      "control": "demo_base/F07: conciliacion",
+      "cumple": true
+    },
+    {
+      "control": "demo_base/F07: salida standardized",
+      "cumple": true
+    },
+    {
+      "control": "demo_base/F07: salida quarantine",
+      "cumple": true
+    },
+    {
+      "control": "demo_base/F05: conciliacion",
+      "cumple": true
+    },
+    {
+      "control": "demo_base/F05: salida standardized",
+      "cumple": true
+    },
+    {
+      "control": "demo_base/F05: salida quarantine",
+      "cumple": true
+    },
+    {
+      "control": "demo_base/F06: conciliacion",
+      "cumple": true
+    },
+    {
+      "control": "demo_base/F06: salida standardized",
+      "cumple": true
+    },
+    {
+      "control": "demo_base/F06: salida quarantine",
+      "cumple": true
+    },
+    {
+      "control": "demo_base: cardinalidad Gold",
+      "cumple": true
+    },
+    {
+      "control": "demo_base: ruta Gold",
+      "cumple": true
+    },
+    {
+      "control": "demo_base: conciliacion de inferencia",
+      "cumple": true
+    },
+    {
+      "control": "principal: archivo identico detectado",
+      "cumple": true
+    },
+    {
+      "control": "demo: dos duplicados de contenido, cero aceptados",
+      "cumple": true
+    },
+    {
+      "control": "demo: cinco aceptados",
+      "cumple": true
+    },
+    {
+      "control": "demo: diferencia de cinco aceptados respecto a base reservada",
+      "cumple": true
+    },
+    {
+      "control": "calidad: conciliacion de aceptados",
+      "cumple": true
+    },
+    {
+      "control": "calidad: sin bloqueos reportados",
+      "cumple": true
+    },
+    {
+      "control": "ensayo Arequipa: diferencia de accidentes",
+      "cumple": true
+    },
+    {
+      "control": "ensayo Arequipa: cinco aceptados",
+      "cumple": true
+    },
+    {
+      "control": "scripts: inventarios originales iguales",
+      "cumple": true
+    },
+    {
+      "control": "scripts: siete fuentes declaradas",
+      "cumple": true
+    }
+  ],
+  "controles_superados": 114,
+  "controles_totales": 114,
+  "hallazgos_revision_estatica": [
+    {
+      "hallazgo": "Ambas variantes descargan nuevamente las siete fuentes Raw",
+      "archivo": "sutran_pipeline_glue.py y sutran_pipeline_lotes_portal.py",
+      "estado": "incrementalidad_pendiente"
+    },
+    {
+      "hallazgo": "El principal enumera los lotes de entrada en cada corrida; seen solo vive durante esa corrida",
+      "archivo": "sutran_pipeline_glue.py",
+      "estado": "reprocesamiento"
+    },
+    {
+      "hallazgo": "La variante portal une el historico con demo_key, no con todos los lotes anteriores aceptados",
+      "archivo": "sutran_pipeline_lotes_portal.py",
+      "estado": "acumulacion_pendiente"
+    },
+    {
+      "hallazgo": "El estado de consumo se publica desde la ultima corrida; las salidas por run_id se conservan",
+      "archivo": "ambos scripts Glue",
+      "estado": "versionamiento_no_incrementalidad"
+    },
+    {
+      "hallazgo": "La calidad AWS corresponde a otro run_id que el reporte principal adjunto",
+      "estado": "verificar_misma_corrida"
+    },
+    {
+      "hallazgo": "Los reportes demo con reserva de cinco filas no prueban que el script actual reproduzca exactamente ese ensayo",
+      "estado": "solicitar_version_exacta_y_manifiesto"
+    },
+    {
+      "hallazgo": "La clave del lote se transmite a Glue como --demo-entrada",
+      "archivo": "lambda_function.py",
+      "estado": "trazabilidad_estatica"
+    },
+    {
+      "hallazgo": "No se adjuntan registros originales, detalle Silver ni extractos Gold/Athena para auditar fila por fila",
+      "estado": "pendiente_verificacion_fisica"
+    }
+  ]
+}
