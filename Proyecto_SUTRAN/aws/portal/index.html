@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUTRAN | Carga de accidentes</title>
+<link rel="stylesheet" href="/site.css">
+<script src="/site.js" defer></script>
+<body>
+<main>
+  <header><span class="brand">SUTRAN</span><span class="section">Seguridad vial</span></header>
+  <h1>Carga de accidentes</h1>
+  <p class="intro">Sube tu CSV de accidentes con el formato de SUTRAN y consulta el estado del procesamiento.</p>
+  <form id="upload">
+    <label for="code">Código de acceso</label>
+    <input id="code" type="password" autocomplete="off" required>
+    <label for="file">Archivo CSV</label>
+    <input id="file" type="file" accept=".csv,text/csv" aria-describedby="format" required>
+    <small id="format">Columnas requeridas: FECHA_CORTE, FECHA, HORA, DEPARTAMENTO, CODIGO_VIA, KILOMETRO, MODALIDAD, FALLECIDOS y HERIDOS. Tamaño máximo: 2 MB.</small>
+    <button id="submit" type="submit">Subir archivo</button>
+  </form>
+  <output id="status" aria-live="polite" for="file code"></output>
+</main>
+</body>
+</html>

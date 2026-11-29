@@ -1,0 +1,168 @@
+{
+  "compatibilityLevel": 1606,
+  "model": {
+    "annotations": [
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ],
+    "culture": "es-ES",
+    "defaultMode": "directQuery",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "es-ES",
+    "tables": [
+      {
+        "name": "indicadores",
+        "columns": [
+          {
+            "name": "departamento",
+            "dataType": "string",
+            "lineageTag": "d112892e-05c0-4446-98f2-6356be09ec13",
+            "sourceColumn": "departamento",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "mes",
+            "dataType": "string",
+            "lineageTag": "5969df76-4626-4706-b567-31ea08919c33",
+            "sourceColumn": "mes",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "registros_accidentes",
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "80bd70de-aac7-40c2-ac3a-4403ce329f0b",
+            "sourceColumn": "registros_accidentes",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "fallecidos_reportados",
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "f2de6cf0-edb4-4061-89a7-6f17a75bbf21",
+            "sourceColumn": "fallecidos_reportados",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "heridos_reportados",
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "3879ff7e-2326-4a6a-9b97-635b3dfbc636",
+            "sourceColumn": "heridos_reportados",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "registros_duplicados_sospechosos",
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "4e06679e-2396-48c7-89b8-f083828a1130",
+            "sourceColumn": "registros_duplicados_sospechosos",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "registros_sin_fallecidos_informados",
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "6c455526-9313-4eab-a23a-3dea348981b3",
+            "sourceColumn": "registros_sin_fallecidos_informados",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "registros_velocidad",
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "65ee1df9-0647-4a3c-810d-048bed707871",
+            "sourceColumn": "registros_velocidad",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "exceso_promedio_kmh",
+            "dataType": "double",
+            "lineageTag": "12b68888-90fd-4e5b-8867-2c6607f04878",
+            "sourceColumn": "exceso_promedio_kmh",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "pasos_vehiculares_peajes",
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "89931e5f-c116-4c44-962d-7431b4b327e7",
+            "sourceColumn": "pasos_vehiculares_peajes",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "peajes_con_datos",
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "bc0b03b6-43f9-4540-9293-d3be4b88f404",
+            "sourceColumn": "peajes_con_datos",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "cobertura_velocidad",
+            "dataType": "boolean",
+            "lineageTag": "0f28b6b6-42db-4e0c-a617-d32f9ad6a4b0",
+            "sourceColumn": "cobertura_velocidad",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "cobertura_peajes",
+            "dataType": "boolean",
+            "lineageTag": "325f16fa-aba0-425a-b78a-76fb57cd8c25",
+            "sourceColumn": "cobertura_peajes",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "nivel_geografico",
+            "dataType": "string",
+            "lineageTag": "763c5b80-08ad-488f-9d8b-c7535655eb19",
+            "sourceColumn": "nivel_geografico",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "mes_objetivo",
+            "dataType": "string",
+            "lineageTag": "4f541bc5-c5cd-4303-b172-985bd89c8726",
+            "sourceColumn": "mes_objetivo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "prediccion_accidentes",
+            "dataType": "double",
+            "lineageTag": "1e87ef35-508c-4209-86f7-c43e999ef2bf",
+            "sourceColumn": "prediccion_accidentes",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "estado_prediccion",
+            "dataType": "string",
+            "lineageTag": "a8e2dfc7-13f4-4555-83a4-ae4f9ac0b85f",
+            "sourceColumn": "estado_prediccion",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "a4cb5d81-cd49-4131-80c5-a531490db006",
+        "partitions": [
+          {
+            "name": "indicadores",
+            "mode": "directQuery",
+            "source": {
+              "expression": [
+                "let",
+                "    Fuente = AmazonAthena.Databases(\"SUTRAN_Athena\", null, []),",
+                "    Catalogo = Fuente{[Name=\"AwsDataCatalog\", Kind=\"Database\"]}[Data],",
+                "    Esquema = Catalogo{[Name=\"sutran\", Kind=\"Schema\"]}[Data],",
+                "    Indicadores = Esquema{[Name=\"indicadores_demo\", Kind=\"Table\"]}[Data]",
+                "in",
+                "    Indicadores"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
