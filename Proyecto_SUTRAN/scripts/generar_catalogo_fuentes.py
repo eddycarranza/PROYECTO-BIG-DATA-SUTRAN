@@ -16,6 +16,9 @@ from urllib.parse import urlparse
 # Ruta por defecto al instalar este script en Proyecto_SUTRAN/scripts/.
 PROJECT = Path(__file__).resolve().parents[1]
 REPO = PROJECT.parent
+INVENTARIO = PROJECT / "config/sources_hdfs.json"
+LICENCIAS = PROJECT / "governance/revision_licencias.json"
+SALIDA = REPO / "docs/evidencias/gobierno"
 
 REQUIRED = (
     "id",
@@ -47,6 +50,65 @@ CONTEXT = {
 }
 
 
+def validate_fields(src, i):
+    if not isinstance(src, dict):
+        raise ValueError(f"Fuente {i}: se esperaba un objeto JSON.")
+    missing = [k for k in REQUIRED if k not in src or src[k] is None or src[k] == ""]
+    if missing:
+        raise ValueError(f"Fuente {i}: faltan campos: {', '.join(missing)}")
+    for key in (
+        "id",
+        "slug",
+        "original_name",
+        "stored_name",
+        "sha256",
+        "period",
+        "publisher",
+        "source_url",
+        "acquisition_date",
+        "format",
+        "encoding",
+        "planned_use",
+    ):
+        if not isinstance(src[key], str) or not src[key].strip():
+            raise ValueError(f"Fuente {i}: {key} debe ser texto no vacío.")
+
+
+def validate_metadata(src):
+    sid = src["id"]
+    if not re.fullmatch(r"[0-9a-fA-F]{64}", src["sha256"]):
+        raise ValueError(f"{sid}: SHA-256 declarado inválido.")
+    for key in ("bytes", "records_before_cleaning"):
+        if type(src[key]) is not int or src[key] < 0:
+            raise ValueError(f"{sid}: {key} debe ser entero no negativo.")
+    try:
+        date.fromisoformat(src["acquisition_date"])
+    except ValueError as exc:
+        raise ValueError(f"{sid}: fecha de adquisición inválida.") from exc
+    url = urlparse(src["source_url"])
+    if url.scheme not in ("https", "http") or not url.netloc:
+        raise ValueError(f"{sid}: URL de procedencia inválida.")
+
+
+def catalog_row(src):
+    slug = src["slug"]
+    family, state, purpose = CONTEXT.get(
+        slug, ("por_clasificar", "inventariada_sin_evidencia_revisada", "por_definir")
+    )
+    license_value = src.get("license") or src.get("licencia")
+    return {
+        **src,
+        "tipo_dato": family,
+        "estado_analitico_hito1": state,
+        "finalidad_analitica": purpose,
+        "responsable_tecnico_propuesto": "Ingenieria de Datos",
+        "responsable_validacion_propuesto": "Calidad y Gobierno de Datos",
+        "licencia_declarada": license_value or None,
+        "estado_revision_licencia": "pendiente_de_verificar",
+        "estado_verificacion_archivo": "no_comprobado_en_esta_auditoria",
+    }
+
+
 def build_catalog(inventory: dict) -> list[dict]:
     sources = inventory.get("sources")
     if not isinstance(sources, list) or not sources:
@@ -54,60 +116,14 @@ def build_catalog(inventory: dict) -> list[dict]:
     ids, slugs = set(), set()
     catalog = []
     for i, src in enumerate(sources, start=1):
-        if not isinstance(src, dict):
-            raise ValueError(f"Fuente {i}: se esperaba un objeto JSON.")
-        missing = [k for k in REQUIRED if k not in src or src[k] is None or src[k] == ""]
-        if missing:
-            raise ValueError(f"Fuente {i}: faltan campos: {', '.join(missing)}")
-        for key in (
-            "id",
-            "slug",
-            "original_name",
-            "stored_name",
-            "sha256",
-            "period",
-            "publisher",
-            "source_url",
-            "acquisition_date",
-            "format",
-            "encoding",
-            "planned_use",
-        ):
-            if not isinstance(src[key], str) or not src[key].strip():
-                raise ValueError(f"Fuente {i}: {key} debe ser texto no vacío.")
+        validate_fields(src, i)
         sid, slug = src["id"], src["slug"]
         if sid in ids or slug in slugs:
             raise ValueError(f"Identificador o slug duplicado: {sid} / {slug}")
         ids.add(sid)
         slugs.add(slug)
-        if not re.fullmatch(r"[0-9a-fA-F]{64}", src["sha256"]):
-            raise ValueError(f"{sid}: SHA-256 declarado inválido.")
-        for key in ("bytes", "records_before_cleaning"):
-            if type(src[key]) is not int or src[key] < 0:
-                raise ValueError(f"{sid}: {key} debe ser entero no negativo.")
-        try:
-            date.fromisoformat(src["acquisition_date"])
-        except ValueError as exc:
-            raise ValueError(f"{sid}: fecha de adquisición inválida.") from exc
-        url = urlparse(src["source_url"])
-        if url.scheme not in ("https", "http") or not url.netloc:
-            raise ValueError(f"{sid}: URL de procedencia inválida.")
-        family, state, purpose = CONTEXT.get(
-            slug, ("por_clasificar", "inventariada_sin_evidencia_revisada", "por_definir")
-        )
-        license_value = src.get("license") or src.get("licencia")
-        row = {
-            **src,
-            "tipo_dato": family,
-            "estado_analitico_hito1": state,
-            "finalidad_analitica": purpose,
-            "responsable_tecnico_propuesto": "Ingenieria de Datos",
-            "responsable_validacion_propuesto": "Calidad y Gobierno de Datos",
-            "licencia_declarada": license_value or None,
-            "estado_revision_licencia": "pendiente_de_verificar",
-            "estado_verificacion_archivo": "no_comprobado_en_esta_auditoria",
-        }
-        catalog.append(row)
+        validate_metadata(src)
+        catalog.append(catalog_row(src))
     return sorted(catalog, key=lambda row: row["id"])
 
 
@@ -152,15 +168,18 @@ def apply_license_review(rows: list[dict], review: dict) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--inventario", type=Path, default=PROJECT / "config/sources_hdfs.json")
-    parser.add_argument("--salida", type=Path, default=REPO / "docs/evidencias/gobierno")
-    parser.add_argument(
-        "--licencias", type=Path, default=PROJECT / "governance/revision_licencias.json"
-    )
-    args = parser.parse_args()
-    raw = args.inventario.read_bytes()
+    parser.parse_args()  # No se aceptan rutas externas por CLI.
+    for path in (
+        INVENTARIO,
+        LICENCIAS,
+        SALIDA / "catalogo_fuentes.json",
+        SALIDA / "catalogo_fuentes.csv",
+    ):
+        if not path.resolve().is_relative_to(REPO):
+            raise ValueError("La ruta de gobierno debe permanecer dentro del repositorio.")
+    raw = INVENTARIO.read_bytes()
     rows = build_catalog(json.loads(raw.decode("utf-8-sig")))
-    review_raw = args.licencias.read_bytes() if args.licencias.is_file() else None
+    review_raw = LICENCIAS.read_bytes() if LICENCIAS.is_file() else None
     if review_raw is not None:
         apply_license_review(rows, json.loads(review_raw.decode("utf-8-sig")))
     summary = {
@@ -177,18 +196,18 @@ def main() -> None:
     }
     report = {
         "alcance": "Inventario declarado y uso analítico histórico; no valida AWS ni archivos físicos.",
-        "inventario_archivo": args.inventario.name,
+        "inventario_archivo": INVENTARIO.name,
         "inventario_sha256": hashlib.sha256(raw).hexdigest(),
-        "revision_licencias_archivo": args.licencias.name if review_raw is not None else None,
+        "revision_licencias_archivo": LICENCIAS.name if review_raw is not None else None,
         "revision_licencias_sha256": hashlib.sha256(review_raw).hexdigest()
         if review_raw is not None
         else None,
         "resumen": summary,
         "fuentes": rows,
     }
-    args.salida.mkdir(parents=True, exist_ok=True)
-    json_path = args.salida / "catalogo_fuentes.json"
-    csv_path = args.salida / "catalogo_fuentes.csv"
+    SALIDA.mkdir(parents=True, exist_ok=True)
+    json_path = SALIDA / "catalogo_fuentes.json"
+    csv_path = SALIDA / "catalogo_fuentes.csv"
     json_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     fields = list(dict.fromkeys(key for row in rows for key in row))
     with csv_path.open("w", encoding="utf-8-sig", newline="") as stream:

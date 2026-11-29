@@ -8,6 +8,11 @@ from pathlib import Path, PurePosixPath
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[2]
+ZIP_EVIDENCIAS = ROOT / "Datos_originales" / "SUTRAN - Evidencias .zip"
+CALIDAD_HISTORICA = ROOT / "docs/evidencias/calidad/resultado_calidad.json"
+SALIDA = ROOT / "docs/evidencias/gobierno/auditoria_linaje_aws_52.json"
+SCRIPT_GLUE = "sutran_pipeline_glue.py"
+SCRIPT_PORTAL = "sutran_pipeline_lotes_portal.py"
 REPORTS = {
     "principal": "pipeline_principal_ultimo_resultado.json",
     "demo_duplicados": "demo_01_resultado_pipeline.json",
@@ -25,54 +30,37 @@ STANDARD = {
 }
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("zip", type=Path, help="ZIP de evidencias entregado por Eddy")
-    parser.add_argument(
-        "--salida",
-        type=Path,
-        default=ROOT / "docs/evidencias/gobierno/auditoria_linaje_aws_52.json",
-    )
-    parser.add_argument(
-        "--calidad-historica",
-        type=Path,
-        default=ROOT / "docs/evidencias/calidad/resultado_calidad.json",
-    )
-    args = parser.parse_args()
-    checks = []
-    fingerprints = {}
+def read_evidence(archive, name, fingerprints):
+    matches = [p for p in archive.namelist() if PurePosixPath(p).name == name]
+    if len(matches) != 1:
+        raise ValueError(f"Se esperaba exactamente un archivo {name}: {len(matches)}")
+    info = archive.getinfo(matches[0])
+    if info.file_size > 8 * 1024 * 1024:
+        raise ValueError(f"Evidencia demasiado grande: {name}")
+    data = archive.read(info)
+    fingerprints[name] = hashlib.sha256(data).hexdigest()
+    return data.decode("utf-8-sig")
 
-    def check(name, condition):
-        checks.append({"control": name, "cumple": bool(condition)})
 
-    with ZipFile(args.zip) as archive:
+def load_evidence(fingerprints):
+    if not ZIP_EVIDENCIAS.is_file():
+        raise FileNotFoundError(f"Coloque el ZIP de evidencias en {ZIP_EVIDENCIAS}")
+    with ZipFile(ZIP_EVIDENCIAS) as archive:
 
         def read(name):
-            matches = [p for p in archive.namelist() if PurePosixPath(p).name == name]
-            if len(matches) != 1:
-                raise ValueError(f"Se esperaba exactamente un archivo {name}: {len(matches)}")
-            data = archive.read(matches[0])
-            fingerprints[name] = hashlib.sha256(data).hexdigest()
-            return data.decode("utf-8-sig")
+            return read_evidence(archive, name, fingerprints)
 
-        def read_json(name):
-            return json.loads(read(name))
-
-        conf = read_json("Job details - Glue.json")
-        quality = read_json("control_calidad_ultimo_resultado.json")
-        trial = read_json("Arequipa_resultado_ensayo.json")
-        reports = {label: read_json(name) for label, name in REPORTS.items()}
-        scripts = {
-            name: read(name)
-            for name in (
-                "sutran_pipeline_glue.py",
-                "sutran_pipeline_lotes_portal.py",
-                "lambda_function.py",
-            )
-        }
+        conf = json.loads(read("Job details - Glue.json"))
+        quality = json.loads(read("control_calidad_ultimo_resultado.json"))
+        trial = json.loads(read("Arequipa_resultado_ensayo.json"))
+        reports = {label: json.loads(read(name)) for label, name in REPORTS.items()}
+        scripts = {name: read(name) for name in (SCRIPT_GLUE, SCRIPT_PORTAL, "lambda_function.py")}
         read("LEEME.txt")
         read("Arbol de prefijos S3.txt")
+    return conf, quality, trial, reports, scripts
 
+
+def summarize_reports(reports, check):
     summaries = {}
     for name, report in reports.items():
         check(f"{name}: estado success", report["status"] == "success")
@@ -119,6 +107,43 @@ def main():
             ],
         }
 
+    return summaries
+
+
+def compare_historical_quality(quality, fingerprints):
+    if not CALIDAD_HISTORICA.is_file():
+        return None
+    data = CALIDAD_HISTORICA.read_bytes()
+    historical = json.loads(data.decode("utf-8-sig"))
+    fingerprints["calidad_historica_local.json"] = hashlib.sha256(data).hexdigest()
+
+    def rule_keys(report):
+        return {(r["tabla"], r["regla"], r["severidad"]) for r in report["rules"]}
+
+    return {
+        "reglas_historicas": len(historical["rules"]),
+        "reglas_aws": len(quality["rules"]),
+        "solo_aws": sorted(rule_keys(quality) - rule_keys(historical)),
+        "solo_historico": sorted(rule_keys(historical) - rule_keys(quality)),
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.parse_args()  # Solo se admiten las rutas fijas del repositorio.
+    for path in (ZIP_EVIDENCIAS, CALIDAD_HISTORICA, SALIDA):
+        if not path.resolve().is_relative_to(ROOT):
+            raise ValueError("La ruta de auditoria debe permanecer dentro del repositorio.")
+    checks = []
+    fingerprints = {}
+
+    def check(name, condition):
+        checks.append({"control": name, "cumple": bool(condition)})
+
+    conf, quality, trial, reports, scripts = load_evidence(fingerprints)
+
+    summaries = summarize_reports(reports, check)
+
     check(
         "principal: archivo identico detectado",
         any(b["status"] == "duplicate_file" for b in reports["principal"]["accident_batches"]),
@@ -158,7 +183,7 @@ def main():
 
     # AST: leer constantes sin ejecutar los scripts de AWS.
     inventories = []
-    for name in ("sutran_pipeline_glue.py", "sutran_pipeline_lotes_portal.py"):
+    for name in (SCRIPT_GLUE, SCRIPT_PORTAL):
         tree = ast.parse(scripts[name])
         assignment = next(
             n
@@ -170,37 +195,22 @@ def main():
     check("scripts: inventarios originales iguales", inventories[0] == inventories[1])
     check("scripts: siete fuentes declaradas", set(inventories[0]) == set(STANDARD))
 
-    historical = None
-    rule_diff = None
-    if args.calidad_historica.is_file():
-        data = args.calidad_historica.read_bytes()
-        historical = json.loads(data.decode("utf-8-sig"))
-        fingerprints["calidad_historica_local.json"] = hashlib.sha256(data).hexdigest()
-
-        def rule_keys(report):
-            return {(r["tabla"], r["regla"], r["severidad"]) for r in report["rules"]}
-
-        rule_diff = {
-            "reglas_historicas": len(historical["rules"]),
-            "reglas_aws": len(quality["rules"]),
-            "solo_aws": sorted(rule_keys(quality) - rule_keys(historical)),
-            "solo_historico": sorted(rule_keys(historical) - rule_keys(quality)),
-        }
+    rule_diff = compare_historical_quality(quality, fingerprints)
 
     findings = [
         {
             "hallazgo": "Ambas variantes descargan nuevamente las siete fuentes Raw",
-            "archivo": "sutran_pipeline_glue.py y sutran_pipeline_lotes_portal.py",
+            "archivo": f"{SCRIPT_GLUE} y {SCRIPT_PORTAL}",
             "estado": "incrementalidad_pendiente",
         },
         {
             "hallazgo": "El principal enumera los lotes de entrada en cada corrida; seen solo vive durante esa corrida",
-            "archivo": "sutran_pipeline_glue.py",
+            "archivo": SCRIPT_GLUE,
             "estado": "reprocesamiento",
         },
         {
             "hallazgo": "La variante portal une el historico con demo_key, no con todos los lotes anteriores aceptados",
-            "archivo": "sutran_pipeline_lotes_portal.py",
+            "archivo": SCRIPT_PORTAL,
             "estado": "acumulacion_pendiente",
         },
         {
@@ -274,10 +284,8 @@ def main():
         "controles_totales": len(checks),
         "hallazgos_revision_estatica": findings,
     }
-    args.salida.parent.mkdir(parents=True, exist_ok=True)
-    args.salida.write_text(
-        json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
+    SALIDA.parent.mkdir(parents=True, exist_ok=True)
+    SALIDA.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(result["estado"])
     print(f"controles_documentales: {result['controles_superados']} / {len(checks)}")
     print(f"reglas_calidad_aws: {len(quality['rules'])}")
@@ -285,7 +293,7 @@ def main():
         f"calidad_y_principal_misma_corrida: {quality['run_id_pipeline'] == reports['principal']['run_id']}"
     )
     print("incrementalidad: PENDIENTE (revision estatica)")
-    print(f"JSON: {args.salida}")
+    print(f"JSON: {SALIDA}")
     return 0 if all(c["cumple"] for c in checks) else 1
 
 
