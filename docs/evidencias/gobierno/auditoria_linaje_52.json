@@ -1,0 +1,317 @@
+{
+  "estado": "CONSISTENTE",
+  "alcance": "Auditoría documental de evidencia histórica on-premise; no ejecución del pipeline.",
+  "run_id_pipeline": "20261008T203141Z_83442227",
+  "periodo": "2021-01-01 a 2021-09-30",
+  "totales": {
+    "originales": 287415,
+    "aceptados": 287330,
+    "cuarentena": 85,
+    "reglas_calidad": 75,
+    "advertencias": 4,
+    "bloqueos": 0,
+    "filas_gold": 218,
+    "registros_accidentes_gold": 4138
+  },
+  "linaje_fuentes": [
+    {
+      "fuente_id": "F01",
+      "publicador": "SUTRAN",
+      "url_origen": "https://www.datosabiertos.gob.pe/dataset/accidentes-de-tr%C3%A1nsito-en-carreteras",
+      "sha256_declarado": "62528d432d4259548709d5c4d0c8c033996796da6fefadc9ed59064fbb8b07f3",
+      "raw": "hdfs://sutran/sutran/raw/source=accidentes/acquired=2026-10-07/version=62528d432d4259548709d5c4d0c8c033996796da6fefadc9ed59064fbb8b07f3/accidentes_2020_2021.csv",
+      "silver": "hdfs://sutran/sutran/standardized/run=20261008T203141Z_83442227/accidentes",
+      "cuarentena": "hdfs://sutran/sutran/quarantine/run=20261008T203141Z_83442227/F01",
+      "originales": 8155,
+      "aceptados": 8148,
+      "rechazados": 7
+    },
+    {
+      "fuente_id": "F02",
+      "publicador": "SUTRAN",
+      "url_origen": "https://www.datosabiertos.gob.pe/dataset/excesos-de-velocidad-detectados-por-cinem%C3%B3metros",
+      "sha256_declarado": "0877182460457fe68afb013c208bc085eb285549d975dfd48b3e145bc9603395",
+      "raw": "hdfs://sutran/sutran/raw/source=velocidad_2019_2021/acquired=2026-10-07/version=0877182460457fe68afb013c208bc085eb285549d975dfd48b3e145bc9603395/velocidad_2019_2021.csv",
+      "silver": "hdfs://sutran/sutran/standardized/run=20261008T203141Z_83442227/velocidad_2019_2021",
+      "cuarentena": "hdfs://sutran/sutran/quarantine/run=20261008T203141Z_83442227/F02",
+      "originales": 160018,
+      "aceptados": 160018,
+      "rechazados": 0
+    },
+    {
+      "fuente_id": "F03",
+      "publicador": "Ministerio de Transportes y Comunicaciones",
+      "url_origen": "https://www.datosabiertos.gob.pe/dataset/flujo-vehicular-registrado-en-las-unidades-de-peaje-de-la-red-vial-nacional-2014-%E2%80%93-2026-i",
+      "sha256_declarado": "b0055a28c664fadd07ecd92f7bb37e2031684a323b822ba5354ec82a0de88cf0",
+      "raw": "hdfs://sutran/sutran/raw/source=flujo_peajes/acquired=2026-10-07/version=b0055a28c664fadd07ecd92f7bb37e2031684a323b822ba5354ec82a0de88cf0/flujo_peajes_2014_2026_t1.csv",
+      "silver": "hdfs://sutran/sutran/standardized/run=20261008T203141Z_83442227/flujo_peajes",
+      "cuarentena": "hdfs://sutran/sutran/quarantine/run=20261008T203141Z_83442227/F03",
+      "originales": 11532,
+      "aceptados": 11454,
+      "rechazados": 78
+    },
+    {
+      "fuente_id": "F04",
+      "publicador": "SUTRAN",
+      "url_origen": "https://www.datosabiertos.gob.pe/dataset/relacion-de-unidades-desconcentradas%20-2021-sutran",
+      "sha256_declarado": "95d97f7d66d6a56a6b6a922f5a886ae881256943a90620bbb5830fa62d64fce7",
+      "raw": "hdfs://sutran/sutran/raw/source=pesaje_2021/acquired=2026-10-07/version=95d97f7d66d6a56a6b6a922f5a886ae881256943a90620bbb5830fa62d64fce7/pesaje_2021.csv",
+      "silver": "hdfs://sutran/sutran/standardized/run=20261008T203141Z_83442227/pesaje_2021_contexto",
+      "cuarentena": "hdfs://sutran/sutran/quarantine/run=20261008T203141Z_83442227/F04",
+      "originales": 36,
+      "aceptados": 36,
+      "rechazados": 0
+    },
+    {
+      "fuente_id": "F05",
+      "publicador": "Ministerio de Transportes y Comunicaciones",
+      "url_origen": "https://portal.mtc.gob.pe/estadisticas/files/shapefiles/red_vial_nacional_dic18.zip",
+      "sha256_declarado": "ec2d279a21bb904b9ce348e11a2d0f9700530fd71c73b5fbbcd4e4763a76c5a7",
+      "raw": "hdfs://sutran/sutran/raw/source=red_vial_2018/acquired=2026-10-07/version=ec2d279a21bb904b9ce348e11a2d0f9700530fd71c73b5fbbcd4e4763a76c5a7/red_vial_nacional_2018.zip",
+      "silver": "hdfs://sutran/sutran/standardized/run=20261008T203141Z_83442227/red_vial_2018_atributos",
+      "cuarentena": "hdfs://sutran/sutran/quarantine/run=20261008T203141Z_83442227/F05",
+      "originales": 4546,
+      "aceptados": 4546,
+      "rechazados": 0
+    },
+    {
+      "fuente_id": "F06",
+      "publicador": "SUTRAN",
+      "url_origen": "https://www.datosabiertos.gob.pe/dataset/excesos-de-velocidad-detectados-por-cinem%C3%B3metros/resource/193c875e-4d5d-47a1-957e",
+      "sha256_declarado": "a684f8efa8fa9a0a149264284cc8f2dae4b44eff2ad821cec884365a551c7ff0",
+      "raw": "hdfs://sutran/sutran/raw/source=velocidad_2022/acquired=2026-10-07/version=a684f8efa8fa9a0a149264284cc8f2dae4b44eff2ad821cec884365a551c7ff0/velocidad_2022.xlsx",
+      "silver": "hdfs://sutran/sutran/standardized/run=20261008T203141Z_83442227/velocidad_2022_reserva",
+      "cuarentena": "hdfs://sutran/sutran/quarantine/run=20261008T203141Z_83442227/F06",
+      "originales": 103092,
+      "aceptados": 103092,
+      "rechazados": 0
+    },
+    {
+      "fuente_id": "F07",
+      "publicador": "SUTRAN",
+      "url_origen": "https://www.datosabiertos.gob.pe/dataset/relaci%C3%B3n-de-estaciones-de-pesaje/resource/5e8c1956-10ed-4449-8dda-fcca02f9f505",
+      "sha256_declarado": "5f5185f2505ddc4c57fc65b20fa4731dfef921947b773de3731409fed25d7e0f",
+      "raw": "hdfs://sutran/sutran/raw/source=pesaje_2022/acquired=2026-10-07/version=5f5185f2505ddc4c57fc65b20fa4731dfef921947b773de3731409fed25d7e0f/pesaje_2022.csv",
+      "silver": "hdfs://sutran/sutran/standardized/run=20261008T203141Z_83442227/pesaje_2022_reserva",
+      "cuarentena": "hdfs://sutran/sutran/quarantine/run=20261008T203141Z_83442227/F07",
+      "originales": 36,
+      "aceptados": 36,
+      "rechazados": 0
+    }
+  ],
+  "controles": [
+    {
+      "control": "IDs únicos en inventario",
+      "cumple": true
+    },
+    {
+      "control": "Mismo conjunto de fuentes",
+      "cumple": true
+    },
+    {
+      "control": "Corrida de calidad enlazada",
+      "cumple": true
+    },
+    {
+      "control": "Pipeline exitoso",
+      "cumple": true
+    },
+    {
+      "control": "Calidad sin bloqueos",
+      "cumple": true
+    },
+    {
+      "control": "F01: conteo Raw coincide",
+      "cumple": true
+    },
+    {
+      "control": "F01: balance Raw = aceptados + cuarentena",
+      "cumple": true
+    },
+    {
+      "control": "F01: SHA-256 declarado en ruta Raw",
+      "cumple": true
+    },
+    {
+      "control": "F01: conteos Silver y calidad",
+      "cumple": true
+    },
+    {
+      "control": "F01: conteo cuarentena",
+      "cumple": true
+    },
+    {
+      "control": "F02: conteo Raw coincide",
+      "cumple": true
+    },
+    {
+      "control": "F02: balance Raw = aceptados + cuarentena",
+      "cumple": true
+    },
+    {
+      "control": "F02: SHA-256 declarado en ruta Raw",
+      "cumple": true
+    },
+    {
+      "control": "F02: conteos Silver y calidad",
+      "cumple": true
+    },
+    {
+      "control": "F02: conteo cuarentena",
+      "cumple": true
+    },
+    {
+      "control": "F03: conteo Raw coincide",
+      "cumple": true
+    },
+    {
+      "control": "F03: balance Raw = aceptados + cuarentena",
+      "cumple": true
+    },
+    {
+      "control": "F03: SHA-256 declarado en ruta Raw",
+      "cumple": true
+    },
+    {
+      "control": "F03: conteos Silver y calidad",
+      "cumple": true
+    },
+    {
+      "control": "F03: conteo cuarentena",
+      "cumple": true
+    },
+    {
+      "control": "F04: conteo Raw coincide",
+      "cumple": true
+    },
+    {
+      "control": "F04: balance Raw = aceptados + cuarentena",
+      "cumple": true
+    },
+    {
+      "control": "F04: SHA-256 declarado en ruta Raw",
+      "cumple": true
+    },
+    {
+      "control": "F04: conteos Silver y calidad",
+      "cumple": true
+    },
+    {
+      "control": "F04: conteo cuarentena",
+      "cumple": true
+    },
+    {
+      "control": "F05: conteo Raw coincide",
+      "cumple": true
+    },
+    {
+      "control": "F05: balance Raw = aceptados + cuarentena",
+      "cumple": true
+    },
+    {
+      "control": "F05: SHA-256 declarado en ruta Raw",
+      "cumple": true
+    },
+    {
+      "control": "F05: conteos Silver y calidad",
+      "cumple": true
+    },
+    {
+      "control": "F05: conteo cuarentena",
+      "cumple": true
+    },
+    {
+      "control": "F06: conteo Raw coincide",
+      "cumple": true
+    },
+    {
+      "control": "F06: balance Raw = aceptados + cuarentena",
+      "cumple": true
+    },
+    {
+      "control": "F06: SHA-256 declarado en ruta Raw",
+      "cumple": true
+    },
+    {
+      "control": "F06: conteos Silver y calidad",
+      "cumple": true
+    },
+    {
+      "control": "F06: conteo cuarentena",
+      "cumple": true
+    },
+    {
+      "control": "F07: conteo Raw coincide",
+      "cumple": true
+    },
+    {
+      "control": "F07: balance Raw = aceptados + cuarentena",
+      "cumple": true
+    },
+    {
+      "control": "F07: SHA-256 declarado en ruta Raw",
+      "cumple": true
+    },
+    {
+      "control": "F07: conteos Silver y calidad",
+      "cumple": true
+    },
+    {
+      "control": "F07: conteo cuarentena",
+      "cumple": true
+    },
+    {
+      "control": "Total rechazos concilia con calidad",
+      "cumple": true
+    },
+    {
+      "control": "Clave departamento-mes única",
+      "cumple": true
+    },
+    {
+      "control": "Cardinalidad del CSV, Curated, Gold y join coincide",
+      "cumple": true
+    },
+    {
+      "control": "Ruta Gold coincide",
+      "cumple": true
+    },
+    {
+      "control": "Indicador solicitado tiene una fila única",
+      "cumple": true
+    }
+  ],
+  "indicador": {
+    "fila_csv": {
+      "departamento": "AREQUIPA",
+      "mes": "2021-09",
+      "registros_accidentes": 49,
+      "fallecidos_reportados": 5,
+      "heridos_reportados": 61,
+      "registros_duplicados_sospechosos": "0",
+      "registros_sin_fallecidos_informados": "0",
+      "registros_velocidad": "",
+      "exceso_promedio_kmh": "",
+      "pasos_vehiculares_peajes": "684225",
+      "peajes_con_datos": "9",
+      "cobertura_velocidad": "False",
+      "cobertura_peajes": "True",
+      "nivel_geografico": "departamento"
+    },
+    "curated": "hdfs://sutran/sutran/curated/run=20261008T203141Z_83442227/integracion_departamento_mes_2021",
+    "gold": "hdfs://sutran/sutran/serving/run=20261008T203141Z_83442227/indicadores_departamento_mes_2021",
+    "fuente_principal": "F01",
+    "fuentes_contextuales": [
+      "F02",
+      "F03"
+    ],
+    "formula": "COUNT(*) de registros aceptados F01 por departamento y mes, dentro del periodo de integración",
+    "transformacion": "pipeline_33.py: agregado mensual F01 y left joins con agregados F02/F03; la ausencia permanece nula"
+  },
+  "limitaciones": [
+    "No se recalcula el hash de archivos originales: solo se compara la huella declarada con la ruta.",
+    "No se inspeccionan filas Raw/Silver ni archivos Parquet de HDFS; no prueba linaje a nivel de evento.",
+    "No valida AWS, Glue, Power BI, incrementalidad ni fuentes contextuales pendientes.",
+    "Los registros de revisión de rutas 2018 no son rechazos adicionales: se conservan en accidentes aceptados."
+  ]
+}
