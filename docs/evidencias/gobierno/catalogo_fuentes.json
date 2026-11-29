@@ -2,11 +2,15 @@
   "alcance": "Inventario declarado y uso analítico histórico; no valida AWS ni archivos físicos.",
   "inventario_archivo": "sources_hdfs.json",
   "inventario_sha256": "ce4817c17743dcc57b245597805fc12d0c4c34ca4998f18a2b8598adbef34a0e",
+  "revision_licencias_archivo": "revision_licencias.json",
+  "revision_licencias_sha256": "5fad730f2e3a08a44f3f18ff4e9ddfa2ed9beb4ff81ad5ed13f9d3ea8b665089",
   "resumen": {
     "fuentes_inventariadas": 7,
     "registros_originales_declarados": 287415,
     "bytes_originales_declarados": 59179917,
-    "fuentes_sin_licencia_declarada": 7
+    "fuentes_sin_licencia_declarada": 7,
+    "fuentes_con_licencia_identificada_en_ficha": 5,
+    "fuentes_con_revision_pendiente": 2
   },
   "fuentes": [
     {
@@ -30,8 +34,14 @@
       "responsable_tecnico_propuesto": "Ingenieria de Datos",
       "responsable_validacion_propuesto": "Calidad y Gobierno de Datos",
       "licencia_declarada": null,
-      "estado_revision_licencia": "pendiente_de_verificar",
-      "estado_verificacion_archivo": "no_comprobado_en_esta_auditoria"
+      "estado_revision_licencia": "identificada_en_ficha",
+      "estado_verificacion_archivo": "no_comprobado_en_esta_auditoria",
+      "licencia_identificada_en_ficha": "Open Data Commons Attribution License",
+      "fecha_revision_licencia": "2026-11-29",
+      "url_evidencia_licencia": "https://www.datosabiertos.gob.pe/dataset/accidentes-de-tr%C3%A1nsito-en-carreteras",
+      "url_licencia": "https://opendatacommons.org/licenses/by/1-0/",
+      "observacion_licencia": "Ficha del conjunto: Open Data Commons Attribution License.",
+      "accion_licencia": "Atribuir entidad, fuente y licencia; respetar privacidad y derechos de terceros."
     },
     {
       "id": "F02",
@@ -54,8 +64,14 @@
       "responsable_tecnico_propuesto": "Ingenieria de Datos",
       "responsable_validacion_propuesto": "Calidad y Gobierno de Datos",
       "licencia_declarada": null,
-      "estado_revision_licencia": "pendiente_de_verificar",
-      "estado_verificacion_archivo": "no_comprobado_en_esta_auditoria"
+      "estado_revision_licencia": "identificada_en_ficha",
+      "estado_verificacion_archivo": "no_comprobado_en_esta_auditoria",
+      "licencia_identificada_en_ficha": "Open Data Commons Attribution License",
+      "fecha_revision_licencia": "2026-11-29",
+      "url_evidencia_licencia": "https://www.datosabiertos.gob.pe/dataset/excesos-de-velocidad-detectados-por-cinem%C3%B3metros",
+      "url_licencia": "https://opendatacommons.org/licenses/by/1-0/",
+      "observacion_licencia": "Ficha del conjunto: Open Data Commons Attribution License.",
+      "accion_licencia": "Atribuir entidad, fuente y licencia; respetar privacidad y derechos de terceros."
     },
     {
       "id": "F03",
@@ -78,8 +94,14 @@
       "responsable_tecnico_propuesto": "Ingenieria de Datos",
       "responsable_validacion_propuesto": "Calidad y Gobierno de Datos",
       "licencia_declarada": null,
-      "estado_revision_licencia": "pendiente_de_verificar",
-      "estado_verificacion_archivo": "no_comprobado_en_esta_auditoria"
+      "estado_revision_licencia": "pendiente_de_confirmacion",
+      "estado_verificacion_archivo": "no_comprobado_en_esta_auditoria",
+      "licencia_identificada_en_ficha": null,
+      "fecha_revision_licencia": "2026-11-29",
+      "url_evidencia_licencia": "https://www.datosabiertos.gob.pe/dataset/flujo-vehicular-registrado-en-las-unidades-de-peaje-de-la-red-vial-nacional-2014-%E2%80%93-2026-i",
+      "url_licencia": null,
+      "observacion_licencia": "Ficha: License Not Specified; acceso público. Documento de metadatos asociado localizado pero no inspeccionado (acceso 403); confirmar licencia y discrepancia de fecha de corte con MTC.",
+      "accion_licencia": "Confirmar términos con MTC antes de redistribuir originales; mantener referencia y limitar acceso mientras se aclara."
     },
     {
       "id": "F04",
@@ -102,8 +124,14 @@
       "responsable_tecnico_propuesto": "Ingenieria de Datos",
       "responsable_validacion_propuesto": "Calidad y Gobierno de Datos",
       "licencia_declarada": null,
-      "estado_revision_licencia": "pendiente_de_verificar",
-      "estado_verificacion_archivo": "no_comprobado_en_esta_auditoria"
+      "estado_revision_licencia": "identificada_en_ficha",
+      "estado_verificacion_archivo": "no_comprobado_en_esta_auditoria",
+      "licencia_identificada_en_ficha": "Open Data Commons Attribution License",
+      "fecha_revision_licencia": "2026-11-29",
+      "url_evidencia_licencia": "https://www.datosabiertos.gob.pe/dataset/relaci%C3%B3n-de-estaciones-de-pesaje",
+      "url_licencia": "https://opendatacommons.org/licenses/by/1-0/",
+      "observacion_licencia": "Ficha matriz de estaciones 2021 y 2022 declara Open Data Commons Attribution License; recurso 2021 disponible.",
+      "accion_licencia": "Atribuir entidad, fuente y licencia; respetar privacidad y derechos de terceros."
     },
     {
       "id": "F05",
@@ -126,8 +154,14 @@
       "responsable_tecnico_propuesto": "Ingenieria de Datos",
       "responsable_validacion_propuesto": "Calidad y Gobierno de Datos",
       "licencia_declarada": null,
-      "estado_revision_licencia": "pendiente_de_verificar",
-      "estado_verificacion_archivo": "no_comprobado_en_esta_auditoria"
+      "estado_revision_licencia": "pendiente_de_confirmacion",
+      "estado_verificacion_archivo": "no_comprobado_en_esta_auditoria",
+      "licencia_identificada_en_ficha": null,
+      "fecha_revision_licencia": "2026-11-29",
+      "url_evidencia_licencia": "https://portal.mtc.gob.pe/estadisticas/descarga.html",
+      "url_licencia": null,
+      "observacion_licencia": "Portal oficial ofrece el Shapefile 2018; no se localizó licencia expresa en la página. ZIP no inspeccionado; consultar metadatos o entidad.",
+      "accion_licencia": "Confirmar términos con MTC antes de redistribuir originales; mantener referencia y limitar acceso mientras se aclara."
     },
     {
       "id": "F06",
@@ -150,8 +184,14 @@
       "responsable_tecnico_propuesto": "Ingenieria de Datos",
       "responsable_validacion_propuesto": "Calidad y Gobierno de Datos",
       "licencia_declarada": null,
-      "estado_revision_licencia": "pendiente_de_verificar",
-      "estado_verificacion_archivo": "no_comprobado_en_esta_auditoria"
+      "estado_revision_licencia": "identificada_en_ficha",
+      "estado_verificacion_archivo": "no_comprobado_en_esta_auditoria",
+      "licencia_identificada_en_ficha": "Open Data Commons Attribution License",
+      "fecha_revision_licencia": "2026-11-29",
+      "url_evidencia_licencia": "https://www.datosabiertos.gob.pe/dataset/excesos-de-velocidad-detectados-por-cinem%C3%B3metros",
+      "url_licencia": "https://opendatacommons.org/licenses/by/1-0/",
+      "observacion_licencia": "Ficha matriz declara Open Data Commons Attribution License; recurso 2022 enlazado.",
+      "accion_licencia": "Atribuir entidad, fuente y licencia; respetar privacidad y derechos de terceros."
     },
     {
       "id": "F07",
@@ -174,8 +214,14 @@
       "responsable_tecnico_propuesto": "Ingenieria de Datos",
       "responsable_validacion_propuesto": "Calidad y Gobierno de Datos",
       "licencia_declarada": null,
-      "estado_revision_licencia": "pendiente_de_verificar",
-      "estado_verificacion_archivo": "no_comprobado_en_esta_auditoria"
+      "estado_revision_licencia": "identificada_en_ficha",
+      "estado_verificacion_archivo": "no_comprobado_en_esta_auditoria",
+      "licencia_identificada_en_ficha": "Open Data Commons Attribution License",
+      "fecha_revision_licencia": "2026-11-29",
+      "url_evidencia_licencia": "https://www.datosabiertos.gob.pe/dataset/relaci%C3%B3n-de-estaciones-de-pesaje",
+      "url_licencia": "https://opendatacommons.org/licenses/by/1-0/",
+      "observacion_licencia": "Ficha matriz declara Open Data Commons Attribution License; recurso 2022 enlazado.",
+      "accion_licencia": "Atribuir entidad, fuente y licencia; respetar privacidad y derechos de terceros."
     }
   ]
 }

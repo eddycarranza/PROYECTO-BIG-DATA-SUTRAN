@@ -1,7 +1,7 @@
 """Sección 5.2: catálogo de gobierno a partir del inventario del proyecto.
 
 No requiere AWS, Docker, Spark ni los archivos de datos originales.
-El catálogo documenta metadatos; no certifica licencias, integridad física ni linaje.
+El catálogo incorpora una revisión documental opcional de licencias; no certifica derechos, integridad física ni linaje.
 """
 
 import argparse
@@ -89,23 +89,61 @@ def build_catalog(inventory: dict) -> list[dict]:
     return sorted(catalog, key=lambda row: row["id"])
 
 
+def apply_license_review(rows: list[dict], review: dict) -> None:
+    """Enlaza la evidencia por fuente y versión declarada, sin alterar el inventario."""
+    entries = review["fuentes"]
+    index = {entry["id"]: entry for entry in entries}
+    if len(index) != len(entries):
+        raise ValueError("Identificadores duplicados en la revisión de licencias.")
+    for row in rows:
+        entry = index.get(row["id"])
+        if not entry:
+            continue
+        if entry["slug"] != row["slug"] or entry["sha256_inventario"].lower() != row["sha256"].lower():
+            row["estado_revision_licencia"] = "pendiente_por_cambio_de_version"
+            continue
+        state = entry["estado_revision"]
+        license_name = entry["licencia_identificada"]
+        if state not in {"identificada", "pendiente"} or (state == "identificada") != bool(license_name):
+            raise ValueError(f"Estado de licencia inconsistente: {row['id']}")
+        row.update({
+            "licencia_identificada_en_ficha": license_name,
+            "estado_revision_licencia": "identificada_en_ficha" if state == "identificada" else "pendiente_de_confirmacion",
+            "fecha_revision_licencia": entry["fecha_revision"],
+            "url_evidencia_licencia": entry["url_evidencia"],
+            "url_licencia": entry["url_licencia"],
+            "observacion_licencia": entry["observacion"],
+            "accion_licencia": entry["accion"],
+        })
+        if row["licencia_declarada"] and license_name and row["licencia_declarada"] != license_name:
+            row["estado_revision_licencia"] = "pendiente_por_discrepancia"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inventario", type=Path, default=PROJECT / "config/sources_hdfs.json")
     parser.add_argument("--salida", type=Path, default=REPO / "docs/evidencias/gobierno")
+    parser.add_argument("--licencias", type=Path, default=PROJECT / "governance/revision_licencias.json")
     args = parser.parse_args()
     raw = args.inventario.read_bytes()
     rows = build_catalog(json.loads(raw.decode("utf-8-sig")))
+    review_raw = args.licencias.read_bytes() if args.licencias.is_file() else None
+    if review_raw is not None:
+        apply_license_review(rows, json.loads(review_raw.decode("utf-8-sig")))
     summary = {
         "fuentes_inventariadas": len(rows),
         "registros_originales_declarados": sum(r["records_before_cleaning"] for r in rows),
         "bytes_originales_declarados": sum(r["bytes"] for r in rows),
         "fuentes_sin_licencia_declarada": sum(r["licencia_declarada"] is None for r in rows),
+        "fuentes_con_licencia_identificada_en_ficha": sum(r["estado_revision_licencia"] == "identificada_en_ficha" for r in rows),
+        "fuentes_con_revision_pendiente": sum(r["estado_revision_licencia"] != "identificada_en_ficha" for r in rows),
     }
     report = {
         "alcance": "Inventario declarado y uso analítico histórico; no valida AWS ni archivos físicos.",
         "inventario_archivo": args.inventario.name,
         "inventario_sha256": hashlib.sha256(raw).hexdigest(),
+        "revision_licencias_archivo": args.licencias.name if review_raw is not None else None,
+        "revision_licencias_sha256": hashlib.sha256(review_raw).hexdigest() if review_raw is not None else None,
         "resumen": summary,
         "fuentes": rows,
     }
