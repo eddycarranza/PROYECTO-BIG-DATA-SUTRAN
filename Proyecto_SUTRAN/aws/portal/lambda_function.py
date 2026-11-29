@@ -4,12 +4,13 @@ import json
 from urllib.parse import unquote_plus
 
 import boto3
+from botocore.config import Config
 
 BUCKET = "sutran-g5-datos-2026-4821"
 PREFIX = "demo/entradas/accidentes/"
 JOB = "sutran-pipeline-completo"
 SCRIPT = f"s3://{BUCKET}/scripts/demo/incremental/__SCRIPT_VERSION__/sutran_pipeline_incremental.py"
-glue = boto3.client("glue")
+glue = boto3.client("glue", config=Config(connect_timeout=3, read_timeout=5))
 
 
 def lambda_handler(event, context):
@@ -19,7 +20,11 @@ def lambda_handler(event, context):
             continue
         source = record["s3"]
         key = unquote_plus(source["object"]["key"])
-        if source["bucket"]["name"] != BUCKET or not key.startswith(PREFIX) or not key.endswith(".csv"):
+        if (
+            source["bucket"]["name"] != BUCKET
+            or not key.startswith(PREFIX)
+            or not key.endswith(".csv")
+        ):
             continue
         run = glue.start_job_run(
             JobName=JOB,

@@ -87,6 +87,9 @@
             "BUCKET": {
               "Ref": "Bucket"
             },
+            "BUCKET_OWNER": {
+              "Ref": "AWS::AccountId"
+            },
             "ACCESS_CODE": {
               "Ref": "AccessCode"
             }

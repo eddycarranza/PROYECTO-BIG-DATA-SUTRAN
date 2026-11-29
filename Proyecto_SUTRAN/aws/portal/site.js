@@ -1,12 +1,12 @@
 const form = document.querySelector('#upload');
-const status = document.querySelector('#status');
+const statusOutput = document.querySelector('#status');
 const button = document.querySelector('#submit');
 const maxBytes = 2 * 1024 * 1024;
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 function show(message, error = false) {
-  status.textContent = message;
-  status.className = error ? 'error' : '';
+  statusOutput.textContent = message;
+  statusOutput.className = error ? 'error' : '';
 }
 
 async function api(path, options) {
@@ -19,7 +19,7 @@ async function api(path, options) {
 form.addEventListener('submit', async event => {
   event.preventDefault();
   const file = document.querySelector('#file').files[0];
-  if (!file || !file.name.toLowerCase().endsWith('.csv') || file.size > maxBytes) {
+  if (!file?.name.toLowerCase().endsWith('.csv') || file.size > maxBytes) {
     show('Selecciona un archivo CSV de hasta 2 MB.', true);
     return;
   }

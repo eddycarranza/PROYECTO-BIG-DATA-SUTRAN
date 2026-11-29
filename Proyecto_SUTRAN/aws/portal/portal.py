@@ -13,11 +13,21 @@ from uuid import uuid4
 import boto3
 
 BUCKET = os.environ["BUCKET"]
+BUCKET_OWNER = os.environ["BUCKET_OWNER"]
 ACCESS_CODE = os.environ["ACCESS_CODE"]
 JOB = "sutran-pipeline-completo"
 PREFIX = "demo/entradas/accidentes/web-"
-COLUMNS = ("fecha_corte", "fecha", "hora", "departamento", "codigo_via",
-           "kilometro", "modalidad", "fallecidos", "heridos")
+COLUMNS = (
+    "fecha_corte",
+    "fecha",
+    "hora",
+    "departamento",
+    "codigo_via",
+    "kilometro",
+    "modalidad",
+    "fallecidos",
+    "heridos",
+)
 MAX_BYTES = 2 * 1024 * 1024
 HTML = Path(__file__).with_name("index.html").read_text(encoding="utf-8")
 S3 = boto3.client("s3")
@@ -54,8 +64,11 @@ def normalize_csv(data):
     names = []
     for name in next(reader, []):
         folded = unicodedata.normalize("NFKD", name.strip().lower())
-        names.append(re.sub(r"[^a-z0-9]+", "_", "".join(
-            c for c in folded if not unicodedata.combining(c))).strip("_"))
+        names.append(
+            re.sub(
+                r"[^a-z0-9]+", "_", "".join(c for c in folded if not unicodedata.combining(c))
+            ).strip("_")
+        )
     if len(names) != len(COLUMNS) or set(names) != set(COLUMNS):
         raise ValueError("El encabezado debe contener las nueve columnas de accidentes SUTRAN.")
     positions = [names.index(name) for name in COLUMNS]
@@ -80,10 +93,14 @@ def normalize_csv(data):
         if not row[3] or row[3].upper() in {"NI", "N.I."}:
             raise ValueError(f"La fila {reader.line_num} requiere un departamento.")
         if any(any(c in value for c in "\r\n") for value in row):
-            raise ValueError(f"La fila {reader.line_num} contiene un salto de línea dentro de un campo.")
+            raise ValueError(
+                f"La fila {reader.line_num} contiene un salto de línea dentro de un campo."
+            )
         for column in (7, 8):
             if row[column] and not re.fullmatch(r"\d{1,8}", row[column]):
-                raise ValueError(f"La fila {reader.line_num} requiere conteos enteros no negativos.")
+                raise ValueError(
+                    f"La fila {reader.line_num} requiere conteos enteros no negativos."
+                )
         if row[5] and not re.fullmatch(r"\d{1,9}([.,]\d{1,5})?", row[5]):
             raise ValueError(f"La fila {reader.line_num} tiene un kilómetro inválido.")
         writer.writerow(row)
@@ -121,7 +138,11 @@ def handler(event, context):
     if len(body) > MAX_BYTES * 2:
         return reply(413, {"error": "El CSV supera el límite de carga."})
     try:
-        data = base64.b64decode(body, validate=True) if event.get("isBase64Encoded") else body.encode("utf-8")
+        data = (
+            base64.b64decode(body, validate=True)
+            if event.get("isBase64Encoded")
+            else body.encode("utf-8")
+        )
     except ValueError:
         return reply(400, {"error": "El archivo no se pudo leer."})
     if len(data) > MAX_BYTES:
@@ -129,11 +150,19 @@ def handler(event, context):
     try:
         data = normalize_csv(data)
     except UnicodeError:
-        return reply(422, {"error": "El CSV contiene caracteres incompatibles con el formato SUTRAN."})
+        return reply(
+            422, {"error": "El CSV contiene caracteres incompatibles con el formato SUTRAN."}
+        )
     except csv.Error:
         return reply(422, {"error": "El CSV tiene delimitadores o comillas inválidos."})
     except ValueError as exc:
         return reply(422, {"error": str(exc)})
     ticket = uuid4().hex
-    S3.put_object(Bucket=BUCKET, Key=PREFIX + ticket + ".csv", Body=data, ContentType="text/csv")
+    S3.put_object(
+        Bucket=BUCKET,
+        Key=PREFIX + ticket + ".csv",
+        Body=data,
+        ContentType="text/csv",
+        ExpectedBucketOwner=BUCKET_OWNER,
+    )
     return reply(202, {"ticket": ticket})
