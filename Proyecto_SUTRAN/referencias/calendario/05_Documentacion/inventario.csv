@@ -1,0 +1,25 @@
+archivo,uso,ubicacion_sugerida,estado,bytes,sha256
+02_Datos_Originales/normas.csv,Fuentes y codificación normativa,Datos_originales/ o catálogo documental externo según política del equipo,Disponible,8071,41e23cc366547eb5a6a0ae23c8d6ce41817a56f7dd8cb36d9e8fc7b02782fe10
+02_Datos_Originales/normativa/DL713.pdf,Fuentes y codificación normativa,Datos_originales/ o catálogo documental externo según política del equipo,Disponible,76664,1e5bc5605c35097506f9f780bf5007f9f285f44ce89d90b070f7da169e592599
+02_Datos_Originales/normativa/DS059.pdf,Fuentes y codificación normativa,Datos_originales/ o catálogo documental externo según política del equipo,Disponible,225806,472422d90adaa2a58a6d808fd27740c4b877577ca6c47b3350eee3a7a8563414
+02_Datos_Originales/normativa/DS194.pdf,Fuentes y codificación normativa,Datos_originales/ o catálogo documental externo según política del equipo,Disponible,219077,12cee3b364e3e9a1bee445cfe8109fb83b69e19631916d8e9f58296a2b071c55
+02_Datos_Originales/normativa/IF005.pdf,Fuentes y codificación normativa,Datos_originales/ o catálogo documental externo según política del equipo,Disponible,206219,e5e9ae91570f76bf885145b68c6ca4d939e59617f56792e04de7e94643f56b81
+02_Datos_Originales/normativa/L4185.pdf,Fuentes y codificación normativa,Datos_originales/ o catálogo documental externo según política del equipo,Disponible,35399,1893d2c0d7c75629a6ba2f1c071e949d2a3dbe64181d326bf5d32adae1f22527
+02_Datos_Originales/reglas.csv,Fuentes y codificación normativa,Datos_originales/ o catálogo documental externo según política del equipo,Disponible,6401,69c4881504863316a6da7959f416a3fb388629c8e456f33cc604232fd339b2fd
+03_Datos_Procesados/calendario_mes.csv,Tabla derivada validada,Área de entrega a Renzo; promoción a Silver/Curated por el integrador,Disponible,1076,6123d2cf6708d6052fbff866f3271960494100f9bfc52371f2667625eff14409
+03_Datos_Procesados/calendario_mes.parquet,Tabla derivada validada,Área de entrega a Renzo; promoción a Silver/Curated por el integrador,Disponible,3397,c87e0ad240e7916e76a4faa4ae2c249ad27726994a5d4ec5dbc6a4dfb05651e6
+03_Datos_Procesados/calendario_mes_al_origen.csv,Tabla derivada validada,Área de entrega a Renzo; promoción a Silver/Curated por el integrador,Disponible,853,ee6e6dfb709474869ddbc66121cd2e46bd75355a7b52790ffb0b7f8cf9b13c98
+03_Datos_Procesados/calendario_mes_al_origen.parquet,Tabla derivada validada,Área de entrega a Renzo; promoción a Silver/Curated por el integrador,Disponible,2273,29495810ccc7976cf1b268b3ff9f99df5db25f8bad55afd8db8503890758d01c
+03_Datos_Procesados/dim_calendario.csv,Tabla derivada validada,Área de entrega a Renzo; promoción a Silver/Curated por el integrador,Disponible,68679,02147d95343b6834461da7a9061117118e9d0ac63555658f359e6d03e4ac0616
+03_Datos_Procesados/dim_calendario.parquet,Tabla derivada validada,Área de entrega a Renzo; promoción a Silver/Curated por el integrador,Disponible,15448,1a6eebb10a6e281ad8241a701059a6b99c0355407afd4eb344f71a42a6467406
+03_Datos_Procesados/eventos_fecha.csv,Tabla derivada validada,Área de entrega a Renzo; promoción a Silver/Curated por el integrador,Disponible,27258,778a6198dc4e71df3c05c13ecec62559c8ca0b944e0e9fa9c8d1a444044008b3
+03_Datos_Procesados/eventos_fecha.parquet,Tabla derivada validada,Área de entrega a Renzo; promoción a Silver/Curated por el integrador,Disponible,5389,0b17476031f222a2b74dcd67b3454b07060124fabefe37b742909d8e9ad80a25
+04_Scripts/calendario.py,Construcción y pruebas,Proyecto_SUTRAN/scripts/ con sus rutas de entrada configuradas,Disponible,6056,e8246c692176b67dff4f21b67dae892c672934d0d764958875ca8a24f5945864
+04_Scripts/requirements.txt,Construcción y pruebas,Proyecto_SUTRAN/scripts/ con sus rutas de entrada configuradas,Disponible,16,20dfeedebd29facaf79f73eaa61771666703216fa0d2f4e330068e8877948fc8
+04_Scripts/validar.py,Construcción y pruebas,Proyecto_SUTRAN/scripts/ con sus rutas de entrada configuradas,Disponible,4186,c1a85f0f498ddb0c8ff8b3328c6281fba6902f1e205520b87350f2223ca57cbf
+05_Documentacion/diccionario.csv,Diccionario y linaje,Proyecto_SUTRAN/documentation/,Disponible,4623,119e0f341239a80e808c1f4b9b8b90433e38d0fb4a5829c893137886db2e468c
+06_Evidencias/adquisicion.csv,Evidencia de fase 2,docs/evidencias/calendario/,Disponible,3650,0cccd9877c6cdfafe91b652994db4967247d71fd3c9089c7199623685f5329e7
+06_Evidencias/incidencias_web.csv,Evidencia de fase 2,docs/evidencias/calendario/,Disponible,981,48350ed5a99d2535ecbb7e5e838de1b6540da6dfdef60d010276a0996257e42b
+06_Evidencias/reproducibilidad.txt,Evidencia de fase 2,docs/evidencias/calendario/,Disponible,270,6ec36adc443bcd4690031a87da36368945c757cb8ed24cbc25af9b69cf61b295
+06_Evidencias/validacion.json,Evidencia de fase 2,docs/evidencias/calendario/,Disponible,738,07e105aceb4f7b40bceaa03257564486b56e8363510622bcb87ec96319d54db0
+README.md,Instrucciones de uso,Documentación de la entrega,Disponible,7116,9e167e873fbeb476b1ef6ef1e01307c8e82d843fe7a4e353567c45a3374d7fd3

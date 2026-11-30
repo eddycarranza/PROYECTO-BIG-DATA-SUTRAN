@@ -1,0 +1,34 @@
+{
+  "referencia": {
+    "filas": "600",
+    "departamentos": "25",
+    "meses": "24",
+    "precipitaciones": "600",
+    "cobertura_minima": "0.970002"
+  },
+  "ejemplo": {
+    "departamento": "LA LIBERTAD",
+    "mes": "2021-10",
+    "registros_accidentes": "6",
+    "feriados_nacionales": "1",
+    "dias_compensables": "1",
+    "dias_fin_semana": "10",
+    "precipitacion_senamhi_mm": "53.761924"
+  },
+  "control": {
+    "filas_antes": "219",
+    "filas_despues": "219",
+    "accidentes_antes": "4144",
+    "accidentes_despues": "4144",
+    "pronosticos_antes": "215",
+    "pronosticos_despues": "215",
+    "filas_lluvia": "219",
+    "sin_cruce": "0"
+  },
+  "consultas_athena": {
+    "referencia": "26442532-6d38-4eec-b0c5-a65241451c89",
+    "ejemplo": "5391e4f1-563c-468a-bde8-837eeaaf85cc",
+    "control": "f55fca20-8507-48ab-8037-c54f6225ca4e"
+  },
+  "cobertura_superficie_ejemplo": "0.999055"
+}

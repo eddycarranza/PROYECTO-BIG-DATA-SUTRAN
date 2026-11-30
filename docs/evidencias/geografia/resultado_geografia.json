@@ -1,0 +1,104 @@
+{
+  "spark": "3.5.9",
+  "dataset": "hdfs://sutran/sutran/modeling_42/dataset=20261009T002017Z_9fd86e62",
+  "particiones": {
+    "test": {
+      "desde": "2021-07-01",
+      "hasta": "2021-09-01",
+      "filas": 75
+    },
+    "train": {
+      "desde": "2020-02-01",
+      "hasta": "2021-06-01",
+      "filas": 371
+    }
+  },
+  "geografia_sha256": "2306e54e4dae2c5398172a9573135a8b4f6b5febc7af0276cf317d9396e7f77c",
+  "variables_geograficas": [
+    "area_departamento_km2",
+    "longitud_red_vial_km",
+    "cantidad_rutas",
+    "cantidad_elementos_viales",
+    "longitud_asfaltada_km",
+    "porcentaje_via_asfaltada",
+    "densidad_vial_km_por_100km2"
+  ],
+  "filas_antes": 446,
+  "filas_despues": 446,
+  "filas_sin_geografia": 0,
+  "diferencia_maxima_base_publicada": 0.0,
+  "metricas": {
+    "persistencia": {
+      "n": 75,
+      "mae": 5.253333333333333,
+      "rmse": 6.918574034197124
+    },
+    "regresion_base": {
+      "n": 75,
+      "mae": 5.237865140138575,
+      "rmse": 7.105064178893722
+    },
+    "regresion_geografia": {
+      "n": 75,
+      "mae": 5.084712557066553,
+      "rmse": 7.0392197741282985
+    }
+  },
+  "delta_geografia_frente_a_base": {
+    "mae": -0.15315258307202217,
+    "rmse": -0.06584440476542319
+  },
+  "por_mes": {
+    "2021-07-01": {
+      "persistencia": {
+        "n": 25,
+        "mae": 4.0,
+        "rmse": 5.1536394906900505
+      },
+      "regresion_base": {
+        "n": 25,
+        "mae": 4.511005055745301,
+        "rmse": 6.199988521844324
+      },
+      "regresion_geografia": {
+        "n": 25,
+        "mae": 4.3910045632418635,
+        "rmse": 6.162499437453132
+      }
+    },
+    "2021-08-01": {
+      "persistencia": {
+        "n": 25,
+        "mae": 5.4,
+        "rmse": 6.8905732707808856
+      },
+      "regresion_base": {
+        "n": 25,
+        "mae": 6.28935888861899,
+        "rmse": 8.811152940315708
+      },
+      "regresion_geografia": {
+        "n": 25,
+        "mae": 6.121375115929422,
+        "rmse": 8.744215325569662
+      }
+    },
+    "2021-09-01": {
+      "persistencia": {
+        "n": 25,
+        "mae": 6.36,
+        "rmse": 8.340263784797218
+      },
+      "regresion_base": {
+        "n": 25,
+        "mae": 4.913231476051433,
+        "rmse": 5.947229367525745
+      },
+      "regresion_geografia": {
+        "n": 25,
+        "mae": 4.741757992028372,
+        "rmse": 5.849285777673977
+      }
+    }
+  }
+}

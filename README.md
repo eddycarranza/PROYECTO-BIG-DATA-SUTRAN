@@ -1,26 +1,83 @@
-# SUTRAN: procesamiento de datos y modelo base
+# SUTRAN en AWS
 
-Proyecto del Grupo 5 del curso Big Data y Analítica de Datos de la UPAO. Trabajamos con datos públicos de accidentes, velocidad y flujo en peajes para preparar tablas limpias, explorar sus resultados y entrenar un primer modelo.
+Proyecto del Grupo 5 de Big Data y Analítica de Datos de la Universidad Privada Antenor Orrego. Integramos datos públicos de accidentes, excesos de velocidad y flujo vehicular, junto con referencias de pesaje y red vial. El tablero permite comparar registros por departamento y mes y consultar un pronóstico para el mes siguiente.
 
-El modelo estima cuántos **registros de accidentes** podría tener un departamento el mes siguiente, usando la información del mes anterior. Es una regresión lineal regularizada de Spark MLlib. Este avance llega hasta el análisis exploratorio y el modelo base del punto 4.2.
+El despliegue final está en AWS, en la región de Ohio (`us-east-2`). El laboratorio con Hadoop, YARN y Spark corresponde al Hito 1. Lo usamos para entrenar el modelo y medir la escalabilidad con volúmenes de 1×, 10× y 100×.
+
+## Probar la carga desde el navegador
+
+1. Abrir el [portal de carga SUTRAN](https://4hxevsoquqox3etpemp5xcf6ii0rfzkv.lambda-url.us-east-2.on.aws/) en Chrome e ingresar el código que entrega el equipo por separado. El docente puede hacer la carga con su propio CSV desde el navegador, sin cuenta de AWS.
+2. Antes de subirlo, abrir el informe en Power BI Desktop, seleccionar el departamento del lote y anotar **Accidentes registrados**. Revisar también el filtro de mes si se quiere comparar un período específico.
+3. Seleccionar el CSV en el portal, pulsar **Subir archivo** y esperar el mensaje **Procesamiento completado**. Al terminar, el informe abierto en DirectQuery consulta los datos en su siguiente ciclo de actualización.
+4. Comparar el resultado con los mismos filtros. Si se repite el archivo, el total debe mantenerse. Para confirmar la deduplicación, el equipo puede consultar cuántas filas aceptó Glue y cuántas detectó como duplicadas.
+
+El portal acepta CSV de hasta **2 MiB**. Estos son los encabezados del archivo de prueba, que usa punto y coma como separador:
+
+```text
+FECHA_CORTE;FECHA;HORA;DEPARTAMENTO;CODIGO_VIA;KILOMETRO;MODALIDAD;FALLECIDOS;HERIDOS
+```
+
+Para la sustentación se puede usar un archivo del docente con el mismo formato. Los dos CSV de los ensayos de octubre están en [las muestras del portal](Proyecto_SUTRAN/ejemplos/portal/). Ya fueron procesados y se pueden usar para repetir el control de duplicados. Conviene cargar primero un lote con registros aún pendientes de incorporar si se quiere ver subir el conteo. El archivo [entrada_modelo.csv](Proyecto_SUTRAN/ejemplos/entrada_modelo.csv) es para la prueba local de inferencia y tiene su propio esquema. [Procedencia de las fuentes originales](Datos_originales/README.md)
+
+## Qué ocurre en AWS
+
+**Portal → Amazon S3 → AWS Lambda → AWS Glue → Amazon Athena → Power BI**
+
+El portal guarda el CSV en `demo/entradas/accidentes/`. La notificación de S3 activa Lambda, que inicia el trabajo `sutran-pipeline-completo` con la clave del lote. La primera ejecución parte de una línea base ya procesada. Las siguientes recuperan el estado guardado, validan el CSV y comparan las huellas del archivo y de sus filas con el histórico.
+
+Glue agrega las filas nuevas a los indicadores del departamento y mes correspondientes y recalcula la predicción para las claves afectadas con el modelo guardado. Después publica el Parquet que lee Athena. Los reportes de procesamiento y calidad de la corrida tienen el mismo `run_id` y se guardan en S3, bajo `resultados/demo/incremental/ejecuciones/`.
+
+### Qué comprobamos
+
+| Prueba en La Libertad | Accidentes registrados en Power BI | Resultado de Glue |
+|---|---:|---|
+| Primer CSV de octubre de 2021 | 182 → 185 | 3 filas nuevas |
+| Segundo CSV de octubre de 2021 | 185 → 188 | 3 filas nuevas |
+| Recarga del segundo CSV | 188 → 188 | 3 filas duplicadas, 0 nuevas y 0 fuentes originales releídas |
+
+En la recarga, el reporte confirmó que la huella SHA-256 del archivo era la misma que en la segunda carga. Las capturas del portal y Power BI y los dos JSON de la recarga están en [las evidencias de la demo](docs/evidencias/demo-aws/). La corrida de recarga se puede consultar con acceso al bucket del proyecto. [Reporte de procesamiento en S3](https://s3.console.aws.amazon.com/s3/object/sutran-g5-datos-2026-4821?region=us-east-2&prefix=resultados/demo/incremental/ejecuciones/20261129T234313Z_e71c9391/resultado_pipeline.json)
+
+## Abrir Power BI en otra computadora
+
+1. Instalar Power BI Desktop y el controlador ODBC de Amazon Athena de 64 bits en Windows.
+2. Configurar el origen ODBC `SUTRAN_Athena` con la región `us-east-2`, el catálogo `AwsDataCatalog`, la base `sutran`, el grupo de trabajo `primary` y una ruta de resultados de consultas autorizada en S3. Probar el origen con credenciales propias con permisos de lectura y consulta.
+3. Abrir [SUTRAN_MTC.pbip](Proyecto_SUTRAN/powerbi/SUTRAN_MTC/SUTRAN_MTC.pbip) con sus carpetas `.Report` y `.SemanticModel`. En Windows, usar una ruta corta para guardar el proyecto con el visual del mapa. Cuando se solicite autenticación, elegir **Use Data Source Configuration**. El informe consulta `sutran.indicadores_demo_calendario_senamhi` y tiene configurado un intervalo de actualización de 30 segundos con la página abierta.
+
+Durante la sustentación, el docente puede subir el CSV desde su laptop mientras el equipo muestra el Power BI que ya está conectado a AWS. [Requisitos del conector de Athena](https://learn.microsoft.com/es-es/power-query/connectors/amazon-athena)
+
+### Informe de la sustentación
+
+El archivo `SUTRAN_MTC.pbip` tiene las páginas **Seguridad vial SUTRAN**, **Accidentes y calendario** y **Red vial de La Libertad**. Los datos de referencia, la procedencia y los pasos para regenerar los archivos están en [Referencias del tablero](Proyecto_SUTRAN/referencias/README.md).
+
+- **Calendario y lluvia.** Athena cruza las referencias con los indicadores por departamento y mes. En octubre de 2021, La Libertad muestra 6 accidentes registrados y **53,76 mm** de lluvia acumulada durante el mes, promediada sobre el departamento. La lluvia y el calendario aportan contexto al tablero. La predicción usa el modelo ya entrenado. [Datos mensuales de SENAMHI](https://doi.org/10.6084/m9.figshare.32411886.v2)
+- **Red vial.** El mapa de La Libertad muestra 247 segmentos de 11 rutas nacionales del MTC. El visual permite destacar una ruta por código. La geometría proviene de la edición de diciembre de 2018 y se usa como referencia cartográfica. Para ubicar un accidente en un tramo se necesita validar su código de vía y su kilómetro. [Datos espaciales del MTC](https://portal.mtc.gob.pe/estadisticas/descarga.html)
+- **Informe oficial.** Las recomendaciones para Huanchaco citan la tabla 1 del estudio de siniestros fatales de La Libertad de 2021 a 2023. El PDF se consulta como evidencia documental en el anexo. [Publicación del Observatorio Nacional de Seguridad Vial](https://www.onsv.gob.pe/post/informe-de-victimas-fatales-en-siniestros-de-transito-e-identificacion-de-puntos-de-alta-siniestralidad-en-la-region-la-libertad-2021-2023/)
+
+La [dimensión geográfica de los 25 departamentos](Proyecto_SUTRAN/referencias/geografia_departamental/README.md) se evaluó por separado. Bajó el MAE y el RMSE frente a la regresión base, con un RMSE mayor que la persistencia. La demo usa el modelo guardado original.
+
+## Reproducir el despliegue
+
+Para revisar el procesamiento, empezar por la [guía técnica del portal](Proyecto_SUTRAN/aws/portal/README.md), la [configuración del disparador inicial](Proyecto_SUTRAN/aws/lambda/README.md) y el [contrato de metadatos](Proyecto_SUTRAN/governance/contrato_metadatos.md). El repositorio incluye el procesador incremental, el despliegue de su código en un entorno AWS existente, la plantilla del portal y el modelo guardado.
+
+Para montar otra instancia se necesita preparar, en este orden, los datos de línea base y el modelo en S3, el trabajo de Glue y sus permisos, la notificación de S3 hacia Lambda, las tablas o vistas de Athena y el origen ODBC. La plantilla del portal se aplica sobre esos recursos. La infraestructura histórica y su configuración completa quedan como prerrequisitos del entorno. Con el entorno preparado, publicar las referencias procesadas en S3 y ejecutar primero [athena_calendario.sql](Proyecto_SUTRAN/aws/athena/athena_calendario.sql) y luego [athena_senamhi.sql](Proyecto_SUTRAN/aws/athena/athena_senamhi.sql). Ajustar las rutas S3 si se cambia de cuenta o bucket. El script `desplegar_incremental.py` actualiza el procesador de una instalación existente.
 
 ## Carpetas del proyecto
 
 | Carpeta | Contenido |
 |---|---|
-| `Entorno_SUTRAN_HA` | Configuración de Docker, Hadoop y Spark, y comandos para ejecutar el proyecto. |
-| `Proyecto_SUTRAN/scripts` | Código de ingesta, limpieza, calidad, análisis y modelo. |
-| `Proyecto_SUTRAN/config` | Inventario de fuentes y referencias a las últimas ejecuciones. |
-| `Proyecto_SUTRAN/modelos` | Modelo entrenado incluido para la prueba. |
-| `Proyecto_SUTRAN/ejemplos` | CSV de entrada y predicciones esperadas. |
-| `Proyecto_SUTRAN/documentation` | Resultados que se generan al ejecutar los scripts. |
-| `Datos_originales` | Lugar donde se colocan las siete fuentes originales. |
-| `docs` | Explicación del código y evidencias del informe. |
-| `tests` | Pruebas de las entradas del modelo y de las métricas. |
+| [Proyecto_SUTRAN/aws](Proyecto_SUTRAN/aws/) | Portal, Lambda y procesamiento incremental en Glue. |
+| [Proyecto_SUTRAN/powerbi](Proyecto_SUTRAN/powerbi/) | Proyecto Power BI de la vista de indicadores en DirectQuery. |
+| [Proyecto_SUTRAN/governance](Proyecto_SUTRAN/governance/) | Contrato de metadatos, responsabilidades, licencias y marco normativo. |
+| [Proyecto_SUTRAN/scripts](Proyecto_SUTRAN/scripts/) | Ingesta, calidad, análisis y entrenamiento del modelo. |
+| [Entorno_SUTRAN_HA](Entorno_SUTRAN_HA/) | Laboratorio local con Docker, Hadoop y Spark. |
+| [Datos_originales](Datos_originales/) | Inventario y procedencia de los siete archivos fuente. |
+| [docs/evidencias](docs/evidencias/) | Resultados del pipeline, calidad, escalabilidad, modelo y auditorías. |
 
-`Entorno_SUTRAN_HA` y `Proyecto_SUTRAN` son partes del mismo proyecto. Deben mantenerse juntas: los comandos de la primera carpeta ejecutan el código de la segunda.
+## Laboratorio local del Hito 1
 
-## Qué necesitas
+`Entorno_SUTRAN_HA` y `Proyecto_SUTRAN` deben mantenerse juntas. Desde la primera carpeta se ejecutan los scripts que usan el código y los datos de la segunda.
+
+### Qué necesitas
 
 Las instrucciones usan Windows 10/11, **Visual Studio Code** y **Docker Desktop con contenedores Linux**. La virtualización debe estar habilitada y Docker debe estar abierto durante las pruebas.
 
@@ -28,7 +85,7 @@ Para probar el modelo guardado basta un contenedor. Para el laboratorio completo
 
 La primera construcción necesita Internet. Docker instala Java 11, Python 3.11, Hadoop 3.4.3, Spark 3.5.9 y las bibliotecas del proyecto. No hace falta instalarlos por separado en Windows. Python 3.11 en Windows se necesita para las pruebas de código y el coordinador de escalabilidad.
 
-## Abrirlo en Visual Studio Code
+### Abrirlo en Visual Studio Code
 
 1. Si el proyecto está en un ZIP, extraerlo primero.
 2. Abrir Visual Studio Code y seleccionar **Archivo → Abrir carpeta…**.
@@ -43,7 +100,7 @@ Get-ChildItem README.md, Entorno_SUTRAN_HA, Proyecto_SUTRAN
 
 Los siguientes bloques se copian en esa terminal. Ejecutar uno a la vez y esperar a que termine antes de continuar. La etiqueta `powershell` solo indica el tipo de comandos.
 
-## Preparar el entorno
+### Preparar el entorno
 
 Con Docker Desktop abierto, entrar en la carpeta del entorno:
 
@@ -77,7 +134,7 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 
 Este ajuste dura hasta que se cierre la terminal.
 
-## Probar el modelo guardado
+### Probar el modelo guardado
 
 Esta es la forma más rápida de comprobar que el modelo funciona. Genera cinco predicciones sin descargar las fuentes ni repetir el entrenamiento:
 
@@ -107,7 +164,7 @@ Las predicciones esperadas están en `Proyecto_SUTRAN/ejemplos/predicciones_espe
 
 Para preparar otro CSV, consultar la [guía de entradas del modelo](docs/MODELO.md).
 
-## Ejecutar el procesamiento completo
+### Ejecutar el procesamiento completo
 
 Esta parte utiliza HDFS y YARN. Requiere las siete fuentes originales, que no están incluidas en el repositorio. Sus nombres y procedencia están en [Datos_originales/README.md](Datos_originales/README.md).
 
@@ -133,7 +190,7 @@ Estos pasos cargan los originales, limpian e integran las fuentes, verifican la 
 
 Los informes quedan en `Proyecto_SUTRAN/documentation`. Los archivos `ultimo_*.json` de `config` indican qué resultados usará la siguiente etapa. Se generan en cada instalación; no deben sustituirse por referencias de otra computadora.
 
-## Entrenar el modelo base
+### Entrenar el modelo base
 
 Después de completar el procesamiento:
 
@@ -166,22 +223,22 @@ Este comando predice las filas del conjunto de prueba y guarda `Proyecto_SUTRAN/
 
 `/project` corresponde a `Proyecto_SUTRAN` dentro del contenedor.
 
-### Resultados de la primera evaluación
+#### Resultados de la evaluación del modelo
 
 Entrenamos con 371 unidades departamento-mes, con meses objetivo de febrero de 2020 a junio de 2021. La prueba contiene 75 unidades de julio a septiembre de 2021. La imputación y la codificación del departamento se ajustaron solo con entrenamiento.
 
-Como referencia usamos el conteo del mes anterior:
+Como referencia usamos el conteo del mes anterior.
 
 | Método | MAE | RMSE |
 |---|---:|---:|
 | Modelo base | 5,238 | 7,105 |
 | Conteo del mes anterior | 5,253 | 6,919 |
 
-Ambas métricas se expresan en número de registros y un valor menor indica menos error. El modelo mejora ligeramente el MAE, pero empeora el RMSE. Por ahora no muestra una ventaja consistente frente a la referencia. Los resultados completos están en [las evidencias del modelo](docs/evidencias/modelo/).
+Ambas métricas se expresan en número de registros y un valor menor indica menos error. La regresión redujo el MAE en 0,29 %, aumentó el RMSE en 2,70 % y quedó por encima de la meta de MAE de 4,73. Se conserva para demostrar la inferencia en AWS. Los resultados completos están en [las evidencias del modelo](docs/evidencias/modelo/).
 
 La evaluación pronostica un mes cada vez usando el mes anterior observado. No predice los tres meses simultáneamente desde junio.
 
-## Análisis y pruebas del informe
+### Análisis y pruebas del informe
 
 Después del procesamiento, la calidad y el almacenamiento:
 
@@ -200,7 +257,7 @@ Para la prueba de escalabilidad:
 
 Esta prueba requiere Python 3.11 en Windows, disponible con el comando `python`. Usa réplicas 1x, 10x y 100x para medir tiempos y recursos. Las réplicas quedan fuera del análisis y del entrenamiento. La velocidad de 2022 se analiza por separado: aquí no contamos con etiquetas de accidentes de ese año para entrenar.
 
-## Consultar y detener el laboratorio
+### Consultar y detener el laboratorio
 
 | Servicio | Dirección |
 |---|---|
@@ -220,7 +277,7 @@ docker compose stop
 
 Todos los servicios funcionan en una misma PC. La replicación de HDFS no protege frente a la pérdida de ese equipo. Si se cambia de carpeta, detener la copia anterior antes de iniciar otra con el mismo `COMPOSE_PROJECT_NAME`.
 
-## Si aparece un error
+### Si aparece un error
 
 | Situación | Qué revisar |
 |---|---|
@@ -234,11 +291,9 @@ Todos los servicios funcionan en una misma PC. La replicación de HDFS no proteg
 | Un puerto está ocupado | Comprobar si hay otra copia del laboratorio en ejecución. |
 | Falta una ruta de HDFS indicada en `ultimo_*.json` | Ejecutar las etapas previas en esta instalación. |
 
-## Qué falta en este avance
+## Alcance de los resultados
 
-La integración y el modelo trabajan por departamento y mes. La incorporación de clima, feriados, emergencias y correspondencias espaciales por tramo queda pendiente. Los conteos representan registros publicados; las repeticiones sospechosas se conservan porque la fuente no permite identificar cada accidente de forma única.
-
-El flujo de peajes y las detecciones de velocidad tienen cobertura parcial. La referencia vial de 2018 tampoco certifica que todas las vías mantengan la misma clasificación en 2021. Antes de usar el modelo operativamente habría que ampliar la validación y comprobar cuándo estuvieron disponibles las fuentes, además de la fecha de los eventos.
+El pronóstico estima un conteo mensual de registros por departamento. La cobertura de peajes y velocidad es parcial. Para priorizar controles en un tramo específico hacen falta datos de exposición, ubicación y vigencia de la red. El portal carga lotes de accidentes y el resto de las fuentes se gestiona por separado.
 
 ## Revisar el código
 
