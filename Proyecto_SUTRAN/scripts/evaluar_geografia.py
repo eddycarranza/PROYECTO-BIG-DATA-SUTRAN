@@ -22,6 +22,8 @@ GEO_FEATURES = [
     "densidad_vial_km_por_100km2",
 ]
 PARTITIONS = {"train": ("2020-02-01", "2021-06-01", 371), "test": ("2021-07-01", "2021-09-01", 75)}
+PROJECT = Path(__file__).resolve().parents[1]
+GEOGRAPHY = PROJECT / "referencias/geografia_departamental/dim_geografia_departamento.csv"
 METHODS = ("persistencia", "regresion_base", "regresion_geografia")
 
 
@@ -162,7 +164,7 @@ def evaluate(spark, args, geography):
         "particiones": {
             name: {"desde": p[0], "hasta": p[1], "filas": p[2]} for name, p in actual.items()
         },
-        "geografia_sha256": hashlib.sha256(args.geografia.read_bytes()).hexdigest(),
+        "geografia_sha256": hashlib.sha256(GEOGRAPHY.read_bytes()).hexdigest(),
         "variables_geograficas": GEO_FEATURES,
         "filas_antes": sum(p[2] for p in actual.values()),
         "filas_despues": sum(p[2] for p in actual.values()),
@@ -172,7 +174,7 @@ def evaluate(spark, args, geography):
         "delta_geografia_frente_a_base": delta,
         "por_mes": by_month,
     }
-    output = Path(__file__).resolve().parents[1] / "documentation/geografia"
+    output = PROJECT / "documentation/geografia"
     output.mkdir(parents=True, exist_ok=True)
     (output / "resultado_geografia.json").write_text(
         json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
@@ -187,11 +189,12 @@ def evaluate(spark, args, geography):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", required=True, help="Parquet histórico del modelo 4.2")
-    parser.add_argument("--geografia", type=Path, required=True)
     parser.add_argument("--predicciones-base", type=Path, required=True)
     args = parser.parse_args()
-    geography = read_geography(args.geografia)
-    spark = SparkSession.builder.appName("SUTRAN-evaluacion-geografia").getOrCreate()
+    geography = read_geography(GEOGRAPHY)
+    spark = (
+        SparkSession.builder.master("local[2]").appName("SUTRAN-evaluacion-geografia").getOrCreate()
+    )
     try:
         spark.conf.set("spark.sql.session.timeZone", "America/Lima")
         spark.conf.set("spark.sql.shuffle.partitions", "8")

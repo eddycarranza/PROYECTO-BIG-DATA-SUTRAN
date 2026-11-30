@@ -26,9 +26,8 @@ Con los servicios HDFS y Jupyter del laboratorio activos, ejecutar desde `Entorn
 ```powershell
 $dataset = (Get-Content '..\Proyecto_SUTRAN\config\ultimo_dataset_modelo.json' -Raw | ConvertFrom-Json).path
 docker compose cp ../docs/evidencias/modelo/predicciones_prueba.csv jupyter:/tmp/sutran_predicciones_base.csv
-docker compose exec -T jupyter spark-submit --master 'local[2]' /project/scripts/evaluar_geografia.py `
+docker compose exec -T jupyter spark-submit /project/scripts/evaluar_geografia.py `
   --dataset $dataset `
-  --geografia /project/referencias/geografia_departamental/dim_geografia_departamento.csv `
   --predicciones-base /tmp/sutran_predicciones_base.csv
 ```
 
