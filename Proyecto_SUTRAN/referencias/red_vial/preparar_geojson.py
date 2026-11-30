@@ -1,5 +1,6 @@
 import argparse
 import json
+import sys
 from io import BytesIO
 from pathlib import Path
 from zipfile import ZipFile
@@ -11,7 +12,6 @@ from shapely.geometry import mapping, shape
 
 parser = argparse.ArgumentParser(description="Convierte la red vial de La Libertad a GeoJSON")
 parser.add_argument("archivo_mtc", type=Path)
-parser.add_argument("salida", type=Path)
 args = parser.parse_args()
 source = args.archivo_mtc
 stem = "red_vial_nacional_dic18"
@@ -63,6 +63,4 @@ result = {"type": "FeatureCollection", "features": features}
 assert len(features) == len({f["id"] for f in features}) == 247
 routes = sorted({f["properties"]["ruta"] for f in features})
 assert len(routes) == 11
-file = args.salida
-file.write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-print(len(features), routes, file.stat().st_size)
+json.dump(result, sys.stdout, ensure_ascii=False, separators=(",", ":"))

@@ -7,7 +7,7 @@ type Bounds = [number, number, number, number];
 type Road = { route: string; lines: Coordinate[][] };
 
 const longitudeScale = Math.cos(8 * Math.PI / 180);
-const routeNames = [...new Set(roads.map(road => road.route))].sort();
+const routeNames = [...new Set(roads.map(road => road.route))].sort((left, right) => left.localeCompare(right, "es"));
 const mapBounds: Bounds = [Infinity, Infinity, -Infinity, -Infinity];
 
 for (const line of [...boundary, ...roads.flatMap(road => road.lines)]) {

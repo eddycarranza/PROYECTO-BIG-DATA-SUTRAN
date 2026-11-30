@@ -51,7 +51,7 @@ def verify():
         "2020-12-24 2020-12-31 2021-10-11 2021-11-02 2021-12-24 2021-12-27 2021-12-31".split()
     )
     assert not d["2021-12-29"]["es_feriado"] and d["2021-12-31"]["es_feriado_prolongado"]
-    assert len(set((e["fecha"], e["evento_id"]) for e in events)) == len(events)
+    assert len({(e["fecha"], e["evento_id"]) for e in events}) == len(events)
     assert all(e["fecha"].isoformat() in d for e in events)
     assert all(
         v["restriccion_movilidad"] is None or v["restriccion_movilidad"] is True for v in rows

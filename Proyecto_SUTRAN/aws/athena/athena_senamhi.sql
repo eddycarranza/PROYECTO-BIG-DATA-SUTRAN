@@ -39,8 +39,8 @@ despues AS (
         count_if(mes BETWEEN '2020-01' AND '2021-12' AND precipitacion_senamhi_mm IS NULL) AS sin_cruce
  FROM sutran.indicadores_demo_calendario_senamhi
 )
-SELECT a.filas AS filas_antes, b.filas AS filas_despues,
-  a.accidentes AS accidentes_antes, b.accidentes AS accidentes_despues,
-  a.pronosticos AS pronosticos_antes, b.pronosticos AS pronosticos_despues,
+SELECT (SELECT filas FROM antes) AS filas_antes, b.filas AS filas_despues,
+  (SELECT accidentes FROM antes) AS accidentes_antes, b.accidentes AS accidentes_despues,
+  (SELECT pronosticos FROM antes) AS pronosticos_antes, b.pronosticos AS pronosticos_despues,
   b.filas_lluvia, b.sin_cruce
-FROM antes a CROSS JOIN despues b;
+FROM despues b;

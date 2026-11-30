@@ -39,8 +39,7 @@ def export(name, records, overrides=None):
     assert pq.read_table(OUTPUT / (name + ".parquet")).equals(table)
 
 
-def main():
-    OUTPUT.mkdir(exist_ok=True)
+def build_events():
     norms = {r["id_norma"]: r for r in read_csv("normas.csv")}
     indexed = defaultdict(list)
     events = []
@@ -49,24 +48,27 @@ def main():
         published = norms[n]["publicacion"]
         annulled = norms[cancel]["publicacion"] if cancel else ""
         for d in dates(date.fromisoformat(rule["inicio"]), date.fromisoformat(rule["fin"])):
-            event = dict(
-                fecha=d,
-                evento_id=rule["evento_id"],
-                territorio=rule["territorio"],
-                clase=rule["clase"],
-                nombre=rule["nombre"],
-                poblacion=rule["poblacion"],
-                id_norma=n,
-                publicacion=date.fromisoformat(published) if published else None,
-                norma_anulacion=cancel or None,
-                publicacion_anulacion=date.fromisoformat(annulled) if annulled else None,
-                vigente_en_fecha=not cancel,
-            )
+            event = {
+                "fecha": d,
+                "evento_id": rule["evento_id"],
+                "territorio": rule["territorio"],
+                "clase": rule["clase"],
+                "nombre": rule["nombre"],
+                "poblacion": rule["poblacion"],
+                "id_norma": n,
+                "publicacion": date.fromisoformat(published) if published else None,
+                "norma_anulacion": cancel or None,
+                "publicacion_anulacion": date.fromisoformat(annulled) if annulled else None,
+                "vigente_en_fecha": not cancel,
+            }
             indexed[d].append(event)
             if START <= d <= END:
                 events.append(event)
-    export("eventos_fecha", events)
-    daily, long_rest = [], set()
+    return indexed, events
+
+
+def extended_breaks(indexed):
+    long_rest = set()
     # Contexto de enero 2022 únicamente para resolver el extremo del intervalo.
     breaks = []
     for d in dates(START, END + 5 * DAY):
@@ -76,6 +78,11 @@ def main():
         batch = [item[0] for item in block]
         if enabled and len(batch) >= 3:
             long_rest.update(batch)
+    return long_rest
+
+
+def build_daily(indexed, long_rest):
+    daily = []
     for d in dates(START, END):
         all_national = [e for e in indexed[d] if e["territorio"] == "PERU"]
         active = [e for e in all_national if e["vigente_en_fecha"]]
@@ -83,45 +90,52 @@ def main():
         classes = {e["clase"] for e in active}
         refs = sorted({e["norma_anulacion"] or e["id_norma"] for e in all_national})
         daily.append(
-            dict(
-                fecha_id=int(d.strftime("%Y%m%d")),
-                fecha=d,
-                anio=d.year,
-                semestre=1 + (d.month - 1) // 6,
-                trimestre=1 + (d.month - 1) // 3,
-                mes=d.month,
-                nombre_mes=MONTHS[d.month - 1],
-                anio_iso=d.isocalendar().year,
-                semana_anio=d.isocalendar().week,
-                dia_mes=d.day,
-                dia_semana=d.isoweekday(),
-                nombre_dia=DAYS[d.weekday()],
-                es_fin_semana=d.weekday() >= 5,
-                es_feriado=bool(holidays),
-                nombre_feriado=" | ".join(holidays) or None,
-                tipo_feriado="nacional" if holidays else None,
-                es_dia_no_laborable="compensable" in classes,
-                es_feriado_prolongado=d in long_rest,
-                restriccion_movilidad=True if "movilidad" in classes else None,
-                fuente_normativa="|".join(refs) or None,
-            )
+            {
+                "fecha_id": int(d.strftime("%Y%m%d")),
+                "fecha": d,
+                "anio": d.year,
+                "semestre": 1 + (d.month - 1) // 6,
+                "trimestre": 1 + (d.month - 1) // 3,
+                "mes": d.month,
+                "nombre_mes": MONTHS[d.month - 1],
+                "anio_iso": d.isocalendar().year,
+                "semana_anio": d.isocalendar().week,
+                "dia_mes": d.day,
+                "dia_semana": d.isoweekday(),
+                "nombre_dia": DAYS[d.weekday()],
+                "es_fin_semana": d.weekday() >= 5,
+                "es_feriado": bool(holidays),
+                "nombre_feriado": " | ".join(holidays) or None,
+                "tipo_feriado": "nacional" if holidays else None,
+                "es_dia_no_laborable": "compensable" in classes,
+                "es_feriado_prolongado": d in long_rest,
+                "restriccion_movilidad": True if "movilidad" in classes else None,
+                "fuente_normativa": "|".join(refs) or None,
+            }
         )
-    export("dim_calendario", daily)
+    return daily
+
+
+def build_monthly(daily, indexed):
     monthly, at_origin = [], []
     for month, batch in groupby(daily, key=lambda r: r["fecha"].replace(day=1)):
         rows = list(batch)
-        keys = dict(mes=month.strftime("%Y-%m"), mes_fecha=month)
         monthly.append(
-            dict(
-                **keys,
-                dias_mes=len(rows),
-                dias_fin_semana=sum(r["es_fin_semana"] for r in rows),
-                feriados_nacionales=sum(r["es_feriado"] for r in rows),
-                dias_compensables=sum(r["es_dia_no_laborable"] for r in rows),
-                dias_en_descanso_prolongado=sum(r["es_feriado_prolongado"] for r in rows),
-                dias_restriccion_documentada=sum(r["restriccion_movilidad"] is True for r in rows),
-                dias_movilidad_sin_clasificar=sum(r["restriccion_movilidad"] is None for r in rows),
-            )
+            {
+                "mes": month.strftime("%Y-%m"),
+                "mes_fecha": month,
+                "dias_mes": len(rows),
+                "dias_fin_semana": sum(r["es_fin_semana"] for r in rows),
+                "feriados_nacionales": sum(r["es_feriado"] for r in rows),
+                "dias_compensables": sum(r["es_dia_no_laborable"] for r in rows),
+                "dias_en_descanso_prolongado": sum(r["es_feriado_prolongado"] for r in rows),
+                "dias_restriccion_documentada": sum(
+                    r["restriccion_movilidad"] is True for r in rows
+                ),
+                "dias_movilidad_sin_clasificar": sum(
+                    r["restriccion_movilidad"] is None for r in rows
+                ),
+            }
         )
         # Un cambio publicado durante el mes no se conoce al cierre del mes previo.
         counts = defaultdict(int)
@@ -137,15 +151,25 @@ def main():
             for kind in known:
                 counts[kind] += 1
         at_origin.append(
-            dict(
-                mes_objetivo=month,
-                fecha_corte=month - DAY,
-                dias_mes=len(rows),
-                dias_fin_semana=monthly[-1]["dias_fin_semana"],
-                feriados_previstos=counts["feriado"],
-                compensables_previstos=counts["compensable"],
-            )
+            {
+                "mes_objetivo": month,
+                "fecha_corte": month - DAY,
+                "dias_mes": len(rows),
+                "dias_fin_semana": monthly[-1]["dias_fin_semana"],
+                "feriados_previstos": counts["feriado"],
+                "compensables_previstos": counts["compensable"],
+            }
         )
+    return monthly, at_origin
+
+
+def main():
+    OUTPUT.mkdir(exist_ok=True)
+    indexed, events = build_events()
+    daily = build_daily(indexed, extended_breaks(indexed))
+    monthly, at_origin = build_monthly(daily, indexed)
+    export("eventos_fecha", events)
+    export("dim_calendario", daily)
     export("calendario_mes", monthly)
     export("calendario_mes_al_origen", at_origin)
 
