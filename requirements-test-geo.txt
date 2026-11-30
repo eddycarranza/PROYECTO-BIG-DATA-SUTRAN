@@ -1,0 +1,2 @@
+-r requirements-geo.txt
+pyspark==3.5.5

@@ -1,0 +1,7 @@
+{
+  "entorno": "Ubuntu en WSL, Python 3.12, Java 17 y Spark local 3.5.5",
+  "pruebas": 14,
+  "comando": "python -m unittest discover -s tests -v",
+  "estado": "passed",
+  "dataset_fixture": "Dos filas creadas para la prueba de contrato del modelo"
+}
