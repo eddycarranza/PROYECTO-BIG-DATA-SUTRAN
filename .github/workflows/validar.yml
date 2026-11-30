@@ -18,7 +18,7 @@ jobs:
         shell: bash
         run: |
           archive="$RUNNER_TEMP/pyspark-3.5.5.tar.gz"
-          curl --fail --show-error --silent --location --retry 3 \
+          curl --fail --show-error --silent --location --proto '=https' --proto-redir '=https' --retry 3 \
             https://files.pythonhosted.org/packages/5f/8f/b616ef710932ccdbabd8511e08890a677482ab2967b7cf276c09a02bc64c/pyspark-3.5.5.tar.gz \
             --output "$archive"
           printf '%s  %s\n' 6effc9ce98edf231f4d683fd14f7270629bf8458c628d6a2620ded4bb34f3cb9 "$archive" | sha256sum --check
