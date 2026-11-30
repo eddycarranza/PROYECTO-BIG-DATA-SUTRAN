@@ -1,0 +1,134 @@
+{
+  "alcance": "Evidencias geográficas del Hito 2; conserva las auditorías históricas",
+  "catalogo_sha256": "0f397154a9618fdc7faaea3988f82c20b1efa9d5f0ec692ba96ad662a77af72a",
+  "fuentes": [
+    {
+      "id": "F05",
+      "archivo": "red_vial_nacional_dic18.zip",
+      "entidad": "Ministerio de Transportes y Comunicaciones",
+      "distribucion": "Institucional, catálogo MTC",
+      "fecha_referencia": "2018-12",
+      "fecha_adquisicion": "2026-10-07",
+      "evidencia": "https://portal.mtc.gob.pe/estadisticas/descarga.html",
+      "licencia_identificada": null,
+      "estado_licencia": "Sin licencia expresa localizada en la ficha",
+      "redistribucion": "Mantener ZIP, geometría y detalle en almacenamiento controlado hasta verificar términos",
+      "uso": "Referencia estática histórica, agrupación por código declarado",
+      "sha256": "ec2d279a21bb904b9ce348e11a2d0f9700530fd71c73b5fbbcd4e4763a76c5a7",
+      "bytes": 40254826
+    },
+    {
+      "id": "F08",
+      "archivo": "Departamento_INEI_2017.zip",
+      "entidad": "INEI, atribución de la distribución secundaria",
+      "distribucion": "IDESPACE y recopilación atribuida a GEOGPS Perú",
+      "fecha_referencia": "2017",
+      "fecha_adquisicion": null,
+      "evidencia": "https://www.geoidespace.com/descargas-limites-politicos",
+      "referencia_institucional": "https://ide.inei.gob.pe/assets/pdf/cataMeta-manual.pdf",
+      "licencia_identificada": null,
+      "estado_licencia": "Sin licencia identificada. El QMD del ZIP carece de identificador, enlaces y términos",
+      "redistribucion": "Mantener ZIP y polígonos en almacenamiento controlado hasta verificar identidad y términos",
+      "uso": "Superficies geodésicas y contraste de correspondencia territorial",
+      "sha256": "39a84cce80a8aae51125f30a4b287777e6c03910e6b15f5c2b969cfd3de262a3",
+      "bytes": 3539527
+    },
+    {
+      "id": "F09",
+      "archivo": "unidades_peaje_2024-2025.geojson",
+      "entidad": "Ministerio de Transportes y Comunicaciones",
+      "distribucion": "Institucional, Plataforma Nacional de Datos Abiertos",
+      "fecha_referencia": [
+        "2024-12-30",
+        "2025-06-30",
+        "2025-12-31"
+      ],
+      "fecha_adquisicion": null,
+      "evidencia": "https://www.datosabiertos.gob.pe/dataset/unidades-de-peaje-de-la-red-vial-nacional-2024-%E2%80%93-2025-ministerio-de-transportes-y",
+      "licencia_identificada": null,
+      "estado_licencia": "La ficha indica License Not Specified",
+      "redistribucion": "Publicar conteos y observación de calidad. Conservar puntos y detalle localmente",
+      "uso": "Inventario descriptivo por código y corte, excluido de predictores históricos",
+      "sha256": "d31cc067f790a438d96c67b125a3bcaa005320951b81e4c52e723425bbd8e5b6",
+      "bytes": 148126
+    }
+  ],
+  "productos": [
+    {
+      "id": "G01",
+      "producto": "GeoJSON vial F05 y polígonos censales F08",
+      "origen": [
+        "F05",
+        "F08"
+      ],
+      "transformacion": "Serializar capas por separado en EPSG:4326 y releer para control y medición",
+      "publicacion": "Local. El GeoJSON vial conserva la identidad F05"
+    },
+    {
+      "id": "G02",
+      "producto": "dim_geografia_departamento",
+      "origen": [
+        "G01"
+      ],
+      "transformacion": "WGS84, suma por código declarado, exclusión de vías proyectadas y cálculo de área, densidad y porcentaje asfaltado",
+      "publicacion": "CSV agregado de 25 filas como evidencia académica. Parquet versionado para el equipo tras revisión de términos"
+    },
+    {
+      "id": "G03",
+      "producto": "Inventario de peajes y revisión espacial",
+      "origen": [
+        "F09",
+        "G01"
+      ],
+      "transformacion": "Punto en polígono, contraste con código declarado y agrupación por corte",
+      "publicacion": "Informe agregado con discrepancia Rumichaca. Detalle y coordenadas locales"
+    },
+    {
+      "id": "G04",
+      "producto": "indicadores_enriquecidos",
+      "origen": [
+        "G02",
+        "indicadores_departamento_mes"
+      ],
+      "transformacion": "LEFT JOIN por departamento, controles de esquema, cobertura, cardinalidad y relectura Parquet",
+      "publicacion": "Parquet versionado local o HDFS. Reporte agregado como evidencia"
+    },
+    {
+      "id": "G05",
+      "producto": "dataset_modelo_enriquecido",
+      "origen": [
+        "G02",
+        "dataset_modelo_42"
+      ],
+      "transformacion": "LEFT JOIN por departamento; conserva objetivo, fechas, partición y columnas de entrada",
+      "publicacion": "Parquet derivado en ejecución con entrada histórica. Solo siete nuevas variables numéricas candidatas"
+    }
+  ],
+  "geojson_derivados": {
+    "red_vial_nacional_2018.geojson": {
+      "sha256": "606c63f62c357738957f42ab285db0e0e0c0d8d4f4e5fc995d398ce7ab729187",
+      "bytes": 172613115
+    },
+    "limites_departamentales_2017.geojson": {
+      "sha256": "d180e511a020fb72e3854f1de76a855163ddcada6b24ea686a82ee061b5bec63",
+      "bytes": 13945349
+    }
+  },
+  "dimension_sha256": "718a99e20b1ac3f23cea44e9edfa17f357eeaaa49295976b1ecb7908069185e8",
+  "corridas_integracion": [
+    {
+      "archivo": "docs/evidencias/geoespacial/integracion_spark_local.json",
+      "sha256": "cbd422b7c5f37eacf4ecca6fef1506169faf06630f7bd1bd56f0044ac99a9b84",
+      "run_id": "20261130T024511Z_f7abc321",
+      "spark_master": "local[2]",
+      "productos_verificados": [
+        "dimension",
+        "indicadores"
+      ]
+    }
+  ],
+  "evaluacion_previa": {
+    "archivo": "docs/evidencias/geografia/resultado_geografia.json",
+    "observacion": "Evaluación publicada por Eddy con su propia huella de la dimensión"
+  }
+}

@@ -41,3 +41,7 @@ Ministerio de Transportes y Comunicaciones. (s. f.-b). *Red vial nacional, dicie
 Open Data Commons. (s. f.). *Open Data Commons Attribution License (ODC-By) v1.0*. https://opendatacommons.org/licenses/by/1-0/
 
 Las referencias de las fichas matrices agrupan F02/F06 y F04/F07; los recursos específicos se detallan en la tabla.
+
+## Extensión geoespacial del Hito 2
+
+El [catálogo geoespacial](catalogo_geoespacial.json) conserva F05 y registra F08 y F09 fuera de los inventarios de ingesta histórica. Sus campos separan editor, distribución, referencia, adquisición, ficha revisada, términos y publicación. Un valor nulo en adquisición indica que la fecha no fue documentada. La fecha de revisión tampoco acredita adquisición. La disponibilidad pública permite consultar la ficha y no acredita permisos de redistribución.

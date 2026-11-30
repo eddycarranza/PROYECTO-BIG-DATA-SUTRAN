@@ -52,3 +52,13 @@ La entidad publicadora no equivale necesariamente al titular jurídico de un ban
 - `docs/evidencias/gobierno/catalogo_fuentes.json`
 - `docs/evidencias/gobierno/auditoria_linaje_aws_52.json`
 - Guía del docente, sección 5.2.
+
+## Responsables de la referencia geoespacial
+
+| Acción | Ejecuta | Valida o aprueba |
+|---|---|---|
+| Registrar fuente, versión y huellas | Ingeniería de Datos | Calidad y Gobierno de Datos |
+| Revisar términos y trazabilidad de F05, F08 y F09 | Calidad y Gobierno de Datos | Coordinación del equipo |
+| Resolver incidencias de límite o peaje | Ingeniería de Datos | Entidad publicadora con apoyo del equipo |
+| Publicar la dimensión y fijar versión de Glue | Responsable AWS | Calidad y Gobierno de Datos |
+| Comparar modelos y revisar error territorial | Responsable de Modelado | Calidad y Gobierno de Datos |

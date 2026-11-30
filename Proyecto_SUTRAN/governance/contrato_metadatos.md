@@ -116,3 +116,7 @@ Utilizar lotes reales válidos reservados del histórico en un entorno de demo a
 El ZIP de Eddy documenta `run_id`, `application_id`, `accident_batches`, `outputs`, `serving_path`, `current_parquet` e `inferencia.modelo` en reportes. Lambda pasa `--demo-entrada` para identificar el archivo. Esos campos son puntos de partida; no se afirma que exista un registro persistente de lotes o una publicación coherente. El LEEME del ZIP declara pendientes la acumulación sucesiva y la incrementalidad. La auditoría histórica de 45 controles y la de AWS de 114 controles validan consistencia documental, no ejecución incremental.
 
 **Pendiente para cerrar 5.2:** integrar este contrato al código final, verificar licencias, incorporar metadatos de nuevas fuentes, ejecutar pruebas A/B/A y obtener evidencia a nivel de registro para al menos un indicador.
+
+## Versiones geoespaciales
+
+Registrar `run_id`, motor y modo de ejecución, SHA-256 y bytes de los originales y derivados, período de referencia, versión de la dimensión, contratos de columnas, cobertura y discrepancias. Para HDFS registrar los identificadores de pipeline, layout y dataset. Para Glue registrar URI de referencia inmutable, identificador de ejecución, esquema y salida Gold. Clasificar el inventario posterior de peajes como exclusivamente descriptivo. Vincular los informes de validación sin sustituir sus evidencias históricas.
