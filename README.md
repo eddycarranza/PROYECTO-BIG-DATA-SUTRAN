@@ -4,20 +4,22 @@ Proyecto del Grupo 5 de Big Data y Analítica de Datos de la Universidad Privada
 
 El despliegue final está en AWS, en la región de Ohio (`us-east-2`). El laboratorio con Hadoop, YARN y Spark corresponde al Hito 1. Lo usamos para entrenar el modelo y medir la escalabilidad con volúmenes de 1×, 10× y 100×.
 
-## Probar la carga desde el navegador
+## Probar la carga desde Chrome
 
-1. Abrir el [portal de carga SUTRAN](https://4hxevsoquqox3etpemp5xcf6ii0rfzkv.lambda-url.us-east-2.on.aws/) en Chrome e ingresar el código que entrega el equipo por separado. El docente puede hacer la carga con su propio CSV desde el navegador, sin cuenta de AWS.
-2. Antes de subirlo, abrir el informe en Power BI Desktop, seleccionar el departamento del lote y anotar **Accidentes registrados**. Revisar también el filtro de mes si se quiere comparar un período específico.
-3. Seleccionar el CSV en el portal, pulsar **Subir archivo** y esperar el mensaje **Procesamiento completado**. Al terminar, el informe abierto en DirectQuery consulta los datos en su siguiente ciclo de actualización.
-4. Comparar el resultado con los mismos filtros. Si se repite el archivo, el total debe mantenerse. Para confirmar la deduplicación, el equipo puede consultar cuántas filas aceptó Glue y cuántas detectó como duplicadas.
+En la prueba del equipo, el CSV se cargó desde el portal, AWS lo procesó y el resultado se vio en **Power BI Desktop en la computadora del equipo**. Para repetir la demo, el docente puede cargar el archivo desde su Chrome y el equipo muestra el tablero conectado a Athena.
 
-El portal acepta CSV de hasta **2 MiB**. Estos son los encabezados del archivo de prueba, que usa punto y coma como separador:
+1. En la computadora del equipo, abrir [SUTRAN_MTC](Proyecto_SUTRAN/powerbi/SUTRAN_MTC/SUTRAN_MTC.pbip). Seleccionar el departamento del lote y anotar el valor de **Accidentes registrados**. Mantener los filtros para comparar el resultado.
+2. Desde Chrome, abrir el [portal de carga SUTRAN](https://4hxevsoquqox3etpemp5xcf6ii0rfzkv.lambda-url.us-east-2.on.aws/), ingresar el código que entrega el equipo por separado y seleccionar el CSV. Para esta carga basta el código del portal.
+3. Pulsar **Subir archivo** y esperar **Procesamiento completado**. Cuando Power BI vuelva a consultar Athena, comparar el conteo en la computadora del equipo con los mismos filtros.
+4. Para comprobar duplicados, repetir el mismo CSV y verificar que el total se mantenga. Revisar las filas nuevas y duplicadas en los reportes de Glue.
+
+El portal admite CSV de hasta **2 MiB**. La muestra usa punto y coma como separador:
 
 ```text
 FECHA_CORTE;FECHA;HORA;DEPARTAMENTO;CODIGO_VIA;KILOMETRO;MODALIDAD;FALLECIDOS;HERIDOS
 ```
 
-Para la sustentación se puede usar un archivo del docente con el mismo formato. Los dos CSV de los ensayos de octubre están en [las muestras del portal](Proyecto_SUTRAN/ejemplos/portal/). Ya fueron procesados y se pueden usar para repetir el control de duplicados. Conviene cargar primero un lote con registros aún pendientes de incorporar si se quiere ver subir el conteo. El archivo [entrada_modelo.csv](Proyecto_SUTRAN/ejemplos/entrada_modelo.csv) es para la prueba local de inferencia y tiene su propio esquema. [Procedencia de las fuentes originales](Datos_originales/README.md)
+Para ver subir el conteo, usar un CSV del docente con ese esquema y registros válidos todavía ausentes del histórico. Los [dos CSV ya procesados](Proyecto_SUTRAN/ejemplos/portal/) sirven para probar la deduplicación. [entrada_modelo.csv](Proyecto_SUTRAN/ejemplos/entrada_modelo.csv) corresponde a la prueba local del modelo y usa sus propias columnas. [Procedencia de las fuentes originales](Datos_originales/README.md)
 
 ## Qué ocurre en AWS
 
@@ -35,7 +37,7 @@ Glue agrega las filas nuevas a los indicadores del departamento y mes correspond
 | Segundo CSV de octubre de 2021 | 185 → 188 | 3 filas nuevas |
 | Recarga del segundo CSV | 188 → 188 | 3 filas duplicadas, 0 nuevas y 0 fuentes originales releídas |
 
-En la recarga, el reporte confirmó que la huella SHA-256 del archivo era la misma que en la segunda carga. Las capturas del portal y Power BI y los dos JSON de la recarga están en [las evidencias de la demo](docs/evidencias/demo-aws/). La corrida de recarga se puede consultar con acceso al bucket del proyecto. [Reporte de procesamiento en S3](https://s3.console.aws.amazon.com/s3/object/sutran-g5-datos-2026-4821?region=us-east-2&prefix=resultados/demo/incremental/ejecuciones/20261129T234313Z_e71c9391/resultado_pipeline.json)
+La corrida de recarga `20261129T234313Z_e71c9391` mantuvo las **219 filas** de la tabla de demostración y el total general de **4 144 registros de accidentes**. Los reportes de procesamiento y calidad comparten ese identificador. [Capturas de la demo](docs/evidencias/demo-aws/) · [Reporte de procesamiento](docs/evidencias/demo-aws/Recarga_resultado_pipeline.json) · [Reporte de calidad](docs/evidencias/demo-aws/Recarga_resultado_calidad.json)
 
 ## Abrir Power BI en otra computadora
 
@@ -43,7 +45,7 @@ En la recarga, el reporte confirmó que la huella SHA-256 del archivo era la mis
 2. Configurar el origen ODBC `SUTRAN_Athena` con la región `us-east-2`, el catálogo `AwsDataCatalog`, la base `sutran`, el grupo de trabajo `primary` y una ruta de resultados de consultas autorizada en S3. Probar el origen con credenciales propias con permisos de lectura y consulta.
 3. Abrir [SUTRAN_MTC.pbip](Proyecto_SUTRAN/powerbi/SUTRAN_MTC/SUTRAN_MTC.pbip) con sus carpetas `.Report` y `.SemanticModel`. En Windows, usar una ruta corta para guardar el proyecto con el visual del mapa. Cuando se solicite autenticación, elegir **Use Data Source Configuration**. El informe consulta `sutran.indicadores_demo_calendario_senamhi` y tiene configurado un intervalo de actualización de 30 segundos con la página abierta.
 
-Durante la sustentación, el docente puede subir el CSV desde su laptop mientras el equipo muestra el Power BI que ya está conectado a AWS. [Requisitos del conector de Athena](https://learn.microsoft.com/es-es/power-query/connectors/amazon-athena)
+Estos pasos permiten preparar Power BI Desktop en otro equipo con acceso a Athena. La visualización del tablero desde Chrome en la laptop del docente queda pendiente. [Requisitos del conector de Athena](https://learn.microsoft.com/es-es/power-query/connectors/amazon-athena)
 
 ### Informe de la sustentación
 
@@ -57,9 +59,15 @@ La [dimensión geográfica de los 25 departamentos](Proyecto_SUTRAN/referencias/
 
 ## Reproducir el despliegue
 
-Para revisar el procesamiento, empezar por la [guía técnica del portal](Proyecto_SUTRAN/aws/portal/README.md), la [configuración del disparador inicial](Proyecto_SUTRAN/aws/lambda/README.md) y el [contrato de metadatos](Proyecto_SUTRAN/governance/contrato_metadatos.md). El repositorio incluye el procesador incremental, el despliegue de su código en un entorno AWS existente, la plantilla del portal y el modelo guardado.
+La prueba se verificó en el entorno AWS del equipo. El repositorio documenta el portal, el procesador incremental, el modelo guardado y las vistas complementarias. Crear el entorno desde una cuenta vacía sigue pendiente de validación. Estos son los recursos que se deben preparar, en orden:
 
-Para montar otra instancia se necesita preparar, en este orden, los datos de línea base y el modelo en S3, el trabajo de Glue y sus permisos, la notificación de S3 hacia Lambda, las tablas o vistas de Athena y el origen ODBC. La plantilla del portal se aplica sobre esos recursos. La infraestructura histórica y su configuración completa quedan como prerrequisitos del entorno. Con el entorno preparado, publicar las referencias procesadas en S3 y ejecutar primero [athena_calendario.sql](Proyecto_SUTRAN/aws/athena/athena_calendario.sql) y luego [athena_senamhi.sql](Proyecto_SUTRAN/aws/athena/athena_senamhi.sql). Ajustar las rutas S3 si se cambia de cuenta o bucket. El script `desplegar_incremental.py` actualiza el procesador de una instalación existente.
+1. **S3 y permisos.** Crear el bucket de trabajo y los roles con acceso a los prefijos correspondientes. Generar o recuperar la línea base Silver y Gold y colocar en S3 el modelo guardado. Comprobar la procedencia de [las siete fuentes](Datos_originales/README.md).
+2. **Glue.** Crear el trabajo y su rol de ejecución. El entorno verificado usa Glue 6.0, dos trabajadores G.1X, una ejecución simultánea, 20 minutos de tiempo máximo y cero reintentos. Adaptar al entorno los identificadores de bucket y cuenta del [procesador incremental](Proyecto_SUTRAN/aws/portal/sutran_pipeline_incremental.py). El script `desplegar_incremental.py` actualiza un entorno ya aprovisionado.
+3. **Portal y Lambda.** Empaquetar y desplegar el portal con su plantilla. Configurar la notificación de objetos CSV de `demo/entradas/accidentes/` hacia la Lambda de la demo y verificar que esta pase la clave del lote a Glue. [Guía del portal](Proyecto_SUTRAN/aws/portal/README.md)
+4. **Athena y Power BI.** Crear las tablas base, publicar las referencias de calendario y lluvia y ejecutar [athena_calendario.sql](Proyecto_SUTRAN/aws/athena/athena_calendario.sql) y [athena_senamhi.sql](Proyecto_SUTRAN/aws/athena/athena_senamhi.sql) en ese orden. Configurar el origen ODBC y probar la consulta con Power BI Desktop.
+5. **Prueba de aceptación.** Cargar dos lotes distintos y repetir el segundo. Confirmar que ambos lotes queden incorporados, que la recarga mantenga el total y que los reportes compartan el identificador de corrida. [Contrato de metadatos](Proyecto_SUTRAN/governance/contrato_metadatos.md)
+
+Para reproducir el procesamiento histórico en la ruta local, seguir el [laboratorio del Hito 1](#laboratorio-local-del-hito-1).
 
 ## Carpetas del proyecto
 
