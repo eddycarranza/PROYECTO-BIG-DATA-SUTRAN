@@ -1,0 +1,218 @@
+{
+  "estado": "passed",
+  "run_id": "20261130T031347Z_941f6625",
+  "application_id": "application_1796007482061_0005",
+  "modo": "hdfs",
+  "spark_master": "yarn",
+  "spark_version": "3.5.9",
+  "referencias": {
+    "red_vial": "2018-12",
+    "limites": "2017"
+  },
+  "peajes_2024_2025_usados": false,
+  "modelo_reentrenado": false,
+  "limitacion": "Referencia estatica; longitudes por departamento declarado, no certificadas.",
+  "historico": {
+    "pipeline_run": "20261130T030057Z_94c11c83",
+    "layout_id": "20261130T030857Z_38d4840b",
+    "dataset_id": "20261130T031223Z_f05cc5ad",
+    "conteo_tablas_layout": 11,
+    "bloqueos_calidad": 0,
+    "conciliacion_dataset_publicado": {
+      "rows": true,
+      "train_rows": true,
+      "test_rows": true,
+      "split_rule": true,
+      "numeric_features": true,
+      "monthly": true,
+      "missing": true
+    },
+    "conciliacion_indicadores_publicados": {
+      "claves_comparadas": 218,
+      "diferencias_fuera_de_tolerancia": 0,
+      "tolerancia_relativa_exceso_promedio_kmh": 1e-12
+    }
+  },
+  "dimension_sha256": "718a99e20b1ac3f23cea44e9edfa17f357eeaaa49295976b1ecb7908069185e8",
+  "antes": {
+    "filas": 218,
+    "departamentos": 25,
+    "totales": {
+      "registros_accidentes": 4138,
+      "fallecidos_reportados": 696,
+      "heridos_reportados": 5367
+    },
+    "faltantes": {
+      "registros_velocidad": 142,
+      "exceso_promedio_kmh": 142,
+      "pasos_vehiculares_peajes": 38,
+      "peajes_con_datos": 38
+    }
+  },
+  "despues": {
+    "filas": 218,
+    "departamentos": 25,
+    "totales": {
+      "registros_accidentes": 4138,
+      "fallecidos_reportados": 696,
+      "heridos_reportados": 5367
+    },
+    "faltantes": {
+      "registros_velocidad": 142,
+      "exceso_promedio_kmh": 142,
+      "pasos_vehiculares_peajes": 38,
+      "peajes_con_datos": 38
+    }
+  },
+  "salidas": {
+    "dimension": "hdfs://sutran/sutran/geoespacial/run=20261130T031347Z_941f6625/dim_geografia_departamento",
+    "indicadores": "hdfs://sutran/sutran/geoespacial/run=20261130T031347Z_941f6625/indicadores_enriquecidos",
+    "dataset_modelo": "hdfs://sutran/sutran/geoespacial/run=20261130T031347Z_941f6625/dataset_modelo_enriquecido"
+  },
+  "modelo": {
+    "antes": [
+      {
+        "particion": "test",
+        "filas": 75,
+        "desde": "2021-07-01",
+        "hasta": "2021-09-01",
+        "total_objetivo": 1538.0
+      },
+      {
+        "particion": "train",
+        "filas": 371,
+        "desde": "2020-02-01",
+        "hasta": "2021-06-01",
+        "total_objetivo": 6064.0
+      }
+    ],
+    "despues": [
+      {
+        "particion": "test",
+        "filas": 75,
+        "desde": "2021-07-01",
+        "hasta": "2021-09-01",
+        "total_objetivo": 1538.0
+      },
+      {
+        "particion": "train",
+        "filas": 371,
+        "desde": "2020-02-01",
+        "hasta": "2021-06-01",
+        "total_objetivo": 6064.0
+      }
+    ],
+    "filas_antes": 446,
+    "filas_despues": 446,
+    "columnas_originales": [
+      "departamento",
+      "mes_fecha",
+      "mes_objetivo",
+      "label",
+      "particion",
+      "filas_duplicadas_marcadas",
+      "accidentes_previos",
+      "fallecidos_previos",
+      "heridos_previos",
+      "exceso_previo_kmh",
+      "log_detecciones_previas",
+      "log_pasos_peajes_previos",
+      "cobertura_velocidad_previa",
+      "cobertura_peajes_previa",
+      "mes_seno",
+      "mes_coseno"
+    ],
+    "variables_numericas_geograficas": [
+      "area_departamento_km2",
+      "longitud_red_vial_km",
+      "cantidad_rutas",
+      "cantidad_elementos_viales",
+      "longitud_asfaltada_km",
+      "porcentaje_via_asfaltada",
+      "densidad_vial_km_por_100km2"
+    ],
+    "variables_numericas_base": [
+      "accidentes_previos",
+      "fallecidos_previos",
+      "heridos_previos",
+      "exceso_previo_kmh",
+      "log_detecciones_previas",
+      "log_pasos_peajes_previos",
+      "cobertura_velocidad_previa",
+      "cobertura_peajes_previa",
+      "mes_seno",
+      "mes_coseno"
+    ],
+    "clave": [
+      "departamento",
+      "mes_objetivo"
+    ],
+    "variable_objetivo": "label",
+    "formato_verificado": "parquet"
+  },
+  "parquet_releido_y_comparado": true,
+  "filas_sin_geografia": 0,
+  "aplicaciones_yarn": [
+    {
+      "id": "application_1796007482061_0001",
+      "name": "SUTRAN-pipeline-3.3",
+      "state": "FINISHED",
+      "finalStatus": "SUCCEEDED"
+    },
+    {
+      "id": "application_1796007482061_0002",
+      "name": "SUTRAN-control-calidad-3.4",
+      "state": "FINISHED",
+      "finalStatus": "SUCCEEDED"
+    },
+    {
+      "id": "application_1796007482061_0003",
+      "name": "SUTRAN-almacenamiento-3.5",
+      "state": "FINISHED",
+      "finalStatus": "SUCCEEDED"
+    },
+    {
+      "id": "application_1796007482061_0004",
+      "name": "SUTRAN-preparacion-4.2-sin-entrenar",
+      "state": "FINISHED",
+      "finalStatus": "SUCCEEDED"
+    },
+    {
+      "id": "application_1796007482061_0005",
+      "name": "SUTRAN-integracion-geografica",
+      "state": "FINISHED",
+      "finalStatus": "SUCCEEDED"
+    }
+  ],
+  "copia_local_verificada": {
+    "estado": "passed",
+    "motor": "PyArrow",
+    "productos": {
+      "dim_geografia_departamento": {
+        "filas": 25,
+        "columnas": 11,
+        "compresion": "SNAPPY",
+        "sha256": "d11a1df524fb8ae014315168c99007e733f4da2194692848d2d42b408227b1ae",
+        "bytes": 5028
+      },
+      "indicadores_enriquecidos": {
+        "filas": 218,
+        "columnas": 24,
+        "compresion": "SNAPPY",
+        "sha256": "9753be0377773a1eac329e0122e73239aad49ac92c79972fb1e4288b9b3a3a6a",
+        "bytes": 14092
+      },
+      "dataset_modelo_enriquecido": {
+        "filas": 446,
+        "columnas": 26,
+        "compresion": "SNAPPY",
+        "sha256": "3284e76ee983e08c428f8ef8b5d2dfb81d230622159262bb2ea5cffd74e89b27",
+        "bytes": 21456,
+        "particiones": {
+          "train": 371,
+          "test": 75
+        }
+      }
+    }
+  }
+}

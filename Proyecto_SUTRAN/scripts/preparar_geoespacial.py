@@ -203,7 +203,7 @@ def main():
     roads, departments = load_history()
     roads = enrich_roads(roads, departments)
     dim = summarize_history(roads, departments)
-    dim.to_csv(OUT / DIMENSION_CSV, index=False, float_format="%.8f")
+    dim.to_csv(OUT / DIMENSION_CSV, index=False, float_format="%.8f", lineterminator="\r\n")
     review = roads.loc[roads.fraccion_en_depto.lt(0.99)].drop(columns="geometry")
     review.to_csv(OUT / "revision_correspondencia_vial.csv", index=False)
     peajes = summarize_tolls(departments)
@@ -260,7 +260,7 @@ def main():
         ],
     }
     (OUT / "resultado_geoespacial.json").write_text(
-        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
     print(
         f"GEOGRAFIA_OK: {len(dim)} departamentos, {len(roads)} elementos viales, "

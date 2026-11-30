@@ -1,0 +1,54 @@
+{
+  "estado": "passed",
+  "run_id": "20261130T030154Z_7401f490",
+  "application_id": "local-1796007715487",
+  "modo": "evidencia_csv",
+  "spark_master": "local[2]",
+  "spark_version": "3.5.9",
+  "referencias": {
+    "red_vial": "2018-12",
+    "limites": "2017"
+  },
+  "peajes_2024_2025_usados": false,
+  "modelo_reentrenado": false,
+  "limitacion": "Referencia estatica; longitudes por departamento declarado, no certificadas.",
+  "historico_sha256": "9777363ee7afa80ec6baf22a5fafbb966540b023b7de56a1aebe98c126e8658b",
+  "dimension_sha256": "718a99e20b1ac3f23cea44e9edfa17f357eeaaa49295976b1ecb7908069185e8",
+  "antes": {
+    "filas": 218,
+    "departamentos": 25,
+    "totales": {
+      "registros_accidentes": 4138,
+      "fallecidos_reportados": 696,
+      "heridos_reportados": 5367
+    },
+    "faltantes": {
+      "registros_velocidad": 142,
+      "exceso_promedio_kmh": 142,
+      "pasos_vehiculares_peajes": 38,
+      "peajes_con_datos": 38
+    }
+  },
+  "despues": {
+    "filas": 218,
+    "departamentos": 25,
+    "totales": {
+      "registros_accidentes": 4138,
+      "fallecidos_reportados": 696,
+      "heridos_reportados": 5367
+    },
+    "faltantes": {
+      "registros_velocidad": 142,
+      "exceso_promedio_kmh": 142,
+      "pasos_vehiculares_peajes": 38,
+      "peajes_con_datos": 38
+    }
+  },
+  "salidas": {
+    "dimension": "Proyecto_SUTRAN/documentation/geoespacial/integracion/20261130T030154Z_7401f490/dim_geografia_departamento",
+    "indicadores": "Proyecto_SUTRAN/documentation/geoespacial/integracion/20261130T030154Z_7401f490/indicadores_enriquecidos"
+  },
+  "parquet_releido_y_comparado": true,
+  "filas_sin_geografia": 0,
+  "entorno": "Contenedor jupyter temporal del laboratorio"
+}

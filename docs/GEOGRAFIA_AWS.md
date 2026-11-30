@@ -1,8 +1,8 @@
 # Publicar la referencia geográfica en AWS
 
-La preparación fue local. El responsable AWS ejecuta este procedimiento con sus propios permisos una vez revisadas las condiciones de publicación de los derivados.
+La publicación geográfica en AWS está pendiente. El responsable AWS ejecuta este procedimiento con sus propios permisos una vez revisadas las condiciones de publicación de los derivados.
 
-1. Ejecutar la [reproducción Spark](GEOGRAFIA_INTEGRACION.md) y usar una corrida cuyo JSON marque `passed`. Guardar el identificador y SHA-256 de la dimensión.
+1. Ejecutar la [reproducción Spark](GEOGRAFIA_INTEGRACION.md) y usar una corrida cuyo JSON marque `passed`. Guardar el identificador y SHA-256 de la dimensión. La corrida distribuida verificada también dejó una copia local de la dimensión bajo `Proyecto_SUTRAN/documentation/geoespacial/entrega/20261130T031347Z_941f6625/`.
 2. Elegir una versión inmutable, por ejemplo `v1-<primeros-12-caracteres-del-sha256>`. Copiar los archivos `part-*.parquet` de la subcarpeta `dim_geografia_departamento` a este prefijo aislado, reemplazando los marcadores.
 
    ```powershell

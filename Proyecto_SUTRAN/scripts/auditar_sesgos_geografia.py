@@ -96,7 +96,9 @@ def main():
         "limitacion": "Tres meses por departamento. Las diferencias son descriptivas y no acreditan equidad ni causalidad.",
     }
     out = safe_path(EVIDENCE / "gobierno/auditoria_sesgos_geografia.json")
-    out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    out.write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
     print(report["estado"])
 
 

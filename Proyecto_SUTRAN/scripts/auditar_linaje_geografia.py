@@ -38,7 +38,11 @@ def verify_inputs(catalog, geographical):
 
 def integration_evidence(dimension_hash):
     evidence = []
-    for name in ("integracion_spark_local.json", "integracion_yarn.json"):
+    for name in (
+        "integracion_spark_local.json",
+        "integracion_spark_docker.json",
+        "integracion_yarn.json",
+    ):
         path = GEO / name
         if not path.is_file():
             continue
@@ -77,7 +81,7 @@ def main():
         },
     }
     safe_path(OUTPUT).write_text(
-        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
     print("LINAJE_GEOESPACIAL_OK")
 

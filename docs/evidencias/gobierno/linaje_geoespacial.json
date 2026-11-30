@@ -1,6 +1,6 @@
 {
   "alcance": "Evidencias geográficas del Hito 2; conserva las auditorías históricas",
-  "catalogo_sha256": "c5eb2260e5c07157a608d49b938062180a8981b89b8286fd1550c308b8d7a3b5",
+  "catalogo_sha256": "27f9377adab723053fb4b99781b3387a5e47a5d6209febd1fac6fde1758e17b8",
   "fuentes": [
     {
       "id": "F05",
@@ -122,12 +122,33 @@
   "corridas_integracion": [
     {
       "archivo": "docs/evidencias/geoespacial/integracion_spark_local.json",
-      "sha256": "cbd422b7c5f37eacf4ecca6fef1506169faf06630f7bd1bd56f0044ac99a9b84",
+      "sha256": "2a282e09ea1aba96687716914922de332149ab6d24589e90bc686773b19cf422",
       "run_id": "20261130T024511Z_f7abc321",
       "spark_master": "local[2]",
       "productos_verificados": [
         "dimension",
         "indicadores"
+      ]
+    },
+    {
+      "archivo": "docs/evidencias/geoespacial/integracion_spark_docker.json",
+      "sha256": "781d002c8d972f1d295c1319f57101a987beb6865cd5d4cd13c0376c06f198f2",
+      "run_id": "20261130T030154Z_7401f490",
+      "spark_master": "local[2]",
+      "productos_verificados": [
+        "dimension",
+        "indicadores"
+      ]
+    },
+    {
+      "archivo": "docs/evidencias/geoespacial/integracion_yarn.json",
+      "sha256": "be02fab982bd671235e79c7ac4e5c6587eb4a6a704b586fe4d3aa082f2c3ebf4",
+      "run_id": "20261130T031347Z_941f6625",
+      "spark_master": "yarn",
+      "productos_verificados": [
+        "dimension",
+        "indicadores",
+        "dataset_modelo"
       ]
     }
   ],
