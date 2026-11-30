@@ -26,55 +26,77 @@
       "licencia_identificada": null,
       "estado_licencia": "Sin licencia identificada. El QMD del ZIP carece de identificador, enlaces y términos",
       "redistribucion": "Mantener ZIP y polígonos en almacenamiento controlado hasta verificar identidad y términos",
-      "uso": "Superficies geodésicas y contraste de correspondencia territorial"
+      "uso": "Superficies geodésicas y contraste de correspondencia territorial",
+      "archivo_distribucion_secundaria": "https://drive.google.com/file/d/1HvZwj0-W00VqIiVx5PMAnZJpIQ8rQrkZ/view",
+      "verificacion_procedencia": "SHA-256 del ZIP local idéntico al de la descarga enlazada por IDESPACE. Equivalencia con la capa institucional pendiente."
     },
     {
       "id": "F09",
       "archivo": "unidades_peaje_2024-2025.geojson",
       "entidad": "Ministerio de Transportes y Comunicaciones",
       "distribucion": "Institucional, Plataforma Nacional de Datos Abiertos",
-      "fecha_referencia": ["2024-12-30", "2025-06-30", "2025-12-31"],
+      "fecha_referencia": [
+        "2024-12-30",
+        "2025-06-30",
+        "2025-12-31"
+      ],
       "fecha_adquisicion": null,
       "evidencia": "https://www.datosabiertos.gob.pe/dataset/unidades-de-peaje-de-la-red-vial-nacional-2024-%E2%80%93-2025-ministerio-de-transportes-y",
       "licencia_identificada": null,
       "estado_licencia": "La ficha indica License Not Specified",
       "redistribucion": "Publicar conteos y observación de calidad. Conservar puntos y detalle localmente",
-      "uso": "Inventario descriptivo por código y corte, excluido de predictores históricos"
+      "uso": "Inventario descriptivo por código y corte, excluido de predictores históricos",
+      "url_recurso": "https://www.datosabiertos.gob.pe/sites/default/files/unidades_peaje_2024-2025.geojson",
+      "verificacion_procedencia": "SHA-256 del GeoJSON local idéntico al archivo publicado en la ficha del MTC."
     }
   ],
   "productos": [
     {
       "id": "G01",
       "producto": "GeoJSON vial F05 y polígonos censales F08",
-      "origen": ["F05", "F08"],
+      "origen": [
+        "F05",
+        "F08"
+      ],
       "transformacion": "Serializar capas por separado en EPSG:4326 y releer para control y medición",
       "publicacion": "Local. El GeoJSON vial conserva la identidad F05"
     },
     {
       "id": "G02",
       "producto": "dim_geografia_departamento",
-      "origen": ["G01"],
+      "origen": [
+        "G01"
+      ],
       "transformacion": "WGS84, suma por código declarado, exclusión de vías proyectadas y cálculo de área, densidad y porcentaje asfaltado",
       "publicacion": "CSV agregado de 25 filas como evidencia académica. Parquet versionado para el equipo tras revisión de términos"
     },
     {
       "id": "G03",
       "producto": "Inventario de peajes y revisión espacial",
-      "origen": ["F09", "G01"],
+      "origen": [
+        "F09",
+        "G01"
+      ],
       "transformacion": "Punto en polígono, contraste con código declarado y agrupación por corte",
       "publicacion": "Informe agregado con discrepancia Rumichaca. Detalle y coordenadas locales"
     },
     {
       "id": "G04",
       "producto": "indicadores_enriquecidos",
-      "origen": ["G02", "indicadores_departamento_mes"],
+      "origen": [
+        "G02",
+        "indicadores_departamento_mes"
+      ],
       "transformacion": "LEFT JOIN por departamento, controles de esquema, cobertura, cardinalidad y relectura Parquet",
       "publicacion": "Parquet versionado local o HDFS. Reporte agregado como evidencia"
     },
     {
       "id": "G05",
       "producto": "dataset_modelo_enriquecido",
-      "origen": ["G02", "dataset_modelo_42"],
+      "origen": [
+        "G02",
+        "dataset_modelo_42"
+      ],
       "transformacion": "LEFT JOIN por departamento; conserva objetivo, fechas, partición y columnas de entrada",
       "publicacion": "Parquet derivado en ejecución con entrada histórica. Solo siete nuevas variables numéricas candidatas"
     }

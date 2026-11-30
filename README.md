@@ -299,9 +299,9 @@ El pronóstico estima un conteo mensual de registros por departamento. La cobert
 
 La [guía del código](docs/CODIGO.md) indica qué script corresponde a cada etapa. También están disponibles la [descripción del pipeline](docs/PIPELINE.md) y la [guía del modelo](docs/MODELO.md).
 
-Para las comprobaciones de código, abrir una terminal en la raíz del proyecto, con Python 3.11 instalado en Windows. Si la terminal está en `Entorno_SUTRAN_HA`, volver con `cd ..`:
+Para las comprobaciones de código, abrir una terminal en la raíz del proyecto, en Linux o WSL con Python 3.11 y Java 17. Si la terminal está en `Entorno_SUTRAN_HA`, volver con `cd ..`.
 
-```powershell
+```bash
 python -m pip install -r requirements-dev.txt -r requirements-test-geo.txt
 python -m ruff check .
 python -m ruff format --check .

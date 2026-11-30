@@ -1,6 +1,6 @@
 {
   "alcance": "Evidencias geográficas del Hito 2; conserva las auditorías históricas",
-  "catalogo_sha256": "0f397154a9618fdc7faaea3988f82c20b1efa9d5f0ec692ba96ad662a77af72a",
+  "catalogo_sha256": "c5eb2260e5c07157a608d49b938062180a8981b89b8286fd1550c308b8d7a3b5",
   "fuentes": [
     {
       "id": "F05",
@@ -30,6 +30,8 @@
       "estado_licencia": "Sin licencia identificada. El QMD del ZIP carece de identificador, enlaces y términos",
       "redistribucion": "Mantener ZIP y polígonos en almacenamiento controlado hasta verificar identidad y términos",
       "uso": "Superficies geodésicas y contraste de correspondencia territorial",
+      "archivo_distribucion_secundaria": "https://drive.google.com/file/d/1HvZwj0-W00VqIiVx5PMAnZJpIQ8rQrkZ/view",
+      "verificacion_procedencia": "SHA-256 del ZIP local idéntico al de la descarga enlazada por IDESPACE. Equivalencia con la capa institucional pendiente.",
       "sha256": "39a84cce80a8aae51125f30a4b287777e6c03910e6b15f5c2b969cfd3de262a3",
       "bytes": 3539527
     },
@@ -49,6 +51,8 @@
       "estado_licencia": "La ficha indica License Not Specified",
       "redistribucion": "Publicar conteos y observación de calidad. Conservar puntos y detalle localmente",
       "uso": "Inventario descriptivo por código y corte, excluido de predictores históricos",
+      "url_recurso": "https://www.datosabiertos.gob.pe/sites/default/files/unidades_peaje_2024-2025.geojson",
+      "verificacion_procedencia": "SHA-256 del GeoJSON local idéntico al archivo publicado en la ficha del MTC.",
       "sha256": "d31cc067f790a438d96c67b125a3bcaa005320951b81e4c52e723425bbd8e5b6",
       "bytes": 148126
     }
