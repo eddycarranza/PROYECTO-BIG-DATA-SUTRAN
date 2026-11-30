@@ -32,10 +32,14 @@ El GeoJSON deriva de la Red Vial Nacional del MTC de diciembre de 2018. Filtra L
 - [Shapefile original de la Red Vial Nacional](https://portal.mtc.gob.pe/estadisticas/files/shapefiles/red_vial_nacional_dic18.zip)
 
 ```bash
-python Proyecto_SUTRAN/referencias/red_vial/preparar_geojson.py red_vial_nacional_dic18.zip Red_Vial_Nacional_MTC_La_Libertad.geojson
+python Proyecto_SUTRAN/referencias/red_vial/preparar_geojson.py red_vial_nacional_dic18.zip > Red_Vial_Nacional_MTC_La_Libertad.geojson
 ```
 
 El [código del visual](red_vial/visual_powerbi/) incluye las geometrías que usa el mapa. Para compilar ese paquete desde su carpeta, ejecutar `npm ci` y `npm run package`. El proyecto de Power BI ya tiene el visual integrado.
+
+## Dimensión geográfica departamental
+
+La [dimensión y su evaluación](geografia_departamental/README.md) documentan la propuesta de Melissa Yengle y el cruce por departamento con el conjunto histórico del modelo.
 
 ## Informe oficial sobre siniestralidad fatal
 

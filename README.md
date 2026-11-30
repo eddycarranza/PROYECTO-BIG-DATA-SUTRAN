@@ -53,6 +53,8 @@ El archivo `SUTRAN_MTC.pbip` tiene las páginas **Seguridad vial SUTRAN**, **Acc
 - **Red vial.** El mapa de La Libertad muestra 247 segmentos de 11 rutas nacionales del MTC. El visual permite destacar una ruta por código. La geometría proviene de la edición de diciembre de 2018 y se usa como referencia cartográfica. Para ubicar un accidente en un tramo se necesita validar su código de vía y su kilómetro. [Datos espaciales del MTC](https://portal.mtc.gob.pe/estadisticas/descarga.html)
 - **Informe oficial.** Las recomendaciones para Huanchaco citan la tabla 1 del estudio de siniestros fatales de La Libertad de 2021 a 2023. El PDF se consulta como evidencia documental en el anexo. [Publicación del Observatorio Nacional de Seguridad Vial](https://www.onsv.gob.pe/post/informe-de-victimas-fatales-en-siniestros-de-transito-e-identificacion-de-puntos-de-alta-siniestralidad-en-la-region-la-libertad-2021-2023/)
 
+La [dimensión geográfica de los 25 departamentos](Proyecto_SUTRAN/referencias/geografia_departamental/README.md) se evaluó por separado. Bajó el MAE y el RMSE frente a la regresión base, con un RMSE mayor que la persistencia. La demo usa el modelo guardado original.
+
 ## Reproducir el despliegue
 
 Para revisar el procesamiento, empezar por la [guía técnica del portal](Proyecto_SUTRAN/aws/portal/README.md), la [configuración del disparador inicial](Proyecto_SUTRAN/aws/lambda/README.md) y el [contrato de metadatos](Proyecto_SUTRAN/governance/contrato_metadatos.md). El repositorio incluye el procesador incremental, el despliegue de su código en un entorno AWS existente, la plantilla del portal y el modelo guardado.
