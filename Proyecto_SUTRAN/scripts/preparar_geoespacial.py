@@ -17,6 +17,8 @@ ROAD = RAW / "red_vial_nacional_dic18.zip"
 DEPT = GEO / "Departamento_INEI_2017.zip"
 TOLL = GEO / "unidades_peaje_2024-2025.geojson"
 GEOD = Geod(ellps="WGS84")
+ROAD_GEOJSON = "red_vial_nacional_2018.geojson"
+DEPT_GEOJSON = "limites_departamentales_2017.geojson"
 ROAD_COLUMNS = ["OBJECTID", "CODRUTA", "CODDEP", "DEPARTAMEN", "SUPERFIC_L", "ESTADO_L"]
 
 
@@ -65,10 +67,8 @@ def load_history():
     require(roads[ROAD_COLUMNS].notna().all().all(), "Atributos viales criticos ausentes")
     require(set(roads.CODDEP) == set(departments.ccdd), "Cobertura departamental distinta")
     # Se vuelve a leer el formato semiestructurado derivado para las transformaciones.
-    roads = to_geojson(roads[ROAD_COLUMNS + ["geometry"]], "red_vial_nacional_2018.geojson")
-    departments = to_geojson(
-        departments[["ccdd", "nombdep", "geometry"]], "limites_departamentales_2017.geojson"
-    )
+    roads = to_geojson(roads[ROAD_COLUMNS + ["geometry"]], ROAD_GEOJSON)
+    departments = to_geojson(departments[["ccdd", "nombdep", "geometry"]], DEPT_GEOJSON)
     check_geometry(roads, {"LineString", "MultiLineString"})
     check_geometry(departments, {"Polygon", "MultiPolygon"})
     return roads, departments
@@ -115,6 +115,7 @@ def summarize_history(roads, departments):
         columns={"ccdd": "codigo_departamento", "nombdep": "departamento"}
     )
     dim["area_departamento_km2"] = departments.geometry.map(area_km2)
+    require(dim.area_departamento_km2.gt(0).all(), "Area departamental no positiva")
     dim = dim.merge(
         result.rename(columns={"CODDEP": "codigo_departamento"}),
         on="codigo_departamento",
@@ -179,6 +180,23 @@ def summarize_tolls(departments):
 def main():
     for path in (ROAD, DEPT, TOLL):
         require(path.is_file(), f"Falta archivo: {path.name}")
+    for path in (
+        ROAD,
+        DEPT,
+        TOLL,
+        DERIVED / ROAD_GEOJSON,
+        DERIVED / DEPT_GEOJSON,
+        *(
+            OUT / name
+            for name in (
+                "dim_geografia_departamento.csv",
+                "resultado_geoespacial.json",
+                "revision_correspondencia_vial.csv",
+                "peajes_2024_2025_referencia.csv",
+            )
+        ),
+    ):
+        require(path.resolve().is_relative_to(ROOT), "Ruta geografica fuera del repositorio")
     DERIVED.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
     roads, departments = load_history()
@@ -189,6 +207,19 @@ def main():
     review.to_csv(OUT / "revision_correspondencia_vial.csv", index=False)
     peajes = summarize_tolls(departments)
     report = {
+        "motor_geopandas": gpd.__version__,
+        "geometrias_validadas": {
+            "crs": "EPSG:4326",
+            "red_vial": len(roads),
+            "limites": len(departments),
+            "peajes": peajes["filas"],
+            "invalidas_vacias_o_ausentes": 0,
+        },
+        "geojson_derivados": {
+            name: {"sha256": fingerprint(DERIVED / name), "bytes": (DERIVED / name).stat().st_size}
+            for name in (ROAD_GEOJSON, DEPT_GEOJSON)
+        },
+        "dimension_sha256": fingerprint(OUT / "dim_geografia_departamento.csv"),
         "estado": "generado_con_observaciones",
         "entradas": {
             path.name: {"sha256": fingerprint(path), "bytes": path.stat().st_size}
@@ -207,7 +238,16 @@ def main():
             "elementos_sin_longitud_en_depto": int(roads.longitud_en_depto_km.lt(1e-8).sum()),
             "metodo": "Suma geodesica WGS84 por codigo declarado MTC, sin vias proyectadas",
         },
-        "dimension": {"filas": len(dim), "clave": "departamento", "duplicados": 0},
+        "dimension": {
+            "filas": len(dim),
+            "clave": "departamento",
+            "duplicados": 0,
+            "porcentaje_asfaltado_min": float(dim.porcentaje_via_asfaltada.min()),
+            "porcentaje_asfaltado_max": float(dim.porcentaje_via_asfaltada.max()),
+            "area_total_km2": float(dim.area_departamento_km2.sum()),
+            "referencia_vial": "2018-12",
+            "referencia_limites": "2017",
+        },
         "peajes": peajes,
         "limitaciones": [
             "GeoJSON vial derivado de F05; no es una nueva fuente independiente.",

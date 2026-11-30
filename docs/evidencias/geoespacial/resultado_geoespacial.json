@@ -1,4 +1,23 @@
 {
+  "motor_geopandas": "1.1.2",
+  "geometrias_validadas": {
+    "crs": "EPSG:4326",
+    "red_vial": 4546,
+    "limites": 25,
+    "peajes": 233,
+    "invalidas_vacias_o_ausentes": 0
+  },
+  "geojson_derivados": {
+    "red_vial_nacional_2018.geojson": {
+      "sha256": "606c63f62c357738957f42ab285db0e0e0c0d8d4f4e5fc995d398ce7ab729187",
+      "bytes": 172613115
+    },
+    "limites_departamentales_2017.geojson": {
+      "sha256": "d180e511a020fb72e3854f1de76a855163ddcada6b24ea686a82ee061b5bec63",
+      "bytes": 13945349
+    }
+  },
+  "dimension_sha256": "718a99e20b1ac3f23cea44e9edfa17f357eeaaa49295976b1ecb7908069185e8",
   "estado": "generado_con_observaciones",
   "entradas": {
     "red_vial_nacional_dic18.zip": {
@@ -30,7 +49,12 @@
   "dimension": {
     "filas": 25,
     "clave": "departamento",
-    "duplicados": 0
+    "duplicados": 0,
+    "porcentaje_asfaltado_min": 51.94074491825926,
+    "porcentaje_asfaltado_max": 100.0,
+    "area_total_km2": 1286457.491472425,
+    "referencia_vial": "2018-12",
+    "referencia_limites": "2017"
   },
   "peajes": {
     "filas": 233,
