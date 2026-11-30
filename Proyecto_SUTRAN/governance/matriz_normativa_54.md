@@ -55,3 +55,9 @@
 - Amazon Web Services. (s. f.). *Protecting data with encryption*. https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html
 
 **Conclusión:** los controles documentados son parciales y de alcance académico. No se acredita cumplimiento integral de la normativa ni se ha certificado la anonimización de los datos. La evaluación se actualizará para las fuentes nuevas y para el despliegue definitivo.
+
+## Riesgos geoespaciales
+
+Los límites censales se usan con fines analíticos. Su contraste con el trazado MTC no determina jurisdicción legal. Mantener las geometrías originales y los detalles en almacenamiento de acceso controlado. Gobierno de Datos revisa procedencia y derechos con cada cambio de fuente. La prueba de sesgo del modelo base sigue siendo histórica. Para una variante geográfica, calcular MAE, cobertura y residuo por departamento y mes con las mismas particiones, separar hallazgos de los datos disponibles y contrastar con persistencia.
+
+La [auditoría territorial de la variante geográfica](../../docs/evidencias/gobierno/auditoria_sesgos_geografia.json) compara error absoluto y residuo con el mismo conjunto de prueba de Eddy. Se reproduce con `python Proyecto_SUTRAN/scripts/auditar_sesgos_geografia.py`.

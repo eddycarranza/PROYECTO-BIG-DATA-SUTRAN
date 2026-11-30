@@ -12,3 +12,6 @@ Dockerfile text eol=lf
 *.png binary
 *.parquet binary
 Proyecto_SUTRAN/modelos/** -text
+
+# Conservar los bytes del CSV medido en las corridas de geografía.
+docs/evidencias/geoespacial/dim_geografia_departamento.csv -text whitespace=cr-at-eol

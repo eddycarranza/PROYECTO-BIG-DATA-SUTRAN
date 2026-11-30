@@ -8,7 +8,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m pip install -r requirements-dev.txt
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Instalar dependencias verificadas
+        run: "python -m pip install --only-binary :all: --require-hashes -r requirements-ci.txt"
+      - name: Preparar Spark local
+        shell: bash
+        run: |
+          archive="$RUNNER_TEMP/pyspark-3.5.5.tar.gz"
+          curl --fail --show-error --silent --location --proto '=https' --proto-redir '=https' --retry 3 \
+            https://files.pythonhosted.org/packages/5f/8f/b616ef710932ccdbabd8511e08890a677482ab2967b7cf276c09a02bc64c/pyspark-3.5.5.tar.gz \
+            --output "$archive"
+          printf '%s  %s\n' 6effc9ce98edf231f4d683fd14f7270629bf8458c628d6a2620ded4bb34f3cb9 "$archive" | sha256sum --check
+          tar -xzf "$archive" -C "$RUNNER_TEMP"
+          printf '%s\n' "SPARK_HOME=$RUNNER_TEMP/pyspark-3.5.5/deps" \
+            "PYTHONPATH=$RUNNER_TEMP/pyspark-3.5.5" >> "$GITHUB_ENV"
       - run: python -m ruff check .
       - run: python -m ruff format --check .
       - run: python -m unittest discover -s tests -v

@@ -299,13 +299,23 @@ El pronóstico estima un conteo mensual de registros por departamento. La cobert
 
 La [guía del código](docs/CODIGO.md) indica qué script corresponde a cada etapa. También están disponibles la [descripción del pipeline](docs/PIPELINE.md) y la [guía del modelo](docs/MODELO.md).
 
-Para las comprobaciones de código, abrir una terminal en la raíz del proyecto, con Python 3.11 instalado en Windows. Si la terminal está en `Entorno_SUTRAN_HA`, volver con `cd ..`:
+Para las comprobaciones de código, abrir una terminal en la raíz del proyecto, en Linux o WSL con Python 3.11 y Java 17. Si la terminal está en `Entorno_SUTRAN_HA`, volver con `cd ..`.
 
-```powershell
-python -m pip install -r requirements-dev.txt
+```bash
+python -m pip install -r requirements-dev.txt -r requirements-test-geo.txt
 python -m ruff check .
 python -m ruff format --check .
 python -m unittest discover -s tests -v
 ```
 
-Estas pruebas revisan el código, las entradas del modelo y las métricas guardadas. La ejecución completa de Hadoop y Spark se verifica con los pasos del laboratorio.
+Las pruebas de geografía requieren Java 17 y Spark local. En Windows se pueden ejecutar desde WSL. Las pruebas revisan el código, las entradas del modelo, las métricas guardadas y el cruce geográfico con relectura de Parquet. La ejecución completa de Hadoop y Spark se verifica con los pasos del laboratorio.
+
+## Integración geoespacial y gobierno de datos
+
+La referencia departamental combina la red vial del MTC de diciembre de 2018 y límites censales atribuidos al INEI 2017. PySpark integra la dimensión por departamento y genera Parquet independientes para indicadores y preparación del modelo. El inventario de peajes 2024–2025 se procesa en una etapa descriptiva.
+
+- [Preparación de originales y evidencia geográfica](docs/GEOGRAFIA.md)
+- [Ejecutar el cruce histórico en local o HDFS/YARN](docs/GEOGRAFIA_INTEGRACION.md)
+- [Publicación versionada para Glue, Athena y Power BI](docs/GEOGRAFIA_AWS.md)
+- [Catálogo, términos y transformaciones geográficas](Proyecto_SUTRAN/governance/catalogo_geoespacial.json)
+- [Redacción para el informe final](docs/INFORME_GEOESPACIAL.md)

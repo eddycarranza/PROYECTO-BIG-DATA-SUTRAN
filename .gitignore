@@ -28,3 +28,11 @@ __pycache__/
 .DS_Store
 Thumbs.db
 ~$*
+
+# Paquetes locales, derivados geográficos y detalles sin permiso de redistribución
+*.zip
+/integracion_geoespacial_sutran/
+/integracion_geografica_spark/
+**/red_vial_nacional_2018.geojson
+/docs/evidencias/geoespacial/peajes_2024_2025_referencia.csv
+/docs/evidencias/geoespacial/revision_correspondencia_vial.csv

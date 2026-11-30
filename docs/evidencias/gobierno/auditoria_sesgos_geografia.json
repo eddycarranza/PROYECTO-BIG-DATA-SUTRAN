@@ -1,0 +1,925 @@
+{
+  "estado": "AUDITORIA_RETROSPECTIVA_OK",
+  "alcance": "Evaluación publicada por Eddy con la dimensión fijada; no reentrena el modelo",
+  "fuente_sha256": "578a72c3eba824f33b918a335cf32bb7512bceb7fd1c144b3404067440cf399d",
+  "dimension_sha256": "2306e54e4dae2c5398172a9573135a8b4f6b5febc7af0276cf317d9396e7f77c",
+  "periodo": {
+    "desde": "2021-07-01",
+    "hasta": "2021-09-01",
+    "filas": 75
+  },
+  "convencion_error": "predicho menos observado",
+  "globales": {
+    "regresion_base": {
+      "n": 75,
+      "mae": 5.237865140138575,
+      "rmse": 7.105064178893722,
+      "error_medio_con_signo": -1.8420818612349732,
+      "subestimaciones": 40,
+      "sobreestimaciones": 35,
+      "iguales": 0,
+      "observados": 1538.0,
+      "predichos": 1399.843860407377
+    },
+    "regresion_geografia": {
+      "n": 75,
+      "mae": 5.084712557066553,
+      "rmse": 7.0392197741282985,
+      "error_medio_con_signo": -2.034125963658957,
+      "subestimaciones": 42,
+      "sobreestimaciones": 33,
+      "iguales": 0,
+      "observados": 1538.0,
+      "predichos": 1385.4405527255783
+    },
+    "persistencia": {
+      "n": 75,
+      "mae": 5.253333333333333,
+      "rmse": 6.918574034197124,
+      "error_medio_con_signo": -0.32,
+      "subestimaciones": 37,
+      "sobreestimaciones": 30,
+      "iguales": 8,
+      "observados": 1538.0,
+      "predichos": 1514.0
+    }
+  },
+  "por_departamento": {
+    "AMAZONAS": {
+      "regresion_base": {
+        "n": 3,
+        "mae": 6.3171183888404085,
+        "rmse": 7.79265800279483,
+        "error_medio_con_signo": -1.9965591502651734,
+        "subestimaciones": 1,
+        "sobreestimaciones": 2,
+        "iguales": 0,
+        "observados": 37.0,
+        "predichos": 31.01032254920448
+      },
+      "regresion_geografia": {
+        "n": 3,
+        "mae": 6.299197104235611,
+        "rmse": 7.794862459477834,
+        "error_medio_con_signo": -2.031514913859814,
+        "subestimaciones": 1,
+        "sobreestimaciones": 2,
+        "iguales": 0,
+        "observados": 37.0,
+        "predichos": 30.90545525842056
+      },
+      "persistencia": {
+        "n": 3,
+        "mae": 9.0,
+        "rmse": 9.746794344808963,
+        "error_medio_con_signo": 0.3333333333333333,
+        "subestimaciones": 1,
+        "sobreestimaciones": 2,
+        "iguales": 0,
+        "observados": 37.0,
+        "predichos": 38.0
+      }
+    },
+    "ANCASH": {
+      "regresion_base": {
+        "n": 3,
+        "mae": 7.054366363607616,
+        "rmse": 8.656748629878363,
+        "error_medio_con_signo": -7.054366363607616,
+        "subestimaciones": 3,
+        "sobreestimaciones": 0,
+        "iguales": 0,
+        "observados": 116.0,
+        "predichos": 94.83690090917716
+      },
+      "regresion_geografia": {
+        "n": 3,
+        "mae": 7.065011045887258,
+        "rmse": 8.665637604412447,
+        "error_medio_con_signo": -7.065011045887258,
+        "subestimaciones": 3,
+        "sobreestimaciones": 0,
+        "iguales": 0,
+        "observados": 116.0,
+        "predichos": 94.80496686233823
+      },
+      "persistencia": {
+        "n": 3,
+        "mae": 7.333333333333333,
+        "rmse": 7.571877794400365,
+        "error_medio_con_signo": -3.3333333333333335,
+        "subestimaciones": 2,
+        "sobreestimaciones": 1,
+        "iguales": 0,
+        "observados": 116.0,
+        "predichos": 106.0
+      }
+    },
+    "APURIMAC": {
+      "regresion_base": {
+        "n": 3,
+        "mae": 4.328584195358277,
+        "rmse": 5.384328309457429,
+        "error_medio_con_signo": -0.8023993661640159,
+        "subestimaciones": 1,
+        "sobreestimaciones": 2,
+        "iguales": 0,
+        "observados": 41.0,
+        "predichos": 38.592801901507954
+      },
+      "regresion_geografia": {
+        "n": 3,
+        "mae": 4.326406405003513,
+        "rmse": 5.390323461166951,
+        "error_medio_con_signo": -0.8214831417758995,
+        "subestimaciones": 2,
+        "sobreestimaciones": 1,
+        "iguales": 0,
+        "observados": 41.0,
+        "predichos": 38.5355505746723
+      },
+      "persistencia": {
+        "n": 3,
+        "mae": 5.666666666666667,
+        "rmse": 5.916079783099616,
+        "error_medio_con_signo": 0.3333333333333333,
+        "subestimaciones": 1,
+        "sobreestimaciones": 2,
+        "iguales": 0,
+        "observados": 41.0,
+        "predichos": 42.0
+      }
+    },
+    "AREQUIPA": {
+      "regresion_base": {
+        "n": 3,
+        "mae": 10.67568133426884,
+        "rmse": 13.216456106053087,
+        "error_medio_con_signo": -10.67568133426884,
+        "subestimaciones": 3,
+        "sobreestimaciones": 0,
+        "iguales": 0,
+        "observados": 160.0,
+        "predichos": 127.97295599719348
+      },
+      "regresion_geografia": {
+        "n": 3,
+        "mae": 10.718387391462848,
+        "rmse": 13.244137514113095,
+        "error_medio_con_signo": -10.718387391462848,
+        "subestimaciones": 3,
+        "sobreestimaciones": 0,
+        "iguales": 0,
+        "observados": 160.0,
+        "predichos": 127.84483782561145
+      },
+      "persistencia": {
+        "n": 3,
+        "mae": 8.0,
+        "rmse": 8.524474568362947,
+        "error_medio_con_signo": -0.6666666666666666,
+        "subestimaciones": 2,
+        "sobreestimaciones": 1,
+        "iguales": 0,
+        "observados": 160.0,
+        "predichos": 158.0
+      }
+    },
+    "AYACUCHO": {
+      "regresion_base": {
+        "n": 3,
+        "mae": 2.932620604637886,
+        "rmse": 3.513510153634133,
+        "error_medio_con_signo": 0.2445720636797256,
+        "subestimaciones": 1,
+        "sobreestimaciones": 2,
+        "iguales": 0,
+        "observados": 26.0,
+        "predichos": 26.73371619103918
+      },
+      "regresion_geografia": {
+        "n": 3,
+        "mae": 2.929195943019076,
+        "rmse": 3.5081656590095047,
+        "error_medio_con_signo": 0.24152813089146777,
+        "subestimaciones": 1,
+        "sobreestimaciones": 2,
+        "iguales": 0,
+        "observados": 26.0,
+        "predichos": 26.7245843926744
+      },
+      "persistencia": {
+        "n": 3,
+        "mae": 4.0,
+        "rmse": 4.96655480858378,
+        "error_medio_con_signo": -1.3333333333333333,
+        "subestimaciones": 1,
+        "sobreestimaciones": 2,
+        "iguales": 0,
+        "observados": 26.0,
+        "predichos": 22.0
+      }
+    },
+    "CAJAMARCA": {
+      "regresion_base": {
+        "n": 3,
+        "mae": 5.156634078265718,
+        "rmse": 6.258086537511727,
+        "error_medio_con_signo": 2.734453812847408,
+        "subestimaciones": 1,
+        "sobreestimaciones": 2,
+        "iguales": 0,
+        "observados": 56.0,
+        "predichos": 64.20336143854223
+      },
+      "regresion_geografia": {
+        "n": 3,
+        "mae": 5.148701866904169,
+        "rmse": 6.252919984937748,
+        "error_medio_con_signo": 2.7229999644347274,
+        "subestimaciones": 1,
+        "sobreestimaciones": 2,
+        "iguales": 0,
+        "observados": 56.0,
+        "predichos": 64.16899989330417
+      },
+      "persistencia": {
+        "n": 3,
+        "mae": 6.666666666666667,
+        "rmse": 7.615773105863909,
+        "error_medio_con_signo": 5.333333333333333,
+        "subestimaciones": 1,
+        "sobreestimaciones": 2,
+        "iguales": 0,
+        "observados": 56.0,
+        "predichos": 72.0
+      }
+    },
+    "CALLAO": {
+      "regresion_base": {
+        "n": 3,
+        "mae": 5.12917689619461,
+        "rmse": 5.233442475116388,
+        "error_medio_con_signo": 5.12917689619461,
+        "subestimaciones": 0,
+        "sobreestimaciones": 3,
+        "iguales": 0,
+        "observados": 5.0,
+        "predichos": 20.38753068858383
+      },
+      "regresion_geografia": {
+        "n": 3,
+        "mae": 1.2158132701225757,
+        "rmse": 1.33265821031605,
+        "error_medio_con_signo": 0.8333486734946719,
+        "subestimaciones": 1,
+        "sobreestimaciones": 2,
+        "iguales": 0,
+        "observados": 5.0,
+        "predichos": 7.500046020484016
+      },
+      "persistencia": {
+        "n": 3,
+        "mae": 1.0,
+        "rmse": 1.0,
+        "error_medio_con_signo": -0.3333333333333333,
+        "subestimaciones": 2,
+        "sobreestimaciones": 1,
+        "iguales": 0,
+        "observados": 5.0,
+        "predichos": 4.0
+      }
+    },
+    "CUSCO": {
+      "regresion_base": {
+        "n": 3,
+        "mae": 4.835026934149068,
+        "rmse": 5.2143731837171385,
+        "error_medio_con_signo": 0.7920282618214115,
+        "subestimaciones": 1,
+        "sobreestimaciones": 2,
+        "iguales": 0,
+        "observados": 52.0,
+        "predichos": 54.376084785464236
+      },
+      "regresion_geografia": {
+        "n": 3,
+        "mae": 4.833498569780578,
+        "rmse": 5.209735662019504,
+        "error_medio_con_signo": 0.7942355664538455,
+        "subestimaciones": 1,
+        "sobreestimaciones": 2,
+        "iguales": 0,
+        "observados": 52.0,
+        "predichos": 54.382706699361535
+      },
+      "persistencia": {
+        "n": 3,
+        "mae": 3.0,
+        "rmse": 3.696845502136472,
+        "error_medio_con_signo": 1.0,
+        "subestimaciones": 2,
+        "sobreestimaciones": 1,
+        "iguales": 0,
+        "observados": 52.0,
+        "predichos": 55.0
+      }
+    },
+    "HUANCAVELICA": {
+      "regresion_base": {
+        "n": 3,
+        "mae": 2.342137066023671,
+        "rmse": 2.390590425592004,
+        "error_medio_con_signo": 2.342137066023671,
+        "subestimaciones": 0,
+        "sobreestimaciones": 3,
+        "iguales": 0,
+        "observados": 10.0,
+        "predichos": 17.026411198071013
+      },
+      "regresion_geografia": {
+        "n": 3,
+        "mae": 2.34205660160228,
+        "rmse": 2.3895980949501556,
+        "error_medio_con_signo": 2.34205660160228,
+        "subestimaciones": 0,
+        "sobreestimaciones": 3,
+        "iguales": 0,
+        "observados": 10.0,
+        "predichos": 17.02616980480684
+      },
+      "persistencia": {
+        "n": 3,
+        "mae": 1.3333333333333333,
+        "rmse": 1.8257418583505538,
+        "error_medio_con_signo": 0.6666666666666666,
+        "subestimaciones": 1,
+        "sobreestimaciones": 1,
+        "iguales": 1,
+        "observados": 10.0,
+        "predichos": 12.0
+      }
+    },
+    "HUANUCO": {
+      "regresion_base": {
+        "n": 3,
+        "mae": 2.850260458403019,
+        "rmse": 3.9596118370937425,
+        "error_medio_con_signo": 1.9288826501356382,
+        "subestimaciones": 1,
+        "sobreestimaciones": 2,
+        "iguales": 0,
+        "observados": 28.0,
+        "predichos": 33.786647950406916
+      },
+      "regresion_geografia": {
+        "n": 3,
+        "mae": 2.8414396887412967,
+        "rmse": 3.947655388770594,
+        "error_medio_con_signo": 1.9081753527885723,
+        "subestimaciones": 1,
+        "sobreestimaciones": 2,
+        "iguales": 0,
+        "observados": 28.0,
+        "predichos": 33.72452605836572
+      },
+      "persistencia": {
+        "n": 3,
+        "mae": 2.6666666666666665,
+        "rmse": 3.366501646120693,
+        "error_medio_con_signo": 0.6666666666666666,
+        "subestimaciones": 1,
+        "sobreestimaciones": 1,
+        "iguales": 1,
+        "observados": 28.0,
+        "predichos": 30.0
+      }
+    },
+    "ICA": {
+      "regresion_base": {
+        "n": 3,
+        "mae": 2.8365927184148156,
+        "rmse": 3.0933218981854353,
+        "error_medio_con_signo": -1.702452323274348,
+        "subestimaciones": 2,
+        "sobreestimaciones": 1,
+        "iguales": 0,
+        "observados": 56.0,
+        "predichos": 50.892643030176956
+      },
+      "regresion_geografia": {
+        "n": 3,
+        "mae": 2.8426102274679224,
+        "rmse": 3.100763303267894,
+        "error_medio_con_signo": -1.7110745222925179,
+        "subestimaciones": 2,
+        "sobreestimaciones": 1,
+        "iguales": 0,
+        "observados": 56.0,
+        "predichos": 50.866776433122446
+      },
+      "persistencia": {
+        "n": 3,
+        "mae": 4.666666666666667,
+        "rmse": 4.96655480858378,
+        "error_medio_con_signo": -2.0,
+        "subestimaciones": 2,
+        "sobreestimaciones": 1,
+        "iguales": 0,
+        "observados": 56.0,
+        "predichos": 50.0
+      }
+    },
+    "JUNIN": {
+      "regresion_base": {
+        "n": 3,
+        "mae": 4.707964367994395,
+        "rmse": 6.34222248315034,
+        "error_medio_con_signo": -2.4177071457701635,
+        "subestimaciones": 1,
+        "sobreestimaciones": 2,
+        "iguales": 0,
+        "observados": 111.0,
+        "predichos": 103.74687856268952
+      },
+      "regresion_geografia": {
+        "n": 3,
+        "mae": 4.704132620150027,
+        "rmse": 6.3388851631313425,
+        "error_medio_con_signo": -2.4184035620576267,
+        "subestimaciones": 1,
+        "sobreestimaciones": 2,
+        "iguales": 0,
+        "observados": 111.0,
+        "predichos": 103.74478931382711
+      },
+      "persistencia": {
+        "n": 3,
+        "mae": 8.333333333333334,
+        "rmse": 9.9498743710662,
+        "error_medio_con_signo": -1.0,
+        "subestimaciones": 1,
+        "sobreestimaciones": 2,
+        "iguales": 0,
+        "observados": 111.0,
+        "predichos": 108.0
+      }
+    },
+    "LA LIBERTAD": {
+      "regresion_base": {
+        "n": 3,
+        "mae": 5.449151768013147,
+        "rmse": 7.447443623709787,
+        "error_medio_con_signo": -5.449151768013147,
+        "subestimaciones": 3,
+        "sobreestimaciones": 0,
+        "iguales": 0,
+        "observados": 67.0,
+        "predichos": 50.65254469596056
+      },
+      "regresion_geografia": {
+        "n": 3,
+        "mae": 5.453878913349077,
+        "rmse": 7.449245665863913,
+        "error_medio_con_signo": -5.453878913349077,
+        "subestimaciones": 3,
+        "sobreestimaciones": 0,
+        "iguales": 0,
+        "observados": 67.0,
+        "predichos": 50.63836325995277
+      },
+      "persistencia": {
+        "n": 3,
+        "mae": 4.666666666666667,
+        "rmse": 5.291502622129181,
+        "error_medio_con_signo": -3.3333333333333335,
+        "subestimaciones": 2,
+        "sobreestimaciones": 1,
+        "iguales": 0,
+        "observados": 67.0,
+        "predichos": 57.0
+      }
+    },
+    "LAMBAYEQUE": {
+      "regresion_base": {
+        "n": 3,
+        "mae": 5.268579027699566,
+        "rmse": 6.059469359050462,
+        "error_medio_con_signo": 5.268579027699566,
+        "subestimaciones": 0,
+        "sobreestimaciones": 3,
+        "iguales": 0,
+        "observados": 51.0,
+        "predichos": 66.8057370830987
+      },
+      "regresion_geografia": {
+        "n": 3,
+        "mae": 5.237312786162707,
+        "rmse": 6.026935455992614,
+        "error_medio_con_signo": 5.237312786162707,
+        "subestimaciones": 0,
+        "sobreestimaciones": 3,
+        "iguales": 0,
+        "observados": 51.0,
+        "predichos": 66.71193835848811
+      },
+      "persistencia": {
+        "n": 3,
+        "mae": 4.666666666666667,
+        "rmse": 6.582805886043833,
+        "error_medio_con_signo": 2.6666666666666665,
+        "subestimaciones": 1,
+        "sobreestimaciones": 1,
+        "iguales": 1,
+        "observados": 51.0,
+        "predichos": 59.0
+      }
+    },
+    "LIMA": {
+      "regresion_base": {
+        "n": 3,
+        "mae": 14.408932414932499,
+        "rmse": 17.15361732756205,
+        "error_medio_con_signo": -13.453104540941192,
+        "subestimaciones": 2,
+        "sobreestimaciones": 1,
+        "iguales": 0,
+        "observados": 292.0,
+        "predichos": 251.64068637717642
+      },
+      "regresion_geografia": {
+        "n": 3,
+        "mae": 14.429039633642242,
+        "rmse": 17.191682042161112,
+        "error_medio_con_signo": -13.495858314840428,
+        "subestimaciones": 2,
+        "sobreestimaciones": 1,
+        "iguales": 0,
+        "observados": 292.0,
+        "predichos": 251.51242505547873
+      },
+      "persistencia": {
+        "n": 3,
+        "mae": 13.333333333333334,
+        "rmse": 14.696938456699069,
+        "error_medio_con_signo": 1.3333333333333333,
+        "subestimaciones": 2,
+        "sobreestimaciones": 1,
+        "iguales": 0,
+        "observados": 292.0,
+        "predichos": 296.0
+      }
+    },
+    "LORETO": {
+      "regresion_base": {
+        "n": 3,
+        "mae": 2.5406342254020227,
+        "rmse": 2.863777976770306,
+        "error_medio_con_signo": 1.8963450047582437,
+        "subestimaciones": 1,
+        "sobreestimaciones": 2,
+        "iguales": 0,
+        "observados": 10.0,
+        "predichos": 15.689035014274731
+      },
+      "regresion_geografia": {
+        "n": 3,
+        "mae": 2.535501742992528,
+        "rmse": 2.8502059942554276,
+        "error_medio_con_signo": 1.8699877813364854,
+        "subestimaciones": 1,
+        "sobreestimaciones": 2,
+        "iguales": 0,
+        "observados": 10.0,
+        "predichos": 15.609963344009456
+      },
+      "persistencia": {
+        "n": 3,
+        "mae": 1.6666666666666667,
+        "rmse": 2.0816659994661326,
+        "error_medio_con_signo": 1.6666666666666667,
+        "subestimaciones": 0,
+        "sobreestimaciones": 2,
+        "iguales": 1,
+        "observados": 10.0,
+        "predichos": 15.0
+      }
+    },
+    "MADRE DE DIOS": {
+      "regresion_base": {
+        "n": 3,
+        "mae": 2.9137676336315717,
+        "rmse": 3.591515074394478,
+        "error_medio_con_signo": -2.9137676336315717,
+        "subestimaciones": 3,
+        "sobreestimaciones": 0,
+        "iguales": 0,
+        "observados": 48.0,
+        "predichos": 39.258697099105284
+      },
+      "regresion_geografia": {
+        "n": 3,
+        "mae": 2.961148831682964,
+        "rmse": 3.629016258420854,
+        "error_medio_con_signo": -2.961148831682964,
+        "subestimaciones": 3,
+        "sobreestimaciones": 0,
+        "iguales": 0,
+        "observados": 48.0,
+        "predichos": 39.116553504951106
+      },
+      "persistencia": {
+        "n": 3,
+        "mae": 2.6666666666666665,
+        "rmse": 2.8284271247461903,
+        "error_medio_con_signo": -1.3333333333333333,
+        "subestimaciones": 2,
+        "sobreestimaciones": 1,
+        "iguales": 0,
+        "observados": 48.0,
+        "predichos": 44.0
+      }
+    },
+    "MOQUEGUA": {
+      "regresion_base": {
+        "n": 3,
+        "mae": 5.865011928318788,
+        "rmse": 6.947754232783713,
+        "error_medio_con_signo": -5.865011928318788,
+        "subestimaciones": 3,
+        "sobreestimaciones": 0,
+        "iguales": 0,
+        "observados": 48.0,
+        "predichos": 30.404964215043634
+      },
+      "regresion_geografia": {
+        "n": 3,
+        "mae": 5.897425492325238,
+        "rmse": 6.974842862599596,
+        "error_medio_con_signo": -5.897425492325238,
+        "subestimaciones": 3,
+        "sobreestimaciones": 0,
+        "iguales": 0,
+        "observados": 48.0,
+        "predichos": 30.307723523024286
+      },
+      "persistencia": {
+        "n": 3,
+        "mae": 5.0,
+        "rmse": 5.802298395176403,
+        "error_medio_con_signo": -4.333333333333333,
+        "subestimaciones": 2,
+        "sobreestimaciones": 1,
+        "iguales": 0,
+        "observados": 48.0,
+        "predichos": 35.0
+      }
+    },
+    "PASCO": {
+      "regresion_base": {
+        "n": 3,
+        "mae": 0.4402627611051522,
+        "rmse": 0.5240704377805764,
+        "error_medio_con_signo": -0.41037104272939534,
+        "subestimaciones": 2,
+        "sobreestimaciones": 1,
+        "iguales": 0,
+        "observados": 25.0,
+        "predichos": 23.768886871811816
+      },
+      "regresion_geografia": {
+        "n": 3,
+        "mae": 0.44747823590961566,
+        "rmse": 0.5431796268927034,
+        "error_medio_con_signo": -0.4347267961792654,
+        "subestimaciones": 2,
+        "sobreestimaciones": 1,
+        "iguales": 0,
+        "observados": 25.0,
+        "predichos": 23.695819611462206
+      },
+      "persistencia": {
+        "n": 3,
+        "mae": 0.3333333333333333,
+        "rmse": 0.5773502691896257,
+        "error_medio_con_signo": -0.3333333333333333,
+        "subestimaciones": 1,
+        "sobreestimaciones": 0,
+        "iguales": 2,
+        "observados": 25.0,
+        "predichos": 24.0
+      }
+    },
+    "PIURA": {
+      "regresion_base": {
+        "n": 3,
+        "mae": 9.222989932428467,
+        "rmse": 10.647954373449194,
+        "error_medio_con_signo": -2.4494815931471123,
+        "subestimaciones": 2,
+        "sobreestimaciones": 1,
+        "iguales": 0,
+        "observados": 71.0,
+        "predichos": 63.65155522055866
+      },
+      "regresion_geografia": {
+        "n": 3,
+        "mae": 9.214349557841253,
+        "rmse": 10.638785285817942,
+        "error_medio_con_signo": -2.464366559933687,
+        "subestimaciones": 2,
+        "sobreestimaciones": 1,
+        "iguales": 0,
+        "observados": 71.0,
+        "predichos": 63.60690032019894
+      },
+      "persistencia": {
+        "n": 3,
+        "mae": 10.333333333333334,
+        "rmse": 12.7148207485071,
+        "error_medio_con_signo": 1.0,
+        "subestimaciones": 1,
+        "sobreestimaciones": 1,
+        "iguales": 1,
+        "observados": 71.0,
+        "predichos": 74.0
+      }
+    },
+    "PUNO": {
+      "regresion_base": {
+        "n": 3,
+        "mae": 8.283543411395515,
+        "rmse": 8.600132008107021,
+        "error_medio_con_signo": -4.321655809289195,
+        "subestimaciones": 2,
+        "sobreestimaciones": 1,
+        "iguales": 0,
+        "observados": 96.0,
+        "predichos": 83.03503257213242
+      },
+      "regresion_geografia": {
+        "n": 3,
+        "mae": 8.271495860046832,
+        "rmse": 8.591287777318579,
+        "error_medio_con_signo": -4.32571222528136,
+        "subestimaciones": 2,
+        "sobreestimaciones": 1,
+        "iguales": 0,
+        "observados": 96.0,
+        "predichos": 83.02286332415592
+      },
+      "persistencia": {
+        "n": 3,
+        "mae": 9.666666666666666,
+        "rmse": 9.814954576223638,
+        "error_medio_con_signo": -1.6666666666666667,
+        "subestimaciones": 2,
+        "sobreestimaciones": 1,
+        "iguales": 0,
+        "observados": 96.0,
+        "predichos": 91.0
+      }
+    },
+    "SAN MARTIN": {
+      "regresion_base": {
+        "n": 3,
+        "mae": 7.078496127561158,
+        "rmse": 7.198029358042263,
+        "error_medio_con_signo": -7.078496127561158,
+        "subestimaciones": 3,
+        "sobreestimaciones": 0,
+        "iguales": 0,
+        "observados": 71.0,
+        "predichos": 49.76451161731652
+      },
+      "regresion_geografia": {
+        "n": 3,
+        "mae": 7.115449729155151,
+        "rmse": 7.2350466939117295,
+        "error_medio_con_signo": -7.115449729155151,
+        "subestimaciones": 3,
+        "sobreestimaciones": 0,
+        "iguales": 0,
+        "observados": 71.0,
+        "predichos": 49.65365081253454
+      },
+      "persistencia": {
+        "n": 3,
+        "mae": 4.666666666666667,
+        "rmse": 4.760952285695233,
+        "error_medio_con_signo": -2.0,
+        "subestimaciones": 2,
+        "sobreestimaciones": 1,
+        "iguales": 0,
+        "observados": 71.0,
+        "predichos": 65.0
+      }
+    },
+    "TACNA": {
+      "regresion_base": {
+        "n": 3,
+        "mae": 3.504707051301082,
+        "rmse": 3.7686698325157,
+        "error_medio_con_signo": 0.06113976778762561,
+        "subestimaciones": 1,
+        "sobreestimaciones": 2,
+        "iguales": 0,
+        "observados": 22.0,
+        "predichos": 22.183419303362875
+      },
+      "regresion_geografia": {
+        "n": 3,
+        "mae": 3.496467288255749,
+        "rmse": 3.768717123537477,
+        "error_medio_con_signo": 0.03722805350481373,
+        "subestimaciones": 1,
+        "sobreestimaciones": 2,
+        "iguales": 0,
+        "observados": 22.0,
+        "predichos": 22.111684160514443
+      },
+      "persistencia": {
+        "n": 3,
+        "mae": 4.333333333333333,
+        "rmse": 4.509249752822894,
+        "error_medio_con_signo": 0.3333333333333333,
+        "subestimaciones": 1,
+        "sobreestimaciones": 2,
+        "iguales": 0,
+        "observados": 22.0,
+        "predichos": 23.0
+      }
+    },
+    "TUMBES": {
+      "regresion_base": {
+        "n": 3,
+        "mae": 1.1203204070907795,
+        "rmse": 1.424913691561844,
+        "error_medio_con_signo": 1.0069880103137343,
+        "subestimaciones": 1,
+        "sobreestimaciones": 2,
+        "iguales": 0,
+        "observados": 8.0,
+        "predichos": 11.020964030941203
+      },
+      "regresion_geografia": {
+        "n": 3,
+        "mae": 1.1062608417205784,
+        "rmse": 1.396354197968071,
+        "error_medio_con_signo": 0.96583061740475,
+        "subestimaciones": 1,
+        "sobreestimaciones": 2,
+        "iguales": 0,
+        "observados": 8.0,
+        "predichos": 10.89749185221425
+      },
+      "persistencia": {
+        "n": 3,
+        "mae": 0.6666666666666666,
+        "rmse": 0.816496580927726,
+        "error_medio_con_signo": -0.6666666666666666,
+        "subestimaciones": 2,
+        "sobreestimaciones": 0,
+        "iguales": 1,
+        "observados": 8.0,
+        "predichos": 6.0
+      }
+    },
+    "UCAYALI": {
+      "regresion_base": {
+        "n": 3,
+        "mae": 5.684068408426294,
+        "rmse": 5.829633352824445,
+        "error_medio_con_signo": -0.8661429651542493,
+        "subestimaciones": 2,
+        "sobreestimaciones": 1,
+        "iguales": 0,
+        "observados": 31.0,
+        "predichos": 28.401571104537254
+      },
+      "regresion_geografia": {
+        "n": 3,
+        "mae": 5.685554279202728,
+        "rmse": 5.8255102483617085,
+        "error_medio_con_signo": -0.8914111794651074,
+        "subestimaciones": 2,
+        "sobreestimaciones": 1,
+        "iguales": 0,
+        "observados": 31.0,
+        "predichos": 28.32576646160468
+      },
+      "persistencia": {
+        "n": 3,
+        "mae": 7.666666666666667,
+        "rmse": 8.103497187428813,
+        "error_medio_con_signo": -1.0,
+        "subestimaciones": 2,
+        "sobreestimaciones": 1,
+        "iguales": 0,
+        "observados": 31.0,
+        "predichos": 28.0
+      }
+    }
+  },
+  "limitacion": "Tres meses por departamento. Las diferencias son descriptivas y no acreditan equidad ni causalidad."
+}
