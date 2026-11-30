@@ -1,0 +1,31 @@
+{
+  "python": "3.12.14",
+  "pyarrow": "18.1.0",
+  "dias": 731,
+  "meses": 24,
+  "eventos_fecha": 157,
+  "fechas_restriccion_documentada": 115,
+  "feriados_por_anio": {
+    "2020": 10,
+    "2021": 12
+  },
+  "uniones": [
+    {
+      "archivo": "indicadores_departamento_mes.csv",
+      "clave": "mes",
+      "entrada": 218,
+      "salida": 218,
+      "sin_correspondencia": 0,
+      "sha256": "6a7276ebfd6b49db2ecdcc9fd85551af1ec01d01c774dd6e021e5eef21a555a2"
+    },
+    {
+      "archivo": "predicciones_prueba.csv",
+      "clave": "mes_objetivo",
+      "entrada": 75,
+      "salida": 75,
+      "sin_correspondencia": 0,
+      "sha256": "dcfa8149a73b5b9df7c223e9336c72b697c1fc434f5327eb58a8f11d19a13c77"
+    }
+  ],
+  "estado": "aprobado"
+}

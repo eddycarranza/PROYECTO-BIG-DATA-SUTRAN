@@ -1,0 +1,191 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "9b9060c8203592d39e07",
+  "position": {
+    "x": 10,
+    "y": 781,
+    "z": 2,
+    "height": 299,
+    "width": 1410,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "indicadores"
+                        }
+                      },
+                      "Property": "registros_accidentes"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(indicadores.registros_accidentes)",
+              "nativeQueryRef": "Accidentes registrados",
+              "displayName": "Accidentes registrados"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "indicadores"
+                        }
+                      },
+                      "Property": "fallecidos_reportados"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(indicadores.fallecidos_reportados)",
+              "nativeQueryRef": "Fallecidos reportados",
+              "displayName": "Fallecidos reportados"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "indicadores"
+                        }
+                      },
+                      "Property": "heridos_reportados"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(indicadores.heridos_reportados)",
+              "nativeQueryRef": "Heridos reportados",
+              "displayName": "Heridos reportados"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "34D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        },
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(indicadores.registros_accidentes)"
+          }
+        },
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(indicadores.heridos_reportados)"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "0f9fbae7d77524f1e2ab",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "indicadores"
+                  }
+                },
+                "Property": "registros_accidentes"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "de488cd10c072baf2b93",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "indicadores"
+                  }
+                },
+                "Property": "fallecidos_reportados"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "60752b339acdb3e23fe4",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "indicadores"
+                  }
+                },
+                "Property": "heridos_reportados"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "fuente": "SUTRAN — Reportes preliminares de accidentes del Centro de Gestión y Monitoreo",
+  "descarga": "https://www.datosabiertos.gob.pe/sites/default/files/dataSSE_17122021_c.csv",
+  "sha256_original": "38afd175f7535a81a0dee2df15153fae32bec7eae79d37be5be0434ede5c46d6",
+  "maxima_fecha_fuente_base": "20210930",
+  "columnas_mapeadas": {
+    "FECHA_CORTE": "FECHA_CORTE",
+    "FECHA_ACC": "FECHA",
+    "HORA_ACC": "HORA",
+    "DEPARTAMENTO": "DEPARTAMENTO",
+    "CODIGO_VIA": "CODIGO_VIA",
+    "PROGRESIVA": "KILOMETRO",
+    "MODALIDAD_ACC": "MODALIDAD",
+    "CANT_FALLECIDOS": "FALLECIDOS",
+    "CANT_HERIDOS": "HERIDOS"
+  },
+  "lotes": [
+    {
+      "archivo": "01_Ensayo_La_Libertad_octubre_2021.csv",
+      "mes": "202110",
+      "filas": 3,
+      "filas_csv_original_incluido_encabezado": [
+        3405,
+        3422,
+        3471
+      ],
+      "sha256": "21c94428cf50151135a462c3276e4600555dfb7ab2b7576281566d2d431f7465"
+    },
+    {
+      "archivo": "02_Reserva_Profesor_La_Libertad_noviembre_2021.csv",
+      "mes": "202111",
+      "filas": 3,
+      "filas_csv_original_incluido_encabezado": [
+        3620,
+        3653,
+        3684
+      ],
+      "sha256": "60cd8d8e844a363f6d13612bf5c1d7365174b1b6a6f5ad39a36411611309a49f"
+    }
+  ]
+}

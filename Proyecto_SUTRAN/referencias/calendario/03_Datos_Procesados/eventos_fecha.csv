@@ -1,0 +1,158 @@
+"fecha","evento_id","territorio","clase","nombre","poblacion","id_norma","publicacion","norma_anulacion","publicacion_anulacion","vigente_en_fecha"
+2020-01-01,"E001","PERU","feriado","Año Nuevo","General nacional","DL713",1991-11-08,,,true
+2020-05-01,"E002","PERU","feriado","Día del Trabajo","General nacional","DL713",1991-11-08,,,true
+2020-06-29,"E003","PERU","feriado","San Pedro y San Pablo","General nacional","DL713",1991-11-08,,,true
+2020-07-28,"E004","PERU","feriado","Fiestas Patrias","General nacional","DL713",1991-11-08,,,true
+2020-07-29,"E005","PERU","feriado","Fiestas Patrias","General nacional","DL713",1991-11-08,"DU081",2020-07-06,false
+2020-08-30,"E006","PERU","feriado","Santa Rosa de Lima","General nacional","DL713",1991-11-08,,,true
+2020-10-08,"E007","PERU","feriado","Combate de Angamos","General nacional","DL713",1991-11-08,"DU118",2020-10-02,false
+2020-11-01,"E008","PERU","feriado","Todos los Santos","General nacional","DL713",1991-11-08,,,true
+2020-12-08,"E009","PERU","feriado","Inmaculada Concepción","General nacional","DL713",1991-11-08,,,true
+2020-12-25,"E010","PERU","feriado","Navidad del Señor","General nacional","DL713",1991-11-08,,,true
+2020-04-09,"E011","PERU","feriado","Jueves Santo","General nacional","DL713",1991-11-08,,,true
+2020-04-10,"E012","PERU","feriado","Viernes Santo","General nacional","DL713",1991-11-08,,,true
+2021-01-01,"E013","PERU","feriado","Año Nuevo","General nacional","DL713",1991-11-08,,,true
+2021-05-01,"E014","PERU","feriado","Día del Trabajo","General nacional","DL713",1991-11-08,,,true
+2021-06-29,"E015","PERU","feriado","San Pedro y San Pablo","General nacional","DL713",1991-11-08,,,true
+2021-07-28,"E016","PERU","feriado","Fiestas Patrias","General nacional","DL713",1991-11-08,,,true
+2021-07-29,"E017","PERU","feriado","Fiestas Patrias","General nacional","DL713",1991-11-08,,,true
+2021-08-30,"E018","PERU","feriado","Santa Rosa de Lima","General nacional","DL713",1991-11-08,,,true
+2021-10-08,"E019","PERU","feriado","Combate de Angamos","General nacional","DL713",1991-11-08,,,true
+2021-11-01,"E020","PERU","feriado","Todos los Santos","General nacional","DL713",1991-11-08,,,true
+2021-12-08,"E021","PERU","feriado","Inmaculada Concepción","General nacional","DL713",1991-11-08,,,true
+2021-12-25,"E022","PERU","feriado","Navidad del Señor","General nacional","DL713",1991-11-08,,,true
+2021-04-01,"E023","PERU","feriado","Jueves Santo","General nacional","DL713",1991-11-08,,,true
+2021-04-02,"E024","PERU","feriado","Viernes Santo","General nacional","DL713",1991-11-08,,,true
+2020-07-27,"E026","PERU","compensable","Día no laborable compensable","Sector público; privado por acuerdo. Excepciones por servicio.","DS197",2019-12-21,"DS125",2020-07-11,false
+2020-10-09,"E027","PERU","compensable","Día no laborable compensable","Sector público; privado por acuerdo. Excepciones por servicio.","DS197",2019-12-21,"DS161A",2020-10-02,false
+2020-12-31,"E028","PERU","compensable","Día no laborable compensable","Sector público; privado por acuerdo. Excepciones por servicio.","DS197",2019-12-21,,,true
+2020-12-24,"E029","PERU","compensable","Día no laborable compensable","Sector público; privado por acuerdo. Excepciones por servicio.","DS194",2020-12-17,,,true
+2021-10-11,"E030","PERU","compensable","Día no laborable compensable","Sector público; privado por acuerdo. Excepciones por servicio.","DS161B",2021-10-07,,,true
+2021-11-02,"E031","PERU","compensable","Día no laborable compensable","Sector público; privado por acuerdo. Excepciones por servicio.","DS161B",2021-10-07,,,true
+2021-12-24,"E032","PERU","compensable","Día no laborable compensable","Sector público; privado por acuerdo. Excepciones por servicio.","DS161B",2021-10-07,,,true
+2021-12-27,"E033","PERU","compensable","Día no laborable compensable","Sector público; privado por acuerdo. Excepciones por servicio.","DS161B",2021-10-07,,,true
+2021-12-31,"E034","PERU","compensable","Día no laborable compensable","Sector público; privado por acuerdo. Excepciones por servicio.","DS161B",2021-10-07,,,true
+2020-12-29,"E036","LA LIBERTAD","regional","Independencia de Trujillo (fecha conmemorativa)","Ámbito departamental; descanso efectivo puede depender del régimen y la costumbre (IF005).","L4185",,,,true
+2020-12-09,"E037","AYACUCHO","regional","Batalla de Ayacucho (fecha legal regional)","Ámbito departamental; sin estimar asistencia efectiva.","L24682",,,,true
+2021-12-29,"E038","LA LIBERTAD","regional","Independencia de Trujillo (fecha conmemorativa)","Ámbito departamental; descanso efectivo puede depender del régimen y la costumbre (IF005).","L4185",,,,true
+2021-12-09,"E039","AYACUCHO","regional","Batalla de Ayacucho (fecha legal regional)","Ámbito departamental; sin estimar asistencia efectiva.","L24682",,,,true
+2020-03-16,"E040","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS044",2020-03-15,,,true
+2020-03-17,"E040","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS044",2020-03-15,,,true
+2020-03-18,"E040","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS044",2020-03-15,,,true
+2020-03-19,"E040","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS044",2020-03-15,,,true
+2020-03-20,"E040","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS044",2020-03-15,,,true
+2020-03-21,"E040","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS044",2020-03-15,,,true
+2020-03-22,"E040","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS044",2020-03-15,,,true
+2020-03-23,"E040","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS044",2020-03-15,,,true
+2020-03-24,"E040","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS044",2020-03-15,,,true
+2020-03-25,"E040","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS044",2020-03-15,,,true
+2020-03-26,"E040","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS044",2020-03-15,,,true
+2020-03-27,"E040","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS044",2020-03-15,,,true
+2020-03-28,"E040","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS044",2020-03-15,,,true
+2020-03-29,"E040","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS044",2020-03-15,,,true
+2020-03-30,"E040","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS044",2020-03-15,,,true
+2020-03-31,"E041","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS051",2020-03-27,,,true
+2020-04-01,"E041","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS051",2020-03-27,,,true
+2020-04-02,"E041","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS051",2020-03-27,,,true
+2020-04-03,"E041","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS051",2020-03-27,,,true
+2020-04-04,"E041","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS051",2020-03-27,,,true
+2020-04-05,"E041","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS051",2020-03-27,,,true
+2020-04-06,"E041","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS051",2020-03-27,,,true
+2020-04-07,"E041","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS051",2020-03-27,,,true
+2020-04-08,"E041","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS051",2020-03-27,,,true
+2020-04-09,"E041","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS051",2020-03-27,,,true
+2020-04-10,"E041","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS051",2020-03-27,,,true
+2020-04-11,"E041","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS051",2020-03-27,,,true
+2020-04-12,"E041","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS051",2020-03-27,,,true
+2020-04-13,"E042","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS064",2020-04-10,,,true
+2020-04-14,"E042","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS064",2020-04-10,,,true
+2020-04-15,"E042","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS064",2020-04-10,,,true
+2020-04-16,"E042","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS064",2020-04-10,,,true
+2020-04-17,"E042","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS064",2020-04-10,,,true
+2020-04-18,"E042","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS064",2020-04-10,,,true
+2020-04-19,"E042","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS064",2020-04-10,,,true
+2020-04-20,"E042","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS064",2020-04-10,,,true
+2020-04-21,"E042","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS064",2020-04-10,,,true
+2020-04-22,"E042","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS064",2020-04-10,,,true
+2020-04-23,"E042","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS064",2020-04-10,,,true
+2020-04-24,"E042","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS064",2020-04-10,,,true
+2020-04-25,"E042","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS064",2020-04-10,,,true
+2020-04-26,"E042","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS064",2020-04-10,,,true
+2020-04-27,"E043","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS075",2020-04-25,,,true
+2020-04-28,"E043","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS075",2020-04-25,,,true
+2020-04-29,"E043","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS075",2020-04-25,,,true
+2020-04-30,"E043","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS075",2020-04-25,,,true
+2020-05-01,"E043","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS075",2020-04-25,,,true
+2020-05-02,"E043","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS075",2020-04-25,,,true
+2020-05-03,"E043","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS075",2020-04-25,,,true
+2020-05-04,"E043","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS075",2020-04-25,,,true
+2020-05-05,"E043","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS075",2020-04-25,,,true
+2020-05-06,"E043","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS075",2020-04-25,,,true
+2020-05-07,"E043","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS075",2020-04-25,,,true
+2020-05-08,"E043","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS075",2020-04-25,,,true
+2020-05-09,"E043","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS075",2020-04-25,,,true
+2020-05-10,"E043","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS075",2020-04-25,,,true
+2020-05-11,"E044","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS083",2020-05-10,,,true
+2020-05-12,"E044","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS083",2020-05-10,,,true
+2020-05-13,"E044","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS083",2020-05-10,,,true
+2020-05-14,"E044","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS083",2020-05-10,,,true
+2020-05-15,"E044","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS083",2020-05-10,,,true
+2020-05-16,"E044","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS083",2020-05-10,,,true
+2020-05-17,"E044","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS083",2020-05-10,,,true
+2020-05-18,"E044","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS083",2020-05-10,,,true
+2020-05-19,"E044","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS083",2020-05-10,,,true
+2020-05-20,"E044","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS083",2020-05-10,,,true
+2020-05-21,"E044","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS083",2020-05-10,,,true
+2020-05-22,"E044","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS083",2020-05-10,,,true
+2020-05-23,"E044","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS083",2020-05-10,,,true
+2020-05-24,"E044","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS083",2020-05-10,,,true
+2020-05-25,"E045","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS094",2020-05-23,,,true
+2020-05-26,"E045","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS094",2020-05-23,,,true
+2020-05-27,"E045","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS094",2020-05-23,,,true
+2020-05-28,"E045","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS094",2020-05-23,,,true
+2020-05-29,"E045","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS094",2020-05-23,,,true
+2020-05-30,"E045","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS094",2020-05-23,,,true
+2020-05-31,"E045","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS094",2020-05-23,,,true
+2020-06-01,"E045","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS094",2020-05-23,,,true
+2020-06-02,"E045","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS094",2020-05-23,,,true
+2020-06-03,"E045","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS094",2020-05-23,,,true
+2020-06-04,"E045","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS094",2020-05-23,,,true
+2020-06-05,"E045","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS094",2020-05-23,,,true
+2020-06-06,"E045","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS094",2020-05-23,,,true
+2020-06-07,"E045","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS094",2020-05-23,,,true
+2020-06-08,"E045","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS094",2020-05-23,,,true
+2020-06-09,"E045","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS094",2020-05-23,,,true
+2020-06-10,"E045","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS094",2020-05-23,,,true
+2020-06-11,"E045","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS094",2020-05-23,,,true
+2020-06-12,"E045","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS094",2020-05-23,,,true
+2020-06-13,"E045","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS094",2020-05-23,,,true
+2020-06-14,"E045","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS094",2020-05-23,,,true
+2020-06-15,"E045","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS094",2020-05-23,,,true
+2020-06-16,"E045","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS094",2020-05-23,,,true
+2020-06-17,"E045","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS094",2020-05-23,,,true
+2020-06-18,"E045","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS094",2020-05-23,,,true
+2020-06-19,"E045","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS094",2020-05-23,,,true
+2020-06-20,"E045","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS094",2020-05-23,,,true
+2020-06-21,"E045","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS094",2020-05-23,,,true
+2020-06-22,"E045","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS094",2020-05-23,,,true
+2020-06-23,"E045","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS094",2020-05-23,,,true
+2020-06-24,"E045","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS094",2020-05-23,,,true
+2020-06-25,"E045","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS094",2020-05-23,,,true
+2020-06-26,"E045","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS094",2020-05-23,,,true
+2020-06-27,"E045","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS094",2020-05-23,,,true
+2020-06-28,"E045","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS094",2020-05-23,,,true
+2020-06-29,"E045","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS094",2020-05-23,,,true
+2020-06-30,"E045","PERU","movilidad","Aislamiento social nacional","Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.","DS094",2020-05-23,,,true
+2020-04-09,"E046","PERU","movilidad","Inmovilización de día completo","Personas; según excepciones vigentes.","DS061",2020-04-06,,,true
+2020-04-10,"E046","PERU","movilidad","Inmovilización de día completo","Personas; según excepciones vigentes.","DS061",2020-04-06,,,true
+2020-12-24,"E047","PERU","movilidad","Restricción de vehículos particulares","Vehículos particulares; no generalizar a transporte de carga.","DS194",2020-12-17,,,true
+2020-12-25,"E048","PERU","movilidad","Restricción de vehículos particulares","Vehículos particulares; no generalizar a transporte de carga.","DS194",2020-12-17,,,true
+2020-12-31,"E049","PERU","movilidad","Restricción de vehículos particulares","Vehículos particulares; no generalizar a transporte de carga.","DS194",2020-12-17,,,true
+2021-01-01,"E050","PERU","movilidad","Restricción de vehículos particulares","Vehículos particulares; no generalizar a transporte de carga.","DS194",2020-12-17,,,true
+2021-04-01,"E051","PERU","movilidad","Inmovilización y restricción de vehículos particulares","Personas y vehículos particulares; excepciones según art. 4 modificado.","DS059",2021-03-30,,,true
+2021-04-02,"E051","PERU","movilidad","Inmovilización y restricción de vehículos particulares","Personas y vehículos particulares; excepciones según art. 4 modificado.","DS059",2021-03-30,,,true
+2021-04-03,"E051","PERU","movilidad","Inmovilización y restricción de vehículos particulares","Personas y vehículos particulares; excepciones según art. 4 modificado.","DS059",2021-03-30,,,true
+2021-04-04,"E051","PERU","movilidad","Inmovilización y restricción de vehículos particulares","Personas y vehículos particulares; excepciones según art. 4 modificado.","DS059",2021-03-30,,,true
+2021-04-01,"E052","PERU","movilidad","Suspensión de transporte interprovincial de personas","Pasajeros por vía terrestre y aérea.","DS059",2021-03-30,,,true
+2021-04-02,"E052","PERU","movilidad","Suspensión de transporte interprovincial de personas","Pasajeros por vía terrestre y aérea.","DS059",2021-03-30,,,true
+2021-04-03,"E052","PERU","movilidad","Suspensión de transporte interprovincial de personas","Pasajeros por vía terrestre y aérea.","DS059",2021-03-30,,,true
