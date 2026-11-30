@@ -1,0 +1,1 @@
+Se generaron por segunda vez las ocho salidas (cuatro CSV y cuatro Parquet) con las mismas reglas, Python 3.12.14 y PyArrow 18.1.0. Los ocho SHA-256 coincidieron. La comprobación de lectura Parquet del generador contrastó tipos y valores contra las tablas en memoria.

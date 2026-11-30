@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0.2",
+  "author": {
+    "name": "SUTRAN Grupo 5",
+    "email": "noreply@users.noreply.github.com"
+  },
+  "resources": [
+    {
+      "resourceId": "rId0",
+      "sourceType": 5,
+      "file": "resources/redVialMTCB6DAC2A195F64706935217951149B987.pbiviz.json"
+    }
+  ],
+  "visual": {
+    "guid": "redVialMTCB6DAC2A195F64706935217951149B987",
+    "name": "redVialMTC",
+    "displayName": "Red Vial Nacional MTC",
+    "version": "1.0.0.2",
+    "description": "Red Vial Nacional de La Libertad, diciembre de 2018.",
+    "supportUrl": "https://github.com/eddycarranza/PROYECTO-BIG-DATA-SUTRAN/issues",
+    "gitHubUrl": "",
+    "visualClassName": "Visual"
+  },
+  "metadata": {
+    "pbivizjson": {
+      "resourceId": "rId0"
+    }
+  }
+}

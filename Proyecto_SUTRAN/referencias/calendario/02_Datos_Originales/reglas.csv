@@ -1,0 +1,53 @@
+evento_id,inicio,fin,territorio,clase,nombre,id_norma,anulacion,poblacion
+E001,2020-01-01,2020-01-01,PERU,feriado,Año Nuevo,DL713,,General nacional
+E002,2020-05-01,2020-05-01,PERU,feriado,Día del Trabajo,DL713,,General nacional
+E003,2020-06-29,2020-06-29,PERU,feriado,San Pedro y San Pablo,DL713,,General nacional
+E004,2020-07-28,2020-07-28,PERU,feriado,Fiestas Patrias,DL713,,General nacional
+E005,2020-07-29,2020-07-29,PERU,feriado,Fiestas Patrias,DL713,DU081,General nacional
+E006,2020-08-30,2020-08-30,PERU,feriado,Santa Rosa de Lima,DL713,,General nacional
+E007,2020-10-08,2020-10-08,PERU,feriado,Combate de Angamos,DL713,DU118,General nacional
+E008,2020-11-01,2020-11-01,PERU,feriado,Todos los Santos,DL713,,General nacional
+E009,2020-12-08,2020-12-08,PERU,feriado,Inmaculada Concepción,DL713,,General nacional
+E010,2020-12-25,2020-12-25,PERU,feriado,Navidad del Señor,DL713,,General nacional
+E011,2020-04-09,2020-04-09,PERU,feriado,Jueves Santo,DL713,,General nacional
+E012,2020-04-10,2020-04-10,PERU,feriado,Viernes Santo,DL713,,General nacional
+E013,2021-01-01,2021-01-01,PERU,feriado,Año Nuevo,DL713,,General nacional
+E014,2021-05-01,2021-05-01,PERU,feriado,Día del Trabajo,DL713,,General nacional
+E015,2021-06-29,2021-06-29,PERU,feriado,San Pedro y San Pablo,DL713,,General nacional
+E016,2021-07-28,2021-07-28,PERU,feriado,Fiestas Patrias,DL713,,General nacional
+E017,2021-07-29,2021-07-29,PERU,feriado,Fiestas Patrias,DL713,,General nacional
+E018,2021-08-30,2021-08-30,PERU,feriado,Santa Rosa de Lima,DL713,,General nacional
+E019,2021-10-08,2021-10-08,PERU,feriado,Combate de Angamos,DL713,,General nacional
+E020,2021-11-01,2021-11-01,PERU,feriado,Todos los Santos,DL713,,General nacional
+E021,2021-12-08,2021-12-08,PERU,feriado,Inmaculada Concepción,DL713,,General nacional
+E022,2021-12-25,2021-12-25,PERU,feriado,Navidad del Señor,DL713,,General nacional
+E023,2021-04-01,2021-04-01,PERU,feriado,Jueves Santo,DL713,,General nacional
+E024,2021-04-02,2021-04-02,PERU,feriado,Viernes Santo,DL713,,General nacional
+E025,2022-01-01,2022-01-01,PERU,feriado,Año Nuevo,DL713,,General nacional
+E026,2020-07-27,2020-07-27,PERU,compensable,Día no laborable compensable,DS197,DS125,Sector público; privado por acuerdo. Excepciones por servicio.
+E027,2020-10-09,2020-10-09,PERU,compensable,Día no laborable compensable,DS197,DS161A,Sector público; privado por acuerdo. Excepciones por servicio.
+E028,2020-12-31,2020-12-31,PERU,compensable,Día no laborable compensable,DS197,,Sector público; privado por acuerdo. Excepciones por servicio.
+E029,2020-12-24,2020-12-24,PERU,compensable,Día no laborable compensable,DS194,,Sector público; privado por acuerdo. Excepciones por servicio.
+E030,2021-10-11,2021-10-11,PERU,compensable,Día no laborable compensable,DS161B,,Sector público; privado por acuerdo. Excepciones por servicio.
+E031,2021-11-02,2021-11-02,PERU,compensable,Día no laborable compensable,DS161B,,Sector público; privado por acuerdo. Excepciones por servicio.
+E032,2021-12-24,2021-12-24,PERU,compensable,Día no laborable compensable,DS161B,,Sector público; privado por acuerdo. Excepciones por servicio.
+E033,2021-12-27,2021-12-27,PERU,compensable,Día no laborable compensable,DS161B,,Sector público; privado por acuerdo. Excepciones por servicio.
+E034,2021-12-31,2021-12-31,PERU,compensable,Día no laborable compensable,DS161B,,Sector público; privado por acuerdo. Excepciones por servicio.
+E035,2022-01-03,2022-01-03,PERU,compensable,Día no laborable compensable,DS161B,,Sector público; privado por acuerdo. Excepciones por servicio.
+E036,2020-12-29,2020-12-29,LA LIBERTAD,regional,Independencia de Trujillo (fecha conmemorativa),L4185,,Ámbito departamental; descanso efectivo puede depender del régimen y la costumbre (IF005).
+E037,2020-12-09,2020-12-09,AYACUCHO,regional,Batalla de Ayacucho (fecha legal regional),L24682,,Ámbito departamental; sin estimar asistencia efectiva.
+E038,2021-12-29,2021-12-29,LA LIBERTAD,regional,Independencia de Trujillo (fecha conmemorativa),L4185,,Ámbito departamental; descanso efectivo puede depender del régimen y la costumbre (IF005).
+E039,2021-12-09,2021-12-09,AYACUCHO,regional,Batalla de Ayacucho (fecha legal regional),L24682,,Ámbito departamental; sin estimar asistencia efectiva.
+E040,2020-03-16,2020-03-30,PERU,movilidad,Aislamiento social nacional,DS044,,Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.
+E041,2020-03-31,2020-04-12,PERU,movilidad,Aislamiento social nacional,DS051,,Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.
+E042,2020-04-13,2020-04-26,PERU,movilidad,Aislamiento social nacional,DS064,,Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.
+E043,2020-04-27,2020-05-10,PERU,movilidad,Aislamiento social nacional,DS075,,Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.
+E044,2020-05-11,2020-05-24,PERU,movilidad,Aislamiento social nacional,DS083,,Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.
+E045,2020-05-25,2020-06-30,PERU,movilidad,Aislamiento social nacional,DS094,,Personas; desplazamientos exceptuados. La regla general no identifica horarios ni intensidad.
+E046,2020-04-09,2020-04-10,PERU,movilidad,Inmovilización de día completo,DS061,,Personas; según excepciones vigentes.
+E047,2020-12-24,2020-12-24,PERU,movilidad,Restricción de vehículos particulares,DS194,,Vehículos particulares; no generalizar a transporte de carga.
+E048,2020-12-25,2020-12-25,PERU,movilidad,Restricción de vehículos particulares,DS194,,Vehículos particulares; no generalizar a transporte de carga.
+E049,2020-12-31,2020-12-31,PERU,movilidad,Restricción de vehículos particulares,DS194,,Vehículos particulares; no generalizar a transporte de carga.
+E050,2021-01-01,2021-01-01,PERU,movilidad,Restricción de vehículos particulares,DS194,,Vehículos particulares; no generalizar a transporte de carga.
+E051,2021-04-01,2021-04-04,PERU,movilidad,Inmovilización y restricción de vehículos particulares,DS059,,Personas y vehículos particulares; excepciones según art. 4 modificado.
+E052,2021-04-01,2021-04-03,PERU,movilidad,Suspensión de transporte interprovincial de personas,DS059,,Pasajeros por vía terrestre y aérea.

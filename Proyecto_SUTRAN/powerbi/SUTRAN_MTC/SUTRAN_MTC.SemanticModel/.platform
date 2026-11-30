@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "SUTRAN_MTC"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "fc84658b-2191-4e46-9275-368f552ecdce"
+  }
+}

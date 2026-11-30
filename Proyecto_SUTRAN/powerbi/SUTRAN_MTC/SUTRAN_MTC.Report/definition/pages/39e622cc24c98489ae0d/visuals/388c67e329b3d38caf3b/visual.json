@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "388c67e329b3d38caf3b",
+  "position": {
+    "x": 1438.1293842556508,
+    "y": 0,
+    "z": 1,
+    "height": 299.29851909586904,
+    "width": 453.43725643024163,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "indicadores"
+                    }
+                  },
+                  "Property": "departamento"
+                }
+              },
+              "queryRef": "indicadores.departamento",
+              "nativeQueryRef": "departamento",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Basic'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "58905d126b97f393e0a3",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "indicadores"
+              }
+            },
+            "Property": "departamento"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

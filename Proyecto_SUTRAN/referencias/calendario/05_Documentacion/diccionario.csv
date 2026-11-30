@@ -1,0 +1,47 @@
+tabla,columna,tipo_parquet,regla,nulos_observados
+calendario_mes,mes,string,En dimensión diaria número de mes 1–12. En agregado histórico texto AAAA-MM.,0
+calendario_mes,mes_fecha,date32[day],Primer día del mes observado; clave mensual tipo fecha.,0
+calendario_mes,dias_mes,int64,Número de fechas civiles del mes.,0
+calendario_mes,dias_fin_semana,int64,Número de sábados y domingos del mes.,0
+calendario_mes,feriados_nacionales,int64,Días distintos con feriado nacional vigente.,0
+calendario_mes,dias_compensables,int64,Días distintos con regla nacional compensable vigente.,0
+calendario_mes,dias_en_descanso_prolongado,int64,Número de días del mes incluidos en una secuencia prolongada.,0
+calendario_mes,dias_restriccion_documentada,int64,Días distintos del mes con una o más restricciones acreditadas.,0
+calendario_mes,dias_movilidad_sin_clasificar,int64,Días cuyo estado de movilidad no fue verificado.,0
+calendario_mes_al_origen,mes_objetivo,date32[day],Primer día del mes que se pronostica.,0
+calendario_mes_al_origen,fecha_corte,date32[day],"Último día del mes anterior al objetivo, inclusive.",0
+calendario_mes_al_origen,dias_mes,int64,Número de fechas civiles del mes.,0
+calendario_mes_al_origen,dias_fin_semana,int64,Número de sábados y domingos del mes.,0
+calendario_mes_al_origen,feriados_previstos,int64,N.º de feriados del mes objetivo según disposiciones conocidas al corte.,0
+calendario_mes_al_origen,compensables_previstos,int64,N.º de días compensables nacionales del mes objetivo conocidos al corte.,0
+dim_calendario,fecha_id,int64,"Clave numérica AAAAMMDD derivada de fecha, única en la dimensión.",0
+dim_calendario,fecha,date32[day],Fecha civil peruana; grano diario. En eventos se repite si coinciden normas.,0
+dim_calendario,anio,int64,Año gregoriano de fecha.,0
+dim_calendario,semestre,int64,"1 para enero–junio, 2 para julio–diciembre.",0
+dim_calendario,trimestre,int64,"Bloque de tres meses, valores 1 a 4.",0
+dim_calendario,mes,int64,En dimensión diaria número de mes 1–12. En agregado histórico texto AAAA-MM.,0
+dim_calendario,nombre_mes,string,"Nombre en español, minúsculas.",0
+dim_calendario,anio_iso,int64,Año asociado a la semana ISO; puede diferir del gregoriano.,0
+dim_calendario,semana_anio,int64,"Semana ISO 8601, entre 1 y 53.",0
+dim_calendario,dia_mes,int64,Día gregoriano del mes.,0
+dim_calendario,dia_semana,int64,Día ISO 1 lunes a 7 domingo.,0
+dim_calendario,nombre_dia,string,Nombre en español.,0
+dim_calendario,es_fin_semana,bool,Sábado o domingo por convención analítica.,0
+dim_calendario,es_feriado,bool,"Fecha efectiva de feriado nacional, después de resolver anulaciones.",0
+dim_calendario,nombre_feriado,string,Denominación del feriado nacional; vacío si no aplica.,709
+dim_calendario,tipo_feriado,string,nacional cuando es feriado efectivo; vacío en los demás días.,709
+dim_calendario,es_dia_no_laborable,bool,Día nacional compensable decretado para el sector público; privado condicionado. No incluye feriados ni fines de semana por sí mismos.,0
+dim_calendario,es_feriado_prolongado,bool,"Todo día en una secuencia de al menos tres días consecutivos de fin de semana, feriado nacional o compensable nacional. Indicador analítico, calendario del sector público.",0
+dim_calendario,restriccion_movilidad,bool,Verdadero si se documentó medida nacional vigente; nulo si el catálogo no permite clasificar.,616
+dim_calendario,fuente_normativa,string,IDs de normas nacionales del día separados por |. En fechas anuladas identifica la norma modificatoria. Para regionales consultar eventos.,593
+eventos_fecha,fecha,date32[day],Fecha civil peruana; grano diario. En eventos se repite si coinciden normas.,0
+eventos_fecha,evento_id,string,Clave estable de la regla en reglas.csv.,0
+eventos_fecha,territorio,string,PERU o departamento en mayúsculas conforme al universo codificado.,0
+eventos_fecha,clase,string,"feriado, compensable, regional o movilidad.",0
+eventos_fecha,nombre,string,Etiqueta analítica del evento.,0
+eventos_fecha,poblacion,string,Sujetos y limitaciones relevantes de la norma.,0
+eventos_fecha,id_norma,string,Clave foránea a normas.csv.,0
+eventos_fecha,publicacion,date32[day],Publicación de la norma que establece el evento. Nulo si no se verificó la fecha exacta.,4
+eventos_fecha,norma_anulacion,string,Norma que anuló esa fecha en el año correspondiente.,153
+eventos_fecha,publicacion_anulacion,date32[day],Fecha en que se publicó la anulación.,153
+eventos_fecha,vigente_en_fecha,bool,Falso para reglas canceladas antes del día previsto.,0

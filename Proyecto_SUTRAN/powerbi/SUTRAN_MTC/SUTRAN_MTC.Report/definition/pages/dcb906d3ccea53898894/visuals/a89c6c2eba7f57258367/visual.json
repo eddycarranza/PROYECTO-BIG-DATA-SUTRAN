@@ -1,0 +1,332 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "a89c6c2eba7f57258367",
+  "position": {
+    "x": 35,
+    "y": 32,
+    "z": 2,
+    "height": 988,
+    "width": 1350,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "indicadores"
+                    }
+                  },
+                  "Property": "mes"
+                }
+              },
+              "queryRef": "indicadores.mes",
+              "nativeQueryRef": "Mes",
+              "displayName": "Mes"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "indicadores"
+                    }
+                  },
+                  "Property": "departamento"
+                }
+              },
+              "queryRef": "indicadores.departamento",
+              "nativeQueryRef": "Departamento",
+              "displayName": "Departamento"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "indicadores"
+                    }
+                  },
+                  "Property": "registros_accidentes"
+                }
+              },
+              "queryRef": "indicadores.registros_accidentes",
+              "nativeQueryRef": "Accidentes registrados",
+              "displayName": "Accidentes registrados"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "indicadores"
+                    }
+                  },
+                  "Property": "precipitacion_senamhi_mm"
+                }
+              },
+              "queryRef": "indicadores.precipitacion_senamhi_mm",
+              "nativeQueryRef": "Lluvia del mes (mm)",
+              "displayName": "Lluvia del mes (mm)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "indicadores"
+                    }
+                  },
+                  "Property": "feriados_nacionales"
+                }
+              },
+              "queryRef": "indicadores.feriados_nacionales",
+              "nativeQueryRef": "Feriados nacionales",
+              "displayName": "Feriados nacionales"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "indicadores"
+                    }
+                  },
+                  "Property": "dias_compensables"
+                }
+              },
+              "queryRef": "indicadores.dias_compensables",
+              "nativeQueryRef": "Días compensables",
+              "displayName": "Días compensables"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "indicadores"
+                    }
+                  },
+                  "Property": "dias_fin_semana"
+                }
+              },
+              "queryRef": "indicadores.dias_fin_semana",
+              "nativeQueryRef": "Días de fin de semana",
+              "displayName": "Días de fin de semana"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "indicadores"
+                  }
+                },
+                "Property": "mes"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Accidentes, lluvia y calendario por mes'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cada fila resume un departamento y un mes. La lluvia de SENAMHI es el acumulado mensual, promediado en el departamento.'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "721bcb4bf835d0eea1d0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "indicadores"
+              }
+            },
+            "Property": "mes"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "edb57bd3ec9cb52ac00d",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "indicadores"
+              }
+            },
+            "Property": "departamento"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "1ce89d792731f1190881",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "indicadores"
+              }
+            },
+            "Property": "registros_accidentes"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "2633b9dffd2d5ccb7cb8",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "indicadores"
+              }
+            },
+            "Property": "feriados_nacionales"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "301c2f89763f3278406a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "indicadores"
+              }
+            },
+            "Property": "dias_compensables"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "ad0e732cbf5580b4cb87",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "indicadores"
+              }
+            },
+            "Property": "dias_fin_semana"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "5bcb4dd65244ed17f226",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "indicadores"
+              }
+            },
+            "Property": "precipitacion_senamhi_mm"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
