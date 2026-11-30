@@ -19,6 +19,7 @@ TOLL = GEO / "unidades_peaje_2024-2025.geojson"
 GEOD = Geod(ellps="WGS84")
 ROAD_GEOJSON = "red_vial_nacional_2018.geojson"
 DEPT_GEOJSON = "limites_departamentales_2017.geojson"
+DIMENSION_CSV = "dim_geografia_departamento.csv"
 ROAD_COLUMNS = ["OBJECTID", "CODRUTA", "CODDEP", "DEPARTAMEN", "SUPERFIC_L", "ESTADO_L"]
 
 
@@ -189,7 +190,7 @@ def main():
         *(
             OUT / name
             for name in (
-                "dim_geografia_departamento.csv",
+                DIMENSION_CSV,
                 "resultado_geoespacial.json",
                 "revision_correspondencia_vial.csv",
                 "peajes_2024_2025_referencia.csv",
@@ -202,7 +203,7 @@ def main():
     roads, departments = load_history()
     roads = enrich_roads(roads, departments)
     dim = summarize_history(roads, departments)
-    dim.to_csv(OUT / "dim_geografia_departamento.csv", index=False, float_format="%.8f")
+    dim.to_csv(OUT / DIMENSION_CSV, index=False, float_format="%.8f")
     review = roads.loc[roads.fraccion_en_depto.lt(0.99)].drop(columns="geometry")
     review.to_csv(OUT / "revision_correspondencia_vial.csv", index=False)
     peajes = summarize_tolls(departments)
@@ -219,7 +220,7 @@ def main():
             name: {"sha256": fingerprint(DERIVED / name), "bytes": (DERIVED / name).stat().st_size}
             for name in (ROAD_GEOJSON, DEPT_GEOJSON)
         },
-        "dimension_sha256": fingerprint(OUT / "dim_geografia_departamento.csv"),
+        "dimension_sha256": fingerprint(OUT / DIMENSION_CSV),
         "estado": "generado_con_observaciones",
         "entradas": {
             path.name: {"sha256": fingerprint(path), "bytes": path.stat().st_size}

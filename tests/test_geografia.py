@@ -57,8 +57,9 @@ class GeographySparkTests(unittest.TestCase):
             ("porcentaje_via_asfaltada", 100.01, "Porcentaje"),
             ("referencia_vial", "2025-12", "temporal"),
         ):
+            invalid = self.dim.withColumn(column, F.lit(value))
             with self.subTest(column=column), self.assertRaisesRegex(ValueError, message):
-                validate_dimension(self.dim.withColumn(column, F.lit(value)))
+                validate_dimension(invalid)
 
     def test_duplicate_dimension_would_multiply_rows(self):
         duplicates = self.dim.unionByName(self.dim.filter("departamento = 'LIMA'"))
@@ -66,8 +67,9 @@ class GeographySparkTests(unittest.TestCase):
             enriquecer_geografia(self.base, duplicates, INDICATOR_KEYS)
 
     def test_duplicate_history_and_missing_department(self):
+        duplicate_history = self.base.union(self.base)
         with self.assertRaisesRegex(ValueError, "duplicadas"):
-            enriquecer_geografia(self.base.union(self.base), self.dim, INDICATOR_KEYS)
+            enriquecer_geografia(duplicate_history, self.dim, INDICATOR_KEYS)
         unknown = self.base.withColumn("departamento", F.lit("SIN EQUIVALENCIA")).limit(1)
         with self.assertRaisesRegex(ValueError, "sin correspondencia"):
             enriquecer_geografia(unknown, self.dim, INDICATOR_KEYS)
@@ -99,8 +101,9 @@ class GeographySparkTests(unittest.TestCase):
             self.assertEqual(report["modelo"]["variables_numericas_geograficas"], GEO_FEATURES)
             restored = self.spark.read.parquet(report["salidas"]["dataset_modelo"])
             self.assertCountEqual(restored.select(*model.columns).collect(), model.collect())
+        invalid_split = model.withColumn("particion", F.lit("test"))
         with self.assertRaisesRegex(ValueError, "particion"):
-            enrich_model(self.spark, model.withColumn("particion", F.lit("test")), self.dim, "", {})
+            enrich_model(self.spark, invalid_split, self.dim, "", {})
 
 
 class GeographyGeometryTests(unittest.TestCase):

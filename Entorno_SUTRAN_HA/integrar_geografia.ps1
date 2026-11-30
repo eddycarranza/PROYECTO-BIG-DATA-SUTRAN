@@ -23,7 +23,9 @@ try {
     $compose = @('compose')
     if (-not (Test-Path -LiteralPath '.env')) { $compose += @('--env-file', '.env.example') }
     if (-not $Hdfs) {
-        docker @compose run --rm --no-deps -T jupyter spark-submit --master 'local[2]' /project/scripts/integrar_geografia.py @mode
+        docker @compose run --rm --no-deps -T jupyter spark-submit --master 'local[2]' `
+            --conf 'spark.driver.host=127.0.0.1' --conf 'spark.sql.warehouse.dir=file:///tmp/sutran-geografia-warehouse' `
+            /project/scripts/integrar_geografia.py @mode
     } else {
         docker @compose exec -T jupyter spark-submit --master yarn /project/scripts/integrar_geografia.py @mode
     }

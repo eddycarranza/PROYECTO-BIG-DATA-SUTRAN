@@ -41,7 +41,7 @@ GEO_FEATURES = [
     "porcentaje_via_asfaltada",
     "densidad_vial_km_por_100km2",
 ]
-RUN_PATTERN = r"[0-9]{8}T[0-9]{6}Z_[0-9a-f]{8}"
+RUN_PATTERN = r"\d{8}T\d{6}Z_[0-9a-f]{8}"
 
 
 def require(condition, message):
@@ -156,7 +156,10 @@ def read_pointer(name):
 
 
 def checked_run(value):
-    require(isinstance(value, str) and re.fullmatch(RUN_PATTERN, value), "Identificador invalido")
+    require(
+        isinstance(value, str) and re.fullmatch(RUN_PATTERN, value, flags=re.ASCII),
+        "Identificador invalido",
+    )
     return value
 
 
@@ -255,6 +258,8 @@ def enrich_model(spark, model, dim, root, report):
     report["modelo"] = {
         "antes": before,
         "despues": after,
+        "filas_antes": sum(row["filas"] for row in before),
+        "filas_despues": sum(row["filas"] for row in after),
         "columnas_originales": model.columns,
         "variables_numericas_geograficas": GEO_FEATURES,
         "variables_numericas_base": NUMERIC_FEATURES,
@@ -317,7 +322,10 @@ def main():
     out = OUTPUT / run_id
     require(out.resolve().is_relative_to(PROJECT), "Ruta de salida fuera del proyecto")
     out.mkdir(parents=True, exist_ok=False)
-    spark = SparkSession.builder.appName("SUTRAN-integracion-geografica").getOrCreate()
+    master = "yarn" if args.hdfs else "local[2]"
+    spark = (
+        SparkSession.builder.master(master).appName("SUTRAN-integracion-geografica").getOrCreate()
+    )
     spark.conf.set("spark.sql.session.timeZone", "America/Lima")
     spark.conf.set("spark.sql.shuffle.partitions", "8")
     report = {
