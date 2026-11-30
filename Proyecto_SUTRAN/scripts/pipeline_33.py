@@ -16,24 +16,59 @@ from pathlib import Path
 from uuid import uuid4
 
 import openpyxl
+from ingest import atomic_json
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 from pyspark.sql.types import StringType, StructField, StructType
 from transformaciones import header, norm, number
 
+PROJECT = Path(__file__).resolve().parents[1]
+OUTPUT_DIR = PROJECT / "documentation/pipeline_33"
+REPORT_NAME = "resultado_pipeline.json"
+
+
+def publish_pointer(out, report):
+    if out.resolve().parent != OUTPUT_DIR:
+        return
+    if report["status"] != "success" or report["run_id"] != out.name:
+        raise ValueError("Informe de pipeline sin éxito o asociado a otra corrida")
+    relative_report = (out / REPORT_NAME).relative_to(PROJECT)
+    atomic_json(
+        PROJECT / "config/ultimo_pipeline.json",
+        {
+            "status": report["status"],
+            "run_id": report["run_id"],
+            "application_id": report["application_id"],
+            "report_relative_path": relative_report.as_posix(),
+            "serving_path": report["serving_path"],
+            "outputs": report["outputs"],
+        },
+    )
+
+
+def pipeline_paths(ap, args):
+    manifest_path = args.manifest.resolve()
+    if not manifest_path.is_relative_to(PROJECT / "data_lake/metadata"):
+        ap.error("El manifiesto debe estar en data_lake/metadata")
+    output_path = args.output.resolve()
+    if not output_path.is_relative_to(PROJECT / "documentation"):
+        ap.error("La salida debe estar en documentation")
+    return manifest_path, output_path
+
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--manifest", required=True)
-    ap.add_argument("--output", default="/project/documentation/pipeline_33")
+    ap.add_argument("--manifest", required=True, type=Path)
+    ap.add_argument("--output", type=Path, default=OUTPUT_DIR)
     args = ap.parse_args()
-    manifest = json.loads(Path(args.manifest).read_text(encoding="utf-8"))
+    manifest_path, output_path = pipeline_paths(ap, args)
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     assert manifest["status"] == "success" and manifest["target"] == "hdfs"
     sources = {s["id"]: s for s in manifest["records"]}
     assert len(sources) == 7 and all(s["integrity_verified"] for s in sources.values())
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "_" + uuid4().hex[:8]
     root = "hdfs://sutran/sutran"
-    out = Path(args.output) / run_id
+    out = output_path / run_id
     out.mkdir(parents=True, exist_ok=False)
     report = {
         "run_id": run_id,
@@ -442,12 +477,13 @@ def main():
         raise
     finally:
         report["elapsed_seconds"] = (datetime.now(timezone.utc) - started).total_seconds()
-        (out / "resultado_pipeline.json").write_text(
+        (out / REPORT_NAME).write_text(
             json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
         )
         spark.stop()
         staged_inputs.cleanup()
-    print("PIPELINE_OK " + str(out / "resultado_pipeline.json"))
+    publish_pointer(out, report)
+    print("PIPELINE_OK " + str(out / REPORT_NAME))
 
 
 if __name__ == "__main__":
