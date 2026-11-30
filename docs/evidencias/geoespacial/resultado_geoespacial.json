@@ -1,0 +1,84 @@
+{
+  "estado": "generado_con_observaciones",
+  "entradas": {
+    "red_vial_nacional_dic18.zip": {
+      "sha256": "ec2d279a21bb904b9ce348e11a2d0f9700530fd71c73b5fbbcd4e4763a76c5a7",
+      "bytes": 40254826
+    },
+    "Departamento_INEI_2017.zip": {
+      "sha256": "39a84cce80a8aae51125f30a4b287777e6c03910e6b15f5c2b969cfd3de262a3",
+      "bytes": 3539527
+    },
+    "unidades_peaje_2024-2025.geojson": {
+      "sha256": "d31cc067f790a438d96c67b125a3bcaa005320951b81e4c52e723425bbd8e5b6",
+      "bytes": 148126
+    }
+  },
+  "red_vial": {
+    "filas": 4546,
+    "rutas": 156,
+    "pares_ruta_departamento": 248,
+    "longitud_total_km": 28748.31084351344,
+    "elementos_proyectados": 39,
+    "longitud_proyectada_km": 1695.398971579998,
+    "longitud_no_proyectada_km": 27052.911871933447,
+    "elementos_menos_99pct_en_depto": 98,
+    "elementos_menos_90pct_en_depto": 39,
+    "elementos_sin_longitud_en_depto": 5,
+    "metodo": "Suma geodesica WGS84 por codigo declarado MTC, sin vias proyectadas"
+  },
+  "dimension": {
+    "filas": 25,
+    "clave": "departamento",
+    "duplicados": 0
+  },
+  "peajes": {
+    "filas": 233,
+    "codigos_distintos": 78,
+    "filas_por_corte": {
+      "20241230": 77,
+      "20250630": 78,
+      "20251231": 78
+    },
+    "discrepancias": [
+      {
+        "CODPEAJE": "08PE28ARUM1",
+        "NOMBRE": "Rumichaca",
+        "CODRUTA": "PE-28A",
+        "DEPARTAMEN": "AYACUCHO",
+        "IDDPTO": "05",
+        "ccdd": "09",
+        "FECCORTE": "20241230"
+      },
+      {
+        "CODPEAJE": "08PE28ARUM1",
+        "NOMBRE": "Rumichaca",
+        "CODRUTA": "PE-28A",
+        "DEPARTAMEN": "AYACUCHO",
+        "IDDPTO": "05",
+        "ccdd": "09",
+        "FECCORTE": "20250630"
+      },
+      {
+        "CODPEAJE": "08PE28ARUM1",
+        "NOMBRE": "Rumichaca",
+        "CODRUTA": "PE-28A",
+        "DEPARTAMEN": "AYACUCHO",
+        "IDDPTO": "05",
+        "ccdd": "09",
+        "FECCORTE": "20251231"
+      }
+    ],
+    "ultimo_corte": "20251231",
+    "peajes_ultimo_corte": 78,
+    "uso_predictivo_2020_2021": false
+  },
+  "limitaciones": [
+    "GeoJSON vial derivado de F05; no es una nueva fuente independiente.",
+    "Limites INEI CPV2017 distribuidos por tercero; revisar licencia antes de redistribuir.",
+    "Longitud de elementos cartograficos, no longitud oficial certificada ni longitud 2021.",
+    "No se reasignan los elementos discrepantes; consultar revision_correspondencia_vial.csv.",
+    "Sin validacion de solapamientos parciales entre segmentos; la suma puede incluirlos.",
+    "Peajes 2024-2025 separados del entrenamiento historico."
+  ]
+}
